@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "FitCore API",
-    "description": "Colección del grupo para la API de FitCore. Basada en docs/contrato-api.md.\n\nAntes de usar las rutas protegidas, ejecutar Auth > Login: guarda el token en la variable {{token}}.",
+    "description": "Colección compartida del grupo para la API de FitCore (basada en docs/contrato-api.md).\n\n1. Importar los environments desde postman/environments/ (Local y Producción).\n2. Seleccionar el environment activo arriba a la derecha en Postman.\n3. Ejecutar Auth > Login para guardar automáticamente el JWT en {{token}}.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
@@ -13,6 +13,25 @@
     { "key": "token", "value": "" }
   ],
   "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Estado de la API",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["health"]
+            },
+            "description": "Comprueba que la API esté respondiendo."
+          }
+        }
+      ]
+    },
     {
       "name": "Auth",
       "item": [
@@ -168,7 +187,7 @@
                 }
               ]
             },
-            "description": "Lista paginada de usuarios. Solo Administración: ejecutar antes Auth > Login con admin@fitcore.com."
+            "description": "Lista paginada de usuarios. Solo Administración."
           }
         },
         {
@@ -181,7 +200,340 @@
               "host": ["{{baseUrl}}"],
               "path": ["usuarios", "1"]
             },
-            "description": "Detalle de un usuario por id. 404 si no existe. Solo Administración: ejecutar antes Auth > Login con admin@fitcore.com."
+            "description": "Detalle de un usuario por id. Solo Administración."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Alumnos",
+      "item": [
+        {
+          "name": "Listar alumnos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/alumnos?page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["alumnos"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" },
+                { "key": "sortBy", "value": "apellido", "disabled": true },
+                { "key": "order", "value": "asc", "disabled": true },
+                { "key": "search", "value": "gomez", "disabled": true },
+                {
+                  "key": "estado",
+                  "value": "activo",
+                  "description": "activo o baja",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Ver alumno",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/alumnos/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["alumnos", "1"]
+            }
+          }
+        },
+        {
+          "name": "Crear alumno",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuarioId\": 131,\n  \"dni\": \"40123456\",\n  \"nombre\": \"Juan\",\n  \"apellido\": \"Gómez\",\n  \"email\": \"juan@mail.com\",\n  \"telefono\": \"2915551234\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/alumnos",
+              "host": ["{{baseUrl}}"],
+              "path": ["alumnos"]
+            }
+          }
+        },
+        {
+          "name": "Modificar alumno",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuarioId\": 11,\n  \"dni\": \"43396013\",\n  \"nombre\": \"Lucía\",\n  \"apellido\": \"Gómez\",\n  \"email\": \"lucia.gomez88@gmail.com\",\n  \"telefono\": \"2916501511\",\n  \"estado\": \"activo\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/alumnos/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["alumnos", "1"]
+            }
+          }
+        },
+        {
+          "name": "Dar de baja alumno",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/alumnos/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["alumnos", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Profesores",
+      "item": [
+        {
+          "name": "Listar profesores",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/profesores?page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["profesores"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" },
+                { "key": "sortBy", "value": "apellido", "disabled": true },
+                { "key": "order", "value": "asc", "disabled": true },
+                { "key": "search", "value": "martinez", "disabled": true },
+                { "key": "especialidad", "value": "Yoga", "disabled": true }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Ver profesor",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/profesores/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["profesores", "1"]
+            }
+          }
+        },
+        {
+          "name": "Crear profesor",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuarioId\": 101,\n  \"dni\": \"30111222\",\n  \"nombre\": \"Martín\",\n  \"apellido\": \"López\",\n  \"email\": \"martin@mail.com\",\n  \"telefono\": \"2915559876\",\n  \"especialidad\": \"Funcional\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/profesores",
+              "host": ["{{baseUrl}}"],
+              "path": ["profesores"]
+            }
+          }
+        },
+        {
+          "name": "Modificar profesor",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuarioId\": 101,\n  \"dni\": \"30124567\",\n  \"nombre\": \"Federico\",\n  \"apellido\": \"Martínez\",\n  \"email\": \"federico.martinez@gmail.com\",\n  \"telefono\": \"2915001001\",\n  \"especialidad\": \"Musculación\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/profesores/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["profesores", "1"]
+            }
+          }
+        },
+        {
+          "name": "Eliminar profesor",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/profesores/7",
+              "host": ["{{baseUrl}}"],
+              "path": ["profesores", "7"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Clases",
+      "item": [
+        {
+          "name": "Listar clases",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/clases?page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["clases"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" },
+                { "key": "sortBy", "value": "nombre", "disabled": true },
+                { "key": "order", "value": "asc", "disabled": true },
+                { "key": "search", "value": "funcional", "disabled": true },
+                { "key": "tipo", "value": "Yoga", "disabled": true },
+                { "key": "profesorId", "value": "1", "disabled": true },
+                { "key": "diaSemana", "value": "lunes", "disabled": true },
+                { "key": "conCupo", "value": "true", "disabled": true }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Ver clase",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/clases/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["clases", "1"]
+            }
+          }
+        },
+        {
+          "name": "Crear clase",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Funcional mediodía\",\n  \"tipo\": \"Funcional\",\n  \"cupoMaximo\": 20,\n  \"profesorId\": 1,\n  \"horarios\": [\n    { \"diaSemana\": \"lunes\", \"horaInicio\": \"12:00\", \"horaFin\": \"13:00\" },\n    { \"diaSemana\": \"miercoles\", \"horaInicio\": \"12:00\", \"horaFin\": \"13:00\" }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/clases",
+              "host": ["{{baseUrl}}"],
+              "path": ["clases"]
+            }
+          }
+        },
+        {
+          "name": "Modificar clase",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Funcional inicial mañana\",\n  \"tipo\": \"Funcional\",\n  \"cupoMaximo\": 20,\n  \"profesorId\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/clases/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["clases", "1"]
+            }
+          }
+        },
+        {
+          "name": "Eliminar clase",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/clases/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["clases", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Horarios",
+      "item": [
+        {
+          "name": "Listar horarios",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/horarios?page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["horarios"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" },
+                { "key": "sortBy", "value": "diaSemana", "disabled": true },
+                { "key": "order", "value": "asc", "disabled": true },
+                { "key": "claseId", "value": "1", "disabled": true },
+                { "key": "diaSemana", "value": "lunes", "disabled": true },
+                { "key": "profesorId", "value": "1", "disabled": true }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Ver horario",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/horarios/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["horarios", "1"]
+            }
+          }
+        },
+        {
+          "name": "Crear horario",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"claseId\": 1,\n  \"diaSemana\": \"viernes\",\n  \"horaInicio\": \"18:00\",\n  \"horaFin\": \"19:00\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/horarios",
+              "host": ["{{baseUrl}}"],
+              "path": ["horarios"]
+            }
+          }
+        },
+        {
+          "name": "Modificar horario",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"diaSemana\": \"lunes\",\n  \"horaInicio\": \"08:00\",\n  \"horaFin\": \"09:00\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/horarios/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["horarios", "1"]
+            }
+          }
+        },
+        {
+          "name": "Eliminar horario",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/horarios/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["horarios", "1"]
+            }
           }
         }
       ]
@@ -223,7 +575,90 @@
                 }
               ]
             },
-            "description": "Lista paginada de inscripciones. Administración ve todas; Profesor, las de sus clases; Alumno, solo las suyas. Ejecutar antes Auth > Login."
+            "description": "Lista paginada de inscripciones. Administración ve todas; Profesor, las de sus clases; Alumno, solo las suyas."
+          }
+        },
+        {
+          "name": "Ver inscripción",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/inscripciones/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["inscripciones", "1"]
+            }
+          }
+        },
+        {
+          "name": "Crear inscripción",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"alumnoId\": 1,\n  \"claseId\": 6\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/inscripciones",
+              "host": ["{{baseUrl}}"],
+              "path": ["inscripciones"]
+            }
+          }
+        },
+        {
+          "name": "Cancelar inscripción",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/inscripciones/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["inscripciones", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cuotas",
+      "item": [
+        {
+          "name": "Listar cuotas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/cuotas?page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["cuotas"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" },
+                { "key": "sortBy", "value": "fechaVencimiento", "disabled": true },
+                { "key": "order", "value": "asc", "disabled": true },
+                { "key": "alumnoId", "value": "1", "disabled": true },
+                { "key": "periodo", "value": "2026-11", "disabled": true },
+                {
+                  "key": "estado",
+                  "value": "vencida",
+                  "description": "pagada, pendiente o vencida",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Ver cuota",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/cuotas/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["cuotas", "1"]
+            }
           }
         }
       ]
