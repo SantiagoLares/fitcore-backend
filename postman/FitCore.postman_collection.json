@@ -170,6 +170,19 @@
             },
             "description": "Lista paginada de usuarios. Solo Administración: ejecutar antes Auth > Login con admin@fitcore.com."
           }
+        },
+        {
+          "name": "Ver usuario",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["usuarios", "1"]
+            },
+            "description": "Detalle de un usuario por id. 404 si no existe. Solo Administración: ejecutar antes Auth > Login con admin@fitcore.com."
+          }
         }
       ]
     },
