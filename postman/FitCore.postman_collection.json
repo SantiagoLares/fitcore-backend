@@ -161,11 +161,30 @@
               "query": [
                 { "key": "page", "value": "1" },
                 { "key": "limit", "value": "10" },
-                { "key": "sortBy", "value": "id", "description": "nombre (por defecto), email o id" },
+                {
+                  "key": "sortBy",
+                  "value": "id",
+                  "description": "nombre (por defecto), email o id"
+                },
                 { "key": "order", "value": "desc", "description": "asc o desc" },
-                { "key": "search", "value": "", "description": "Busca en nombre o email", "disabled": true },
-                { "key": "perfil", "value": "Alumno", "description": "Alumno, Profesor o Administración", "disabled": true },
-                { "key": "activo", "value": "true", "description": "true o false", "disabled": true }
+                {
+                  "key": "search",
+                  "value": "",
+                  "description": "Busca en nombre o email",
+                  "disabled": true
+                },
+                {
+                  "key": "perfil",
+                  "value": "Alumno",
+                  "description": "Alumno, Profesor o Administración",
+                  "disabled": true
+                },
+                {
+                  "key": "activo",
+                  "value": "true",
+                  "description": "true o false",
+                  "disabled": true
+                }
               ]
             },
             "description": "Lista paginada de usuarios. Solo Administración."
@@ -204,7 +223,12 @@
                 { "key": "sortBy", "value": "apellido", "disabled": true },
                 { "key": "order", "value": "asc", "disabled": true },
                 { "key": "search", "value": "gomez", "disabled": true },
-                { "key": "estado", "value": "activo", "description": "activo o baja", "disabled": true }
+                {
+                  "key": "estado",
+                  "value": "activo",
+                  "description": "activo o baja",
+                  "disabled": true
+                }
               ]
             }
           }
@@ -529,12 +553,26 @@
               "query": [
                 { "key": "page", "value": "1" },
                 { "key": "limit", "value": "10" },
-                { "key": "sortBy", "value": "id", "description": "fechaInscripcion (por defecto) o id" },
+                {
+                  "key": "sortBy",
+                  "value": "id",
+                  "description": "fechaInscripcion (por defecto) o id"
+                },
                 { "key": "order", "value": "desc", "description": "asc o desc" },
                 { "key": "alumnoId", "value": "1", "disabled": true },
                 { "key": "claseId", "value": "2", "disabled": true },
-                { "key": "estado", "value": "activa", "description": "activa o cancelada", "disabled": true },
-                { "key": "fecha", "value": "2026-10-01", "description": "AAAA-MM-DD", "disabled": true }
+                {
+                  "key": "estado",
+                  "value": "activa",
+                  "description": "activa o cancelada",
+                  "disabled": true
+                },
+                {
+                  "key": "fecha",
+                  "value": "2026-10-01",
+                  "description": "AAAA-MM-DD",
+                  "disabled": true
+                }
               ]
             },
             "description": "Lista paginada de inscripciones. Administración ve todas; Profesor, las de sus clases; Alumno, solo las suyas."
@@ -601,7 +639,12 @@
                 { "key": "order", "value": "asc", "disabled": true },
                 { "key": "alumnoId", "value": "1", "disabled": true },
                 { "key": "periodo", "value": "2026-11", "disabled": true },
-                { "key": "estado", "value": "vencida", "description": "pagada, pendiente o vencida", "disabled": true }
+                {
+                  "key": "estado",
+                  "value": "vencida",
+                  "description": "pagada, pendiente o vencida",
+                  "disabled": true
+                }
               ]
             }
           }
