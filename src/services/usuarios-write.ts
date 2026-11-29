@@ -130,6 +130,25 @@ export function modificarUsuario(
   return { ...usuario };
 }
 
+// PATCH /usuarios/:id/perfil: cambia solo el perfil (permisos).
+export function cambiarPerfil(
+  usuarios: Usuario[],
+  sesionId: number,
+  id: unknown,
+  body: unknown,
+): Usuario {
+  const usuario = buscarUsuario(usuarios, id);
+  const perfil = perfilValido(objeto(body).perfil);
+
+  if (usuario.id === sesionId && perfil !== 'Administración') {
+    throw new HttpError(409, 'SELF_LOCKOUT', 'No podés quitarte el perfil de Administración');
+  }
+
+  usuario.perfil = perfil;
+
+  return { ...usuario };
+}
+
 // DELETE /usuarios/:id: baja lógica (activo: false). Nadie puede darse de baja a sí mismo.
 export function darDeBajaUsuario(usuarios: Usuario[], sesionId: number, id: unknown): void {
   const usuario = buscarUsuario(usuarios, id);
