@@ -8,6 +8,7 @@ import { requerirSesion, verificarPerfil } from "../http/auth.js";
 import {
   alcanceDeSesion,
   listarInscripciones,
+  verificarAlcance,
 } from "../services/inscripciones.js";
 import {
   cancelarInscripcion,
@@ -31,13 +32,25 @@ inscripcionesRouter.get("/", requerirSesion, (req, res) => {
   return sendPaginated(res, resultado);
 });
 
-inscripcionesRouter.get("/:id", (req, res) => {
+// Primero valida el id (400) y que exista (404); después, el permiso del perfil (403).
+inscripcionesRouter.get("/:id", requerirSesion, (req, res) => {
+  const usuario = verificarPerfil(usuarios, res.locals.usuarioId, [
+    "Administración",
+    "Profesor",
+    "Alumno",
+  ]);
   const inscripcion = obtenerInscripcionPorId(
     inscripciones,
     req.params.id,
   );
 
-  return sendSuccess(res, inscripcion);
+  verificarAlcance(
+    inscripcion,
+    alcanceDeSesion(usuario, alumnos, profesoresMock, clases),
+  );
+
+  // Copia, para que nadie modifique el estado en memoria desde la respuesta.
+  return sendSuccess(res, structuredClone(inscripcion));
 });
 
 inscripcionesRouter.post("/", (req, res) => {
