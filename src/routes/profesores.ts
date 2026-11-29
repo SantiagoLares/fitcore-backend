@@ -10,11 +10,9 @@ import {
 } from '../services/profesores.js';
 import type { Profesor } from '../models/profesor.js';
 import clasesMock from '../mocks/clases.json';
-import usuariosMock from '../mocks/usuarios.json';
-import type { Usuario } from '../models/usuario.js';
+import { usuarios } from '../data/usuarios.js';
 
 const profesores: Profesor[] = structuredClone(profesoresMock);
-const usuarios: Usuario[] = structuredClone(usuariosMock) as Usuario[];
 
 const profesoresRouter = Router();
 

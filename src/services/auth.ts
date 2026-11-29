@@ -34,7 +34,7 @@ export interface Sesion {
   usuario: Usuario;
 }
 
-function objeto(valor: unknown): Record<string, unknown> {
+export function objeto(valor: unknown): Record<string, unknown> {
   if (valor === null || typeof valor !== 'object' || Array.isArray(valor)) {
     throw new HttpError(400, 'INVALID_BODY', 'Se espera un objeto JSON');
   }
@@ -42,7 +42,7 @@ function objeto(valor: unknown): Record<string, unknown> {
   return valor as Record<string, unknown>;
 }
 
-function textoObligatorio(valor: unknown, campo: string): string {
+export function textoObligatorio(valor: unknown, campo: string): string {
   if (typeof valor !== 'string' || valor.trim() === '') {
     throw new HttpError(400, 'INVALID_BODY', `${campo} es obligatorio y debe ser un texto`);
   }
@@ -50,7 +50,7 @@ function textoObligatorio(valor: unknown, campo: string): string {
   return valor.trim();
 }
 
-function emailValido(valor: unknown): string {
+export function emailValido(valor: unknown): string {
   const email = textoObligatorio(valor, 'email').toLowerCase();
 
   if (!formatoEmail.test(email)) {
@@ -69,7 +69,7 @@ function passwordObligatoria(valor: unknown): string {
 }
 
 // Contraseña que se va a guardar: además de obligatoria, con un largo mínimo.
-function passwordNueva(valor: unknown): string {
+export function passwordNueva(valor: unknown): string {
   const password = passwordObligatoria(valor);
 
   if (password.length < LARGO_MINIMO_PASSWORD) {
