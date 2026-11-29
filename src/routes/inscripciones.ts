@@ -1,8 +1,14 @@
 import { Router } from "express";
 import { clases } from "../data/clases.js";
 import { alumnos, inscripciones } from "../data/inscripciones.js";
+import { usuarios } from "../data/usuarios.js";
+import profesoresMock from "../mocks/profesores.json";
 import { sendPaginated, sendSuccess } from "../http/response.js";
-import { queryList, readPagination } from "../http/list-query.js";
+import { requerirSesion, verificarPerfil } from "../http/auth.js";
+import {
+  alcanceDeSesion,
+  listarInscripciones,
+} from "../services/inscripciones.js";
 import {
   cancelarInscripcion,
   crearInscripcion,
@@ -11,16 +17,16 @@ import {
 
 const inscripcionesRouter = Router();
 
-inscripcionesRouter.get("/", (req, res) => {
-  const pagination = readPagination({
-    page: req.query.page,
-    limit: req.query.limit,
-  });
+// Admin ve todas; Profesor, las de sus clases; Alumno, solo las suyas (contrato).
+inscripcionesRouter.get("/", requerirSesion, (req, res) => {
+  const usuario = verificarPerfil(usuarios, res.locals.usuarioId, [
+    "Administración",
+    "Profesor",
+    "Alumno",
+  ]);
+  const alcance = alcanceDeSesion(usuario, alumnos, profesoresMock, clases);
 
-  const resultado = queryList(inscripciones, {
-    ...pagination,
-    compare: (a, b) => a.id - b.id,
-  });
+  const resultado = listarInscripciones(inscripciones, req.query, alcance);
 
   return sendPaginated(res, resultado);
 });
