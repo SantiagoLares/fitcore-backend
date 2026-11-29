@@ -267,6 +267,9 @@ La contraseña nunca se devuelve en ninguna respuesta.
 
 Los mismos campos que el POST, más `activo`. `password` es opcional: si no se envía, no cambia.
 
+- Un usuario no puede desactivarse a sí mismo (`activo: false`) ni quitarse el perfil `Administración` → `409`.
+- Email ya usado por otro usuario → `409`.
+
 ### DELETE
 
 Cambia `activo` a `false`; el usuario ya no puede iniciar sesión. Un usuario no puede darse de baja a sí mismo → `409`.
