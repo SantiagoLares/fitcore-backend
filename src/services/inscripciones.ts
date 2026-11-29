@@ -147,3 +147,17 @@ export function listarInscripciones(
   // Copias, para que nadie modifique el estado en memoria desde la respuesta.
   return { ...resultado, data: resultado.data.map((item) => structuredClone(item)) };
 }
+
+// GET /inscripciones/:id: la sesión solo puede ver una inscripción dentro de su alcance.
+// Alumno: solo las suyas; Profesor: solo las de sus clases; Administración: todas.
+export function verificarAlcance(
+  inscripcion: Inscripcion,
+  alcance: AlcanceInscripciones | undefined,
+): void {
+  if (
+    (alcance?.alumnoId !== undefined && inscripcion.alumno.id !== alcance.alumnoId) ||
+    (alcance?.claseIds !== undefined && !alcance.claseIds.has(inscripcion.clase.id))
+  ) {
+    throw new HttpError(403, 'FORBIDDEN', 'No tenés permiso para ver esta inscripción');
+  }
+}
