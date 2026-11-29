@@ -87,11 +87,11 @@ Todos los `GET` de listado aceptan estos parámetros, con las mismas reglas:
 
 ### Permisos
 
-| Perfil         | Acceso                                                                                          |
-| -------------- | ----------------------------------------------------------------------------------------------- |
-| Administración | Todo                                                                                            |
-| Profesor       | Lectura de sus clases, sus horarios y las inscripciones a sus clases                            |
-| Alumno         | Lectura de sus propios datos, inscripciones, cuotas y pagos, y de la lista de clases y horarios |
+| Perfil         | Acceso                                                                                                                                                        |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Administración | Todo                                                                                                                                                          |
+| Profesor       | Lectura de sus clases, sus horarios y las inscripciones a sus clases                                                                                          |
+| Alumno         | Lectura de sus propios datos, inscripciones, cuotas y pagos, y de la lista de clases y horarios; inscribirse a una clase y cancelar sus propias inscripciones |
 
 Si una sesión intenta algo fuera de su perfil, la API responde `403`.
 
@@ -592,10 +592,13 @@ No hay `PUT`: una inscripción solo se crea o se cancela.
 - El alumno ya tiene una inscripción activa en esa clase → `409`.
 - La clase no tiene cupos disponibles → `409`.
 - Si existe una inscripción cancelada del mismo alumno en la misma clase, se reactiva (vuelve a `activa`, con fecha del día) y la respuesta es `200`, porque el DER no permite dos inscripciones del mismo alumno a la misma clase.
+- Un alumno solo puede inscribirse a sí mismo (su propio `alumnoId`); con otro `alumnoId`, o con perfil Profesor → `403`.
 
 ### DELETE
 
 Cambia el `estado` a `cancelada` y libera el cupo. Si ya estaba cancelada → `409`.
+
+- Un alumno solo puede cancelar sus propias inscripciones; una ajena, o con perfil Profesor → `403`.
 
 ---
 
