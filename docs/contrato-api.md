@@ -562,8 +562,8 @@ No hay `PUT`: una inscripción solo se crea o se cancela.
 
 ### Listado
 
-- `sortBy` permitido: `fechaInscripcion` (por defecto).
-- Filtros: `alumnoId`, `claseId`, `estado`.
+- `sortBy` permitido: `fechaInscripcion` (por defecto), `id`.
+- Filtros: `alumnoId`, `claseId`, `estado`, `fecha` (`AAAA-MM-DD`, fecha de inscripción exacta).
 
 ### POST
 
