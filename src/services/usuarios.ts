@@ -98,3 +98,19 @@ export function listarUsuarios(usuarios: readonly Usuario[], query: Query) {
   // Copias, para que nadie modifique el estado en memoria desde la respuesta.
   return { ...resultado, data: resultado.data.map((usuario) => ({ ...usuario })) };
 }
+
+// GET /usuarios/:id: id inválido → 400; si no existe → 404.
+export function obtenerUsuarioPorId(usuarios: readonly Usuario[], id: unknown): Usuario {
+  if (typeof id !== 'string' || !/^[1-9]\d*$/.test(id) || !Number.isSafeInteger(Number(id))) {
+    throw new HttpError(400, 'INVALID_ID', 'El ID debe ser un entero positivo');
+  }
+
+  const usuario = usuarios.find((item) => item.id === Number(id));
+
+  if (!usuario) {
+    throw new HttpError(404, 'USER_NOT_FOUND', 'Usuario no encontrado');
+  }
+
+  // Copia, para que nadie modifique el estado en memoria desde la respuesta.
+  return { ...usuario };
+}
