@@ -2,17 +2,25 @@ import { Router } from "express";
 import { clases } from "../data/clases.js";
 import { alumnos, inscripciones } from "../data/inscripciones.js";
 import { sendPaginated, sendSuccess } from "../http/response.js";
+import { queryList, readPagination } from "../http/list-query.js";
 import {
   cancelarInscripcion,
   crearInscripcion,
-  listarInscripciones,
   obtenerInscripcionPorId,
 } from "../services/inscripciones-write.js";
 
 const inscripcionesRouter = Router();
 
 inscripcionesRouter.get("/", (req, res) => {
-  const resultado = listarInscripciones(inscripciones, req.query);
+  const pagination = readPagination({
+    page: req.query.page,
+    limit: req.query.limit,
+  });
+
+  const resultado = queryList(inscripciones, {
+    ...pagination,
+    compare: (a, b) => a.id - b.id,
+  });
 
   return sendPaginated(res, resultado);
 });
