@@ -223,13 +223,14 @@ Respuesta `200`, con la misma forma que `GET /auth/me`:
 
 Solo Administración.
 
-| Método | Ruta                   | Descripción    | Códigos            |
-| ------ | ---------------------- | -------------- | ------------------ |
-| GET    | `/api/v1/usuarios`     | Lista paginada | 200, 400           |
-| GET    | `/api/v1/usuarios/:id` | Detalle        | 200, 400, 404      |
-| POST   | `/api/v1/usuarios`     | Alta           | 201, 400, 409      |
-| PUT    | `/api/v1/usuarios/:id` | Modificación   | 200, 400, 404, 409 |
-| DELETE | `/api/v1/usuarios/:id` | Baja lógica    | 204, 400, 404, 409 |
+| Método | Ruta                          | Descripción    | Códigos            |
+| ------ | ----------------------------- | -------------- | ------------------ |
+| GET    | `/api/v1/usuarios`            | Lista paginada | 200, 400           |
+| GET    | `/api/v1/usuarios/:id`        | Detalle        | 200, 400, 404      |
+| POST   | `/api/v1/usuarios`            | Alta           | 201, 400, 409      |
+| PUT    | `/api/v1/usuarios/:id`        | Modificación   | 200, 400, 404, 409 |
+| PATCH  | `/api/v1/usuarios/:id/perfil` | Cambiar perfil | 200, 400, 404, 409 |
+| DELETE | `/api/v1/usuarios/:id`        | Baja lógica    | 204, 400, 404, 409 |
 
 ### Campos
 
@@ -269,6 +270,18 @@ Los mismos campos que el POST, más `activo`. `password` es opcional: si no se e
 
 - Un usuario no puede desactivarse a sí mismo (`activo: false`) ni quitarse el perfil `Administración` → `409`.
 - Email ya usado por otro usuario → `409`.
+
+### PATCH /usuarios/:id/perfil
+
+Cambia solo el perfil del usuario (permisos). El resto de los datos no cambia.
+
+```json
+{ "perfil": "Profesor" }
+```
+
+- Respuesta `200` con el usuario completo, con la misma forma que en el detalle.
+- `perfil` obligatorio: `Alumno`, `Profesor` o `Administración`; otro valor → `400`.
+- Un usuario no puede quitarse a sí mismo el perfil `Administración` → `409`.
 
 ### DELETE
 
