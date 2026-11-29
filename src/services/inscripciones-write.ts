@@ -1,10 +1,7 @@
 import { HttpError } from "../http/error-handler.js";
-import { queryList, readPagination } from "../http/list-query.js";
 import type { Alumno } from "../models/alumno.js";
 import type { Clase } from "../models/clase.js";
 import type { Inscripcion } from "../models/inscripcion.js";
-
-type Query = Record<string, unknown>;
 
 function enteroPositivo(valor: unknown, campo: string): number {
   if (
@@ -36,100 +33,6 @@ function leerId(valor: unknown): number {
   }
 
   return Number(valor);
-}
-
-function texto(query: Query, campo: string): string | undefined {
-  const valor = query[campo];
-
-  if (valor === undefined) return undefined;
-
-  if (typeof valor !== "string") {
-    throw new HttpError(
-      400,
-      "INVALID_QUERY",
-      `${campo} debe ser un único texto`,
-    );
-  }
-
-  return valor.trim();
-}
-
-function idFiltro(query: Query, campo: string): number | undefined {
-  const valor = texto(query, campo);
-
-  if (valor === undefined) return undefined;
-
-  if (
-    !/^[1-9]\d*$/.test(valor) ||
-    !Number.isSafeInteger(Number(valor))
-  ) {
-    throw new HttpError(
-      400,
-      "INVALID_FILTER",
-      `${campo} debe ser un entero positivo`,
-    );
-  }
-
-  return Number(valor);
-}
-
-export function listarInscripciones(
-  inscripciones: readonly Inscripcion[],
-  query: Query,
-) {
-  const pagination = readPagination({
-    page: query.page,
-    limit: query.limit,
-  });
-
-  const alumnoId = idFiltro(query, "alumnoId");
-  const claseId = idFiltro(query, "claseId");
-  const estado = texto(query, "estado");
-  const sortBy = texto(query, "sortBy") ?? "fechaInscripcion";
-  const order = texto(query, "order") ?? "asc";
-
-  if (
-    estado !== undefined &&
-    estado !== "activa" &&
-    estado !== "cancelada"
-  ) {
-    throw new HttpError(
-      400,
-      "INVALID_FILTER",
-      "estado debe ser activa o cancelada",
-    );
-  }
-
-  if (sortBy !== "fechaInscripcion") {
-    throw new HttpError(
-      400,
-      "INVALID_SORT",
-      "Solo se permite ordenar por fechaInscripcion",
-    );
-  }
-
-  if (order !== "asc" && order !== "desc") {
-    throw new HttpError(
-      400,
-      "INVALID_ORDER",
-      "order debe ser asc o desc",
-    );
-  }
-
-  const direccion = order === "asc" ? 1 : -1;
-
-  return queryList(inscripciones, {
-    ...pagination,
-    filter: (item) =>
-      (alumnoId === undefined || item.alumno.id === alumnoId) &&
-      (claseId === undefined || item.clase.id === claseId) &&
-      (estado === undefined || item.estado === estado),
-    compare: (a, b) =>
-      (
-        a.fechaInscripcion.localeCompare(b.fechaInscripcion) ||
-        a.id - b.id
-      ) * direccion,
-  });
 }
 
 export function obtenerInscripcionPorId(
