@@ -1,38 +1,20 @@
 import { Router } from "express";
+import { clases } from "../data/clases.js";
+import { alumnos, inscripciones } from "../data/inscripciones.js";
+import { sendPaginated, sendSuccess } from "../http/response.js";
 import {
-  alumnos,
-  clases,
-  inscripciones,
-} from "../data/gimnasio.js";
-import {
-  queryList,
-  readPagination,
-} from "../http/list-query.js";
-import {
-  sendPaginated,
-  sendSuccess,
-} from "../http/response.js";
-import {
+  cancelarInscripcion,
   crearInscripcion,
-  eliminarInscripcion,
-  modificarInscripcion,
+  listarInscripciones,
   obtenerInscripcionPorId,
 } from "../services/inscripciones-write.js";
 
 const inscripcionesRouter = Router();
 
 inscripcionesRouter.get("/", (req, res) => {
-  const pagination = readPagination({
-    page: req.query.page,
-    limit: req.query.limit,
-  });
+  const resultado = listarInscripciones(inscripciones, req.query);
 
-  const result = queryList(inscripciones, {
-    ...pagination,
-    compare: (a, b) => a.id - b.id,
-  });
-
-  return sendPaginated(res, result);
+  return sendPaginated(res, resultado);
 });
 
 inscripcionesRouter.get("/:id", (req, res) => {
@@ -45,49 +27,22 @@ inscripcionesRouter.get("/:id", (req, res) => {
 });
 
 inscripcionesRouter.post("/", (req, res) => {
-  const inscripcion = crearInscripcion(
+  const { inscripcion, creada } = crearInscripcion(
     inscripciones,
     alumnos,
     clases,
     req.body,
   );
 
-  res.location(`/api/v1/inscripciones/${inscripcion.id}`);
+  if (creada) {
+    res.location(`/api/v1/inscripciones/${inscripcion.id}`);
+  }
 
-  return sendSuccess(res, inscripcion, 201);
-});
-
-inscripcionesRouter.put("/:id", (req, res) => {
-  const inscripcion = modificarInscripcion(
-    inscripciones,
-    alumnos,
-    clases,
-    req.params.id,
-    req.body,
-  );
-
-  return sendSuccess(res, inscripcion);
-});
-
-inscripcionesRouter.patch("/:id", (req, res) => {
-  const inscripcion = modificarInscripcion(
-    inscripciones,
-    alumnos,
-    clases,
-    req.params.id,
-    req.body,
-    true,
-  );
-
-  return sendSuccess(res, inscripcion);
+  return sendSuccess(res, inscripcion, creada ? 201 : 200);
 });
 
 inscripcionesRouter.delete("/:id", (req, res) => {
-  eliminarInscripcion(
-    inscripciones,
-    clases,
-    req.params.id,
-  );
+  cancelarInscripcion(inscripciones, clases, req.params.id);
 
   return res.status(204).send();
 });

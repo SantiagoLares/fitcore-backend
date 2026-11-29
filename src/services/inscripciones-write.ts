@@ -1,59 +1,12 @@
 import { HttpError } from "../http/error-handler.js";
+import { queryList, readPagination } from "../http/list-query.js";
 import type { Alumno } from "../models/alumno.js";
 import type { Clase } from "../models/clase.js";
-import type {
-  EstadoInscripcion,
-  Inscripcion,
-} from "../models/inscripcion.js";
+import type { Inscripcion } from "../models/inscripcion.js";
 
-interface DatosInscripcion {
-  alumnoId: number;
-  claseId: number;
-  fechaInscripcion: string;
-  estado: EstadoInscripcion;
-}
+type Query = Record<string, unknown>;
 
-const camposPermitidos = [
-  "alumnoId",
-  "claseId",
-  "fechaInscripcion",
-  "estado",
-];
-
-function objeto(valor: unknown): Record<string, unknown> {
-  if (
-    valor === null ||
-    typeof valor !== "object" ||
-    Array.isArray(valor)
-  ) {
-    throw new HttpError(
-      400,
-      "INVALID_BODY",
-      "Se espera un objeto JSON",
-    );
-  }
-
-  const entrada = valor as Record<string, unknown>;
-
-  if (
-    Object.keys(entrada).some(
-      (campo) => !camposPermitidos.includes(campo),
-    )
-  ) {
-    throw new HttpError(
-      400,
-      "INVALID_BODY",
-      "Solo se permiten alumnoId, claseId, fechaInscripcion y estado",
-    );
-  }
-
-  return entrada;
-}
-
-function enteroPositivo(
-  valor: unknown,
-  campo: string,
-): number {
+function enteroPositivo(valor: unknown, campo: string): number {
   if (
     typeof valor !== "number" ||
     !Number.isSafeInteger(valor) ||
@@ -85,55 +38,98 @@ function leerId(valor: unknown): number {
   return Number(valor);
 }
 
-function fechaValida(valor: unknown): string {
-  if (
-    typeof valor !== "string" ||
-    !/^\d{4}-\d{2}-\d{2}$/.test(valor)
-  ) {
+function texto(query: Query, campo: string): string | undefined {
+  const valor = query[campo];
+
+  if (valor === undefined) return undefined;
+
+  if (typeof valor !== "string") {
     throw new HttpError(
       400,
-      "INVALID_DATE",
-      "fechaInscripcion debe tener formato AAAA-MM-DD",
+      "INVALID_QUERY",
+      `${campo} debe ser un único texto`,
     );
   }
 
-  const fecha = new Date(`${valor}T00:00:00.000Z`);
-
-  if (
-    !Number.isFinite(fecha.getTime()) ||
-    fecha.toISOString().slice(0, 10) !== valor
-  ) {
-    throw new HttpError(
-      400,
-      "INVALID_DATE",
-      "fechaInscripcion no es una fecha válida",
-    );
-  }
-
-  return valor;
+  return valor.trim();
 }
 
-function estadoValido(valor: unknown): EstadoInscripcion {
-  if (valor !== "activa" && valor !== "cancelada") {
+function idFiltro(query: Query, campo: string): number | undefined {
+  const valor = texto(query, campo);
+
+  if (valor === undefined) return undefined;
+
+  if (
+    !/^[1-9]\d*$/.test(valor) ||
+    !Number.isSafeInteger(Number(valor))
+  ) {
     throw new HttpError(
       400,
-      "INVALID_STATE",
+      "INVALID_FILTER",
+      `${campo} debe ser un entero positivo`,
+    );
+  }
+
+  return Number(valor);
+}
+
+export function listarInscripciones(
+  inscripciones: readonly Inscripcion[],
+  query: Query,
+) {
+  const pagination = readPagination({
+    page: query.page,
+    limit: query.limit,
+  });
+
+  const alumnoId = idFiltro(query, "alumnoId");
+  const claseId = idFiltro(query, "claseId");
+  const estado = texto(query, "estado");
+  const sortBy = texto(query, "sortBy") ?? "fechaInscripcion";
+  const order = texto(query, "order") ?? "asc";
+
+  if (
+    estado !== undefined &&
+    estado !== "activa" &&
+    estado !== "cancelada"
+  ) {
+    throw new HttpError(
+      400,
+      "INVALID_FILTER",
       "estado debe ser activa o cancelada",
     );
   }
 
-  return valor;
-}
+  if (sortBy !== "fechaInscripcion") {
+    throw new HttpError(
+      400,
+      "INVALID_SORT",
+      "Solo se permite ordenar por fechaInscripcion",
+    );
+  }
 
-function validarDatos(
-  entrada: Record<string, unknown>,
-): DatosInscripcion {
-  return {
-    alumnoId: enteroPositivo(entrada.alumnoId, "alumnoId"),
-    claseId: enteroPositivo(entrada.claseId, "claseId"),
-    fechaInscripcion: fechaValida(entrada.fechaInscripcion),
-    estado: estadoValido(entrada.estado),
-  };
+  if (order !== "asc" && order !== "desc") {
+    throw new HttpError(
+      400,
+      "INVALID_ORDER",
+      "order debe ser asc o desc",
+    );
+  }
+
+  const direccion = order === "asc" ? 1 : -1;
+
+  return queryList(inscripciones, {
+    ...pagination,
+    filter: (item) =>
+      (alumnoId === undefined || item.alumno.id === alumnoId) &&
+      (claseId === undefined || item.clase.id === claseId) &&
+      (estado === undefined || item.estado === estado),
+    compare: (a, b) =>
+      (
+        a.fechaInscripcion.localeCompare(b.fechaInscripcion) ||
+        a.id - b.id
+      ) * direccion,
+  });
 }
 
 export function obtenerInscripcionPorId(
@@ -141,10 +137,7 @@ export function obtenerInscripcionPorId(
   id: unknown,
 ): Inscripcion {
   const numero = leerId(id);
-
-  const inscripcion = inscripciones.find(
-    (item) => item.id === numero,
-  );
+  const inscripcion = inscripciones.find((item) => item.id === numero);
 
   if (!inscripcion) {
     throw new HttpError(
@@ -157,16 +150,66 @@ export function obtenerInscripcionPorId(
   return inscripcion;
 }
 
-function construirInscripcion(
-  id: number,
-  datos: DatosInscripcion,
+function cambiarCupos(clase: Clase, variacion: number): void {
+  const ocupados = clase.cuposOcupados + variacion;
+
+  if (!Number.isSafeInteger(ocupados) || ocupados < 0) {
+    throw new HttpError(
+      409,
+      "CAPACITY_CONFLICT",
+      "Los cupos de la clase son inconsistentes",
+    );
+  }
+
+  if (ocupados > clase.cupoMaximo) {
+    throw new HttpError(
+      409,
+      "CLASS_FULL",
+      "La clase no tiene cupos disponibles",
+    );
+  }
+
+  clase.cuposOcupados = ocupados;
+  clase.cuposDisponibles = clase.cupoMaximo - ocupados;
+}
+
+export function crearInscripcion(
+  inscripciones: Inscripcion[],
   alumnos: readonly Alumno[],
-  clases: readonly Clase[],
-  inscripciones: readonly Inscripcion[],
-): Inscripcion {
-  const alumno = alumnos.find(
-    (item) => item.id === datos.alumnoId,
-  );
+  clases: Clase[],
+  body: unknown,
+): { inscripcion: Inscripcion; creada: boolean } {
+  if (
+    body === null ||
+    typeof body !== "object" ||
+    Array.isArray(body)
+  ) {
+    throw new HttpError(
+      400,
+      "INVALID_BODY",
+      "Se espera un objeto JSON",
+    );
+  }
+
+  const entrada = body as Record<string, unknown>;
+
+  if (
+    Object.keys(entrada).some(
+      (campo) => campo !== "alumnoId" && campo !== "claseId",
+    )
+  ) {
+    throw new HttpError(
+      400,
+      "INVALID_BODY",
+      "Solo se permiten alumnoId y claseId",
+    );
+  }
+
+  const alumnoId = enteroPositivo(entrada.alumnoId, "alumnoId");
+  const claseId = enteroPositivo(entrada.claseId, "claseId");
+
+  const alumno = alumnos.find((item) => item.id === alumnoId);
+  const clase = clases.find((item) => item.id === claseId);
 
   if (!alumno) {
     throw new HttpError(
@@ -176,10 +219,6 @@ function construirInscripcion(
     );
   }
 
-  const clase = clases.find(
-    (item) => item.id === datos.claseId,
-  );
-
   if (!clase) {
     throw new HttpError(
       400,
@@ -188,128 +227,47 @@ function construirInscripcion(
     );
   }
 
-  if (
-    datos.estado === "activa" &&
-    alumno.estado !== "activo"
-  ) {
+  if (alumno.estado !== "activo") {
     throw new HttpError(
       409,
       "INACTIVE_STUDENT",
-      "No se puede activar la inscripción de un alumno dado de baja",
+      "No se puede inscribir a un alumno dado de baja",
     );
   }
 
-  if (datos.fechaInscripcion < alumno.fechaAlta) {
-    throw new HttpError(
-      400,
-      "INVALID_DATE",
-      "La inscripción no puede ser anterior al alta del alumno",
-    );
-  }
-
-  const duplicada = inscripciones.some(
+  const existente = inscripciones.find(
     (item) =>
-      item.id !== id &&
-      item.alumno.id === datos.alumnoId &&
-      item.clase.id === datos.claseId,
+      item.alumno.id === alumnoId &&
+      item.clase.id === claseId,
   );
 
-  if (duplicada) {
+  if (existente?.estado === "activa") {
     throw new HttpError(
       409,
       "DUPLICATE_ENROLLMENT",
-      "Ya existe una inscripción de este alumno a esta clase; modificá la existente",
+      "El alumno ya tiene una inscripción activa en esta clase",
     );
   }
 
-  return {
-    id,
-    alumno: {
+  const fechaInscripcion = new Date().toISOString().slice(0, 10);
+
+  if (existente) {
+    cambiarCupos(clase, 1);
+
+    existente.estado = "activa";
+    existente.fechaInscripcion = fechaInscripcion;
+    existente.alumno = {
       id: alumno.id,
       nombre: alumno.nombre,
       apellido: alumno.apellido,
-    },
-    clase: {
+    };
+    existente.clase = {
       id: clase.id,
       nombre: clase.nombre,
-    },
-    fechaInscripcion: datos.fechaInscripcion,
-    estado: datos.estado,
-  };
-}
+    };
 
-// Calcula y valida todos los cambios antes de tocar los contadores.
-// También permite trasladar una inscripción entre clases.
-function actualizarCupos(
-  clases: Clase[],
-  anterior: Inscripcion | undefined,
-  siguiente: Inscripcion | undefined,
-): void {
-  const cambios = new Map<number, number>();
-
-  if (anterior?.estado === "activa") {
-    cambios.set(anterior.clase.id, -1);
+    return { inscripcion: existente, creada: false };
   }
-
-  if (siguiente?.estado === "activa") {
-    cambios.set(
-      siguiente.clase.id,
-      (cambios.get(siguiente.clase.id) ?? 0) + 1,
-    );
-  }
-
-  const actualizaciones: {
-    clase: Clase;
-    ocupados: number;
-  }[] = [];
-
-  for (const [claseId, variacion] of cambios) {
-    if (variacion === 0) continue;
-
-    const clase = clases.find((item) => item.id === claseId);
-
-    if (!clase) {
-      throw new HttpError(
-        409,
-        "CLASS_NOT_AVAILABLE",
-        "La clase de la inscripción ya no está disponible",
-      );
-    }
-
-    const ocupados = clase.cuposOcupados + variacion;
-
-    if (!Number.isSafeInteger(ocupados) || ocupados < 0) {
-      throw new HttpError(
-        409,
-        "CAPACITY_CONFLICT",
-        "Los cupos de la clase son inconsistentes",
-      );
-    }
-
-    if (ocupados > clase.cupoMaximo) {
-      throw new HttpError(
-        409,
-        "CLASS_FULL",
-        "La clase no tiene cupos disponibles",
-      );
-    }
-
-    actualizaciones.push({ clase, ocupados });
-  }
-
-  for (const { clase, ocupados } of actualizaciones) {
-    clase.cuposOcupados = ocupados;
-    clase.cuposDisponibles = clase.cupoMaximo - ocupados;
-  }
-}
-
-export function crearInscripcion(
-  inscripciones: Inscripcion[],
-  alumnos: readonly Alumno[],
-  clases: Clase[],
-  body: unknown,
-): Inscripcion {
-  const datos = validarDatos(objeto(body));
 
   const id =
     inscripciones.reduce(
@@ -321,82 +279,52 @@ export function crearInscripcion(
     throw new Error("No se puede generar un ID seguro");
   }
 
-  const nueva = construirInscripcion(
+  const nueva: Inscripcion = {
     id,
-    datos,
-    alumnos,
-    clases,
-    inscripciones,
-  );
+    alumno: {
+      id: alumno.id,
+      nombre: alumno.nombre,
+      apellido: alumno.apellido,
+    },
+    clase: {
+      id: clase.id,
+      nombre: clase.nombre,
+    },
+    fechaInscripcion,
+    estado: "activa",
+  };
 
-  actualizarCupos(clases, undefined, nueva);
+  cambiarCupos(clase, 1);
   inscripciones.push(nueva);
 
-  return nueva;
+  return { inscripcion: nueva, creada: true };
 }
 
-export function modificarInscripcion(
-  inscripciones: Inscripcion[],
-  alumnos: readonly Alumno[],
-  clases: Clase[],
-  id: unknown,
-  body: unknown,
-  parcial = false,
-): Inscripcion {
-  const actual = obtenerInscripcionPorId(inscripciones, id);
-  const entrada = objeto(body);
-
-  if (parcial && Object.keys(entrada).length === 0) {
-    throw new HttpError(
-      400,
-      "INVALID_BODY",
-      "Debés enviar al menos un campo para modificar",
-    );
-  }
-
-  const datos = validarDatos(
-    parcial
-      ? {
-          alumnoId: actual.alumno.id,
-          claseId: actual.clase.id,
-          fechaInscripcion: actual.fechaInscripcion,
-          estado: actual.estado,
-          ...entrada,
-        }
-      : entrada,
-  );
-
-  const modificada = construirInscripcion(
-    actual.id,
-    datos,
-    alumnos,
-    clases,
-    inscripciones,
-  );
-
-  actualizarCupos(clases, actual, modificada);
-
-  const indice = inscripciones.findIndex(
-    (item) => item.id === actual.id,
-  );
-
-  inscripciones[indice] = modificada;
-
-  return modificada;
-}
-
-export function eliminarInscripcion(
+export function cancelarInscripcion(
   inscripciones: Inscripcion[],
   clases: Clase[],
   id: unknown,
 ): void {
   const actual = obtenerInscripcionPorId(inscripciones, id);
 
-  actualizarCupos(clases, actual, undefined);
+  if (actual.estado === "cancelada") {
+    throw new HttpError(
+      409,
+      "ENROLLMENT_ALREADY_CANCELLED",
+      "La inscripción ya está cancelada",
+    );
+  }
 
-  const indice = inscripciones.findIndex(
-    (item) => item.id === actual.id,
-  );
+  const clase = clases.find((item) => item.id === actual.clase.id);
 
-  inscripciones.splice(indice, 1);
+  if (!clase) {
+    throw new HttpError(
+      409,
+      "CLASS_NOT_AVAILABLE",
+      "La clase de la inscripción ya no está disponible",
+    );
+  }
+
+  cambiarCupos(clase, -1);
+  actual.estado = "cancelada";
 }
