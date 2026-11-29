@@ -238,6 +238,23 @@
           }
         },
         {
+          "name": "Cambiar perfil",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"perfil\": \"Profesor\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/11/perfil",
+              "host": ["{{baseUrl}}"],
+              "path": ["usuarios", "11", "perfil"]
+            },
+            "description": "Cambia solo el perfil del usuario (Alumno, Profesor o Administración). 400 si el perfil no es válido, 404 si el usuario no existe, 409 si te quitás tu propio perfil de Administración. Solo Administración."
+          }
+        },
+        {
           "name": "Dar de baja usuario",
           "request": {
             "method": "DELETE",
