@@ -3,7 +3,12 @@ import { sendPaginated, sendSuccess } from '../http/response.js';
 import { requerirPerfil, requerirSesion } from '../http/auth.js';
 import { credenciales, usuarios } from '../data/usuarios.js';
 import { listarUsuarios, obtenerUsuarioPorId } from '../services/usuarios.js';
-import { crearUsuario, darDeBajaUsuario, modificarUsuario } from '../services/usuarios-write.js';
+import {
+  cambiarPerfil,
+  crearUsuario,
+  darDeBajaUsuario,
+  modificarUsuario,
+} from '../services/usuarios-write.js';
 
 const usuariosRouter = Router();
 
@@ -38,6 +43,12 @@ usuariosRouter.put('/:id', (req, res) => {
     req.params.id,
     req.body,
   );
+
+  return sendSuccess(res, usuario);
+});
+
+usuariosRouter.patch('/:id/perfil', (req, res) => {
+  const usuario = cambiarPerfil(usuarios, res.locals.usuarioId, req.params.id, req.body);
 
   return sendSuccess(res, usuario);
 });
