@@ -1,24 +1,22 @@
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
-
 import { sendSuccess } from "./http/response.js";
-import {
-  errorHandler,
-  notFound,
-} from "./http/error-handler.js";
-
-import clasesRouter from "./routes/clases.js";
+import { errorHandler, notFound } from "./http/error-handler.js";
 import authRouter from "./routes/auth.js";
+import alumnosRouter from "./routes/alumnos.js";
+import clasesRouter from "./routes/clases.js";
 import cuotasRouter from "./routes/cuotas.js";
+import horariosRouter from "./routes/horarios.js";
 import inscripcionesRouter from "./routes/inscripciones.js";
+import profesoresRouter from "./routes/profesores.js";
+import usuariosRouter from "./routes/usuarios.js";
 
 const app = express();
 
 app.use(
   cors({
-    origin:
-      process.env.CORS_ORIGIN ?? "http://localhost:5173",
+    origin: process.env.CORS_ORIGIN ?? "http://localhost:5173",
   }),
 );
 
@@ -34,9 +32,13 @@ apiRouter.get("/health", (_req, res) => {
 });
 
 apiRouter.use("/auth", authRouter);
+apiRouter.use("/alumnos", alumnosRouter);
 apiRouter.use("/clases", clasesRouter);
 apiRouter.use("/cuotas", cuotasRouter);
+apiRouter.use("/horarios", horariosRouter);
 apiRouter.use("/inscripciones", inscripcionesRouter);
+apiRouter.use("/profesores", profesoresRouter);
+apiRouter.use("/usuarios", usuariosRouter);
 
 app.use("/api/v1", apiRouter);
 
