@@ -172,6 +172,48 @@
           }
         }
       ]
+    },
+    {
+      "name": "Inscripciones",
+      "item": [
+        {
+          "name": "Listar inscripciones",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/inscripciones?page=1&limit=10&sortBy=id&order=desc",
+              "host": ["{{baseUrl}}"],
+              "path": ["inscripciones"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" },
+                {
+                  "key": "sortBy",
+                  "value": "id",
+                  "description": "fechaInscripcion (por defecto) o id"
+                },
+                { "key": "order", "value": "desc", "description": "asc o desc" },
+                { "key": "alumnoId", "value": "1", "disabled": true },
+                { "key": "claseId", "value": "2", "disabled": true },
+                {
+                  "key": "estado",
+                  "value": "activa",
+                  "description": "activa o cancelada",
+                  "disabled": true
+                },
+                {
+                  "key": "fecha",
+                  "value": "2026-10-01",
+                  "description": "AAAA-MM-DD",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Lista paginada de inscripciones. Administración ve todas; Profesor, las de sus clases; Alumno, solo las suyas. Ejecutar antes Auth > Login."
+          }
+        }
+      ]
     }
   ]
 }
