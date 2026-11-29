@@ -9,6 +9,7 @@ import {
   alcanceDeSesion,
   listarInscripciones,
   verificarAlcance,
+  verificarInscripcionPropia,
 } from "../services/inscripciones.js";
 import {
   cancelarInscripcion,
@@ -53,7 +54,17 @@ inscripcionesRouter.get("/:id", requerirSesion, (req, res) => {
   return sendSuccess(res, structuredClone(inscripcion));
 });
 
-inscripcionesRouter.post("/", (req, res) => {
+// Admin inscribe a cualquiera; Alumno, solo a sí mismo; Profesor no puede (contrato).
+inscripcionesRouter.post("/", requerirSesion, (req, res) => {
+  const usuario = verificarPerfil(usuarios, res.locals.usuarioId, [
+    "Administración",
+    "Alumno",
+  ]);
+  verificarInscripcionPropia(
+    alcanceDeSesion(usuario, alumnos, profesoresMock, clases),
+    req.body,
+  );
+
   const { inscripcion, creada } = crearInscripcion(
     inscripciones,
     alumnos,
@@ -68,7 +79,18 @@ inscripcionesRouter.post("/", (req, res) => {
   return sendSuccess(res, inscripcion, creada ? 201 : 200);
 });
 
-inscripcionesRouter.delete("/:id", (req, res) => {
+// Admin cancela cualquiera; Alumno, solo las suyas; Profesor no puede (contrato).
+inscripcionesRouter.delete("/:id", requerirSesion, (req, res) => {
+  const usuario = verificarPerfil(usuarios, res.locals.usuarioId, [
+    "Administración",
+    "Alumno",
+  ]);
+
+  verificarAlcance(
+    obtenerInscripcionPorId(inscripciones, req.params.id),
+    alcanceDeSesion(usuario, alumnos, profesoresMock, clases),
+  );
+
   cancelarInscripcion(inscripciones, clases, req.params.id);
 
   return res.status(204).send();
