@@ -48,7 +48,9 @@ test('cada pago respeta la interfaz Pago definida en src/models/pago.ts', () => 
 
     assert.deepEqual(Object.keys(pago.cuota.alumno).sort(), clavesAlumno);
     assert.ok(Number.isSafeInteger(pago.cuota.alumno.id) && pago.cuota.alumno.id > 0);
-    assert.ok(typeof pago.cuota.alumno.nombre === 'string' && pago.cuota.alumno.nombre.trim() !== '');
+    assert.ok(
+      typeof pago.cuota.alumno.nombre === 'string' && pago.cuota.alumno.nombre.trim() !== '',
+    );
     assert.ok(
       typeof pago.cuota.alumno.apellido === 'string' && pago.cuota.alumno.apellido.trim() !== '',
     );
