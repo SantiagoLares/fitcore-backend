@@ -231,3 +231,87 @@ export function cancelarInscripcion(
   cambiarCupos(clase, -1);
   actual.estado = "cancelada";
 }
+
+// PATCH: lo único que se modifica de una inscripción es su estado (contrato).
+// Cancelar libera el cupo; reactivar lo vuelve a ocupar, igual que el POST.
+export function modificarEstadoInscripcion(
+  inscripciones: Inscripcion[],
+  alumnos: readonly Alumno[],
+  clases: Clase[],
+  id: unknown,
+  body: unknown,
+): Inscripcion {
+  const actual = obtenerInscripcionPorId(inscripciones, id);
+
+  if (
+    body === null ||
+    typeof body !== "object" ||
+    Array.isArray(body)
+  ) {
+    throw new HttpError(
+      400,
+      "INVALID_BODY",
+      "Se espera un objeto JSON",
+    );
+  }
+
+  const entrada = body as Record<string, unknown>;
+
+  if (Object.keys(entrada).some((campo) => campo !== "estado")) {
+    throw new HttpError(
+      400,
+      "INVALID_BODY",
+      "Solo se permite modificar el estado",
+    );
+  }
+
+  const estado = entrada.estado;
+
+  if (estado !== "activa" && estado !== "cancelada") {
+    throw new HttpError(
+      400,
+      "INVALID_ESTADO",
+      "estado debe ser activa o cancelada",
+    );
+  }
+
+  if (actual.estado === estado) {
+    throw new HttpError(
+      409,
+      "ENROLLMENT_SAME_STATE",
+      `La inscripción ya está ${estado}`,
+    );
+  }
+
+  if (estado === "cancelada") {
+    cancelarInscripcion(inscripciones, clases, id);
+
+    return actual;
+  }
+
+  const alumno = alumnos.find((item) => item.id === actual.alumno.id);
+
+  if (!alumno || alumno.estado !== "activo") {
+    throw new HttpError(
+      409,
+      "INACTIVE_STUDENT",
+      "No se puede reactivar la inscripción de un alumno dado de baja",
+    );
+  }
+
+  const clase = clases.find((item) => item.id === actual.clase.id);
+
+  if (!clase) {
+    throw new HttpError(
+      409,
+      "CLASS_NOT_AVAILABLE",
+      "La clase de la inscripción ya no está disponible",
+    );
+  }
+
+  cambiarCupos(clase, 1);
+  actual.estado = "activa";
+  actual.fechaInscripcion = new Date().toISOString().slice(0, 10);
+
+  return actual;
+}

@@ -5,7 +5,7 @@ import { usuarios } from '../data/usuarios.js';
 import { requerirSesion, verificarPerfil } from '../http/auth.js';
 import { sendPaginated, sendSuccess } from '../http/response.js';
 import { alcancePagosDeSesion, listarPagos, obtenerPagoPorId } from '../services/pagos.js';
-import { crearPago, eliminarPago } from '../services/pagos-write.js';
+import { crearPago, eliminarPago, modificarPago } from '../services/pagos-write.js';
 
 const pagosRouter = Router();
 
@@ -35,6 +35,14 @@ pagosRouter.post('/', requerirSesion, (req, res) => {
   res.location(`/api/v1/pagos/${pago.id}`);
 
   return sendSuccess(res, pago, 201);
+});
+
+// Corrige medioPago y/o fechaPago. Solo Administración, igual que registrar y anular.
+pagosRouter.patch('/:id', requerirSesion, (req, res) => {
+  verificarPerfil(usuarios, res.locals.usuarioId, ['Administración']);
+  const pago = modificarPago(pagos, cuotas, req.params.id, req.body);
+
+  return sendSuccess(res, pago);
 });
 
 pagosRouter.delete('/:id', requerirSesion, (req, res) => {

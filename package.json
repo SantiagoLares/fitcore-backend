@@ -8,6 +8,7 @@
     "build": "tsc",
     "start": "node dist/server.js",
     "lint": "eslint .",
+    "test": "npm run build && node --test test/*.test.cjs",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },

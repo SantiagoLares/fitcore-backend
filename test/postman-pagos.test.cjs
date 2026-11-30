@@ -4,7 +4,7 @@ const fs = require('node:fs');
 
 const leerJson = (ruta) => JSON.parse(fs.readFileSync(ruta, 'utf8'));
 
-test('la colección incluye la carpeta Pagos con auth Bearer y los 4 endpoints', () => {
+test('la colección incluye la carpeta Pagos con auth Bearer y los 5 endpoints', () => {
   const coleccion = leerJson('postman/FitCore.postman_collection.json');
   const carpeta = coleccion.item.find((item) => item.name === 'Pagos');
 
@@ -19,8 +19,13 @@ test('la colección incluye la carpeta Pagos con auth Bearer y los 4 endpoints',
     ['Listar pagos', 'GET', '{{baseUrl}}/pagos'],
     ['Ver pago', 'GET', '{{baseUrl}}/pagos/{{pagoId}}'],
     ['Registrar pago', 'POST', '{{baseUrl}}/pagos'],
+    ['Modificar pago', 'PATCH', '{{baseUrl}}/pagos/{{pagoCreadoId}}'],
     ['Anular pago', 'DELETE', '{{baseUrl}}/pagos/{{pagoCreadoId}}'],
   ];
+
+  // Modificar usa el pago creado, así que tiene que ir antes de Anular.
+  const nombres = carpeta.item.map((item) => item.name);
+  assert.ok(nombres.indexOf('Modificar pago') < nombres.indexOf('Anular pago'));
 
   for (const [nombre, metodo, prefijoUrl] of esperados) {
     const req = carpeta.item.find((item) => item.name === nombre);
@@ -45,6 +50,7 @@ test('cada request de Pagos incluye ejemplos de respuesta de éxito y error', ()
     'Listar pagos': [200, 401, 403],
     'Ver pago': [200, 400, 404],
     'Registrar pago': [201, 400, 409],
+    'Modificar pago': [200, 400, 404],
     'Anular pago': [204, 404],
   };
 

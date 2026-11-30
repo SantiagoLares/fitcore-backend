@@ -562,9 +562,10 @@ Si es el único horario de la clase → `409`, porque toda clase debe tener al m
 | GET    | `/api/v1/inscripciones`     | Lista paginada                     | 200, 400           |
 | GET    | `/api/v1/inscripciones/:id` | Detalle                            | 200, 400, 404      |
 | POST   | `/api/v1/inscripciones`     | Inscribir a un alumno en una clase | 201, 200, 400, 409 |
+| PATCH  | `/api/v1/inscripciones/:id` | Cambiar el estado                  | 200, 400, 404, 409 |
 | DELETE | `/api/v1/inscripciones/:id` | Cancelar                           | 204, 400, 404, 409 |
 
-No hay `PUT`: una inscripción solo se crea o se cancela.
+De una inscripción solo se modifica el `estado`, con `PATCH`. No hay `PUT`: el alumno, la clase y la fecha no se editan.
 
 ### Campos
 
@@ -593,6 +594,20 @@ No hay `PUT`: una inscripción solo se crea o se cancela.
 - La clase no tiene cupos disponibles → `409`.
 - Si existe una inscripción cancelada del mismo alumno en la misma clase, se reactiva (vuelve a `activa`, con fecha del día) y la respuesta es `200`, porque el DER no permite dos inscripciones del mismo alumno a la misma clase.
 - Un alumno solo puede inscribirse a sí mismo (su propio `alumnoId`); con otro `alumnoId`, o con perfil Profesor → `403`.
+
+### PATCH
+
+```json
+{ "estado": "cancelada" }
+```
+
+- `estado` obligatorio: `activa` o `cancelada`. Otro valor, o cualquier otro campo → `400`.
+- Respuesta `200` con la inscripción completa, con la misma forma que en el detalle.
+- `cancelada`: libera el cupo, igual que el `DELETE`.
+- `activa`: reactiva la inscripción, ocupa el cupo y pone la fecha del día, igual que la reactivación del `POST`.
+- Ya estaba en ese estado → `409`.
+- Al reactivar: la clase no tiene cupos disponibles, o el alumno tiene estado `baja` → `409`.
+- Un alumno solo puede modificar sus propias inscripciones; una ajena, o con perfil Profesor → `403`.
 
 ### DELETE
 
@@ -664,9 +679,10 @@ Si la cuota ya está pagada → `409`.
 | GET    | `/api/v1/pagos`     | Lista paginada                 | 200, 400      |
 | GET    | `/api/v1/pagos/:id` | Detalle                        | 200, 400, 404 |
 | POST   | `/api/v1/pagos`     | Registrar el pago de una cuota | 201, 400, 409 |
+| PATCH  | `/api/v1/pagos/:id` | Corregir medio y fecha         | 200, 400, 404 |
 | DELETE | `/api/v1/pagos/:id` | Anular                         | 204, 400, 404 |
 
-No hay `PUT`: un pago mal cargado se anula y se registra de nuevo, para que quede trazabilidad.
+De un pago solo se corrigen `medioPago` y `fechaPago`, con `PATCH`. No hay `PUT`: si el monto o la cuota están mal, el pago se anula y se registra de nuevo, para que quede trazabilidad.
 
 ### Campos
 
@@ -696,6 +712,17 @@ Ejemplo, pagos del mes: `GET /api/v1/pagos?desde=2026-11-01&hasta=2026-11-30&sor
 - `registradoPor` lo toma el servidor de la sesión; no se envía.
 - Cuota inexistente, medio de pago inválido, o monto distinto del de la cuota → `400`.
 - La cuota ya tiene un pago → `409`.
+
+### PATCH
+
+```json
+{ "medioPago": "transferencia", "fechaPago": "2026-11-28" }
+```
+
+- Se envía `medioPago`, `fechaPago` o los dos. Con las mismas validaciones que el POST.
+- Body vacío, o cualquier otro campo (`monto`, `cuotaId`, etc.) → `400`.
+- Respuesta `200` con el pago completo, con la misma forma que en el detalle. La cuota también muestra los datos corregidos en su `pago`.
+- Solo Administración.
 
 ### DELETE
 

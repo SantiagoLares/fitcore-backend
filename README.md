@@ -19,7 +19,7 @@ El prototipo trabaja con datos mock y estado en memoria. Los cambios realizados 
 
 ## Requisitos
 
-- Node.js 20.20.2 o una versión compatible con las dependencias del proyecto.
+- Node.js 22 o superior. Los tests usan `node --test` con patrones de archivos (`test/*.test.cjs`), que Node soporta desde la versión 21.
 - npm.
 - Git.
 
@@ -183,6 +183,7 @@ Todas las rutas de esta tabla usan el prefijo `/api/v1`.
 | `/inscripciones` | Consulta, creación, reactivación y cancelación de inscripciones. |
 | `/cuotas`        | Consulta y gestión de cuotas.                                    |
 | `/pagos`         | Consulta y gestión de pagos.                                     |
+| `/dashboard`     | Estadísticas de la pantalla de inicio según el perfil.           |
 
 El detalle de métodos, cuerpos, parámetros y reglas está en el [contrato de la API](docs/contrato-api.md).
 
@@ -223,9 +224,10 @@ Ejemplo de cuerpo para crear una clase:
 | `GET`    | `/inscripciones`     | Listar inscripciones dentro del alcance del usuario. |
 | `GET`    | `/inscripciones/:id` | Consultar una inscripción permitida para el usuario. |
 | `POST`   | `/inscripciones`     | Crear una inscripción o reactivar una cancelada.     |
+| `PATCH`  | `/inscripciones/:id` | Cambiar el estado (`activa` o `cancelada`).          |
 | `DELETE` | `/inscripciones/:id` | Cancelar una inscripción y liberar el cupo.          |
 
-No hay `PUT` ni `PATCH` para inscripciones.
+De una inscripción solo se modifica el estado, con `PATCH` y el cuerpo `{ "estado": "activa" }` o `{ "estado": "cancelada" }`. Cancelar libera el cupo y reactivar lo vuelve a ocupar. No hay `PUT`: el alumno, la clase y la fecha no se editan.
 
 El cuerpo de creación recibe solamente:
 
@@ -307,20 +309,17 @@ Detener previamente el servidor de desarrollo si ambos van a utilizar el mismo p
 
 ## Pruebas
 
-Compilar antes de ejecutar los tests que importan archivos de `dist`:
-
 ```powershell
-npm run build
-node --test test/*.test.cjs
+npm test
 ```
+
+Compila el proyecto (muchos tests importan archivos de `dist`) y ejecuta todos los tests con Node Test Runner.
 
 Ejecutar únicamente las validaciones de la colección de Postman:
 
 ```powershell
 node --test test/postman.test.cjs
 ```
-
-El proyecto no tiene definido un script `npm test`; las pruebas se ejecutan con Node Test Runner.
 
 ## Comandos disponibles
 
@@ -329,6 +328,7 @@ El proyecto no tiene definido un script `npm test`; las pruebas se ejecutan con 
 | `npm run dev`          | Iniciar el servidor con recarga durante el desarrollo. |
 | `npm run build`        | Compilar TypeScript.                                   |
 | `npm start`            | Ejecutar la versión compilada.                         |
+| `npm test`             | Compilar y ejecutar todos los tests.                   |
 | `npm run lint`         | Revisar el código con ESLint.                          |
 | `npm run format:check` | Comprobar el formato con Prettier.                     |
 | `npm run format`       | Aplicar formato a los archivos.                        |
@@ -350,15 +350,11 @@ Para utilizarla:
 
 Al cambiar de entorno, ejecutar Login nuevamente.
 
-Las requests usan `{{baseUrl}}`. Para probar Clases, ejecutar en este orden:
+Las requests usan `{{baseUrl}}`. Cada carpeta se ejecuta en el orden en que aparece (por ejemplo, en Clases: Listar, Ver, Crear, Modificar y Eliminar), o completa con **Run folder**.
 
-1. Listar clases.
-2. Ver clase.
-3. Crear clase.
-4. Modificar clase.
-5. Eliminar clase.
+En **Usuarios, Alumnos, Clases, Cuotas y Pagos**, la request de creación guarda el ID del registro nuevo (`usuarioCreadoId`, `alumnoCreadoId`, `claseCreadaId`, `cuotaCreadaId`, `pagoCreadoId`) y las de modificación y baja usan ese registro, así no se modifican los datos de demo. En el resto de las carpetas, las modificaciones y bajas actúan sobre registros existentes y cambian los datos del entorno seleccionado (se restauran al reiniciar el servidor).
 
-La creación guarda `claseCreadaId`, que utilizan las requests de modificación y eliminación. Esas operaciones cambian los datos del entorno seleccionado.
+Las carpetas de Usuarios, Alumnos, Clases, Cuotas y Pagos se generan con scripts (`postman/actualizar-*.cjs` y `postman/actualizar-pagos.mjs`): para cambiarlas, editar el script y volver a ejecutarlo en lugar de editar el JSON a mano.
 
 ## Deploy
 
