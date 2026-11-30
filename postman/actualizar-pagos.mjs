@@ -146,6 +146,18 @@ const anular = request(
   'Anula el pago de prueba creado por POST (solo Administración) y deja la cuota impaga nuevamente. Ejecutar Registrar pago antes.',
 );
 
+const datosModificacion = {
+  medioPago: 'transferencia',
+  fechaPago: '2026-11-29',
+};
+
+const modificar = request(
+  'PATCH',
+  ['pagos', '{{pagoCreadoId}}'],
+  'Corrige el medio y/o la fecha del pago de prueba creado por POST (solo Administración). El monto y la cuota no se modifican: si están mal, el pago se anula y se registra de nuevo. Ejecutar Registrar pago antes.',
+  datosModificacion,
+);
+
 const idEjemploCreado = Math.max(...pagos.map((p) => p.id)) + 1;
 const pagoCreadoEjemplo = {
   id: idEjemploCreado,
@@ -163,7 +175,7 @@ const pagoCreadoEjemplo = {
 const comprobarPagoCreado = evento('prerequest', [
   "const id = pm.collectionVariables.get('pagoCreadoId');",
   'if (!id || !/^[1-9]\\d*$/.test(String(id))) {',
-  "  throw new Error('Ejecutá Registrar pago antes de anularlo.');",
+  "  throw new Error('Ejecutá Registrar pago antes de modificarlo o anularlo.');",
   '}',
 ]);
 
@@ -265,6 +277,35 @@ const requests = [
     ],
   },
   {
+    name: 'Modificar pago',
+    request: modificar,
+    event: [
+      comprobarPagoCreado,
+      evento('test', [
+        "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+        'if (pm.response.code === 200) {',
+        '  const pago = pm.response.json().data;',
+        "  pm.test('Corrige medio y fecha sin cambiar el monto', () => {",
+        `    pm.expect(pago.medioPago).to.eql("${datosModificacion.medioPago}");`,
+        `    pm.expect(pago.fechaPago).to.eql("${datosModificacion.fechaPago}");`,
+        `    pm.expect(pago.monto).to.eql(${datosCreacion.monto});`,
+        '  });',
+        '}',
+      ]),
+    ],
+    response: [
+      ejemplo(modificar, '200 - pago corregido', 200, {
+        data: { ...pagoCreadoEjemplo, ...datosModificacion },
+      }),
+      ejemplo(modificar, '400 - campo no modificable', 400, {
+        error: 'Solo se pueden modificar medioPago y fechaPago',
+      }),
+      ejemplo(modificar, '404 - pago inexistente', 404, {
+        error: 'Pago no encontrado',
+      }),
+    ],
+  },
+  {
     name: 'Anular pago',
     request: anular,
     event: [
@@ -300,23 +341,17 @@ if (!carpeta) {
   }
 }
 
-const porNombre = new Map(requests.map((item) => [item.name, item]));
+// Los requests quedan en el orden de `requests` (Modificar tiene que ir antes de Anular);
+// si la carpeta tiene otros requests agregados a mano, se conservan al final.
+const nombres = new Set(requests.map((item) => item.name));
 
-carpeta.item = (carpeta.item ?? []).map((item) => {
-  const actualizado = porNombre.get(item.name);
-
-  if (!actualizado) return item;
-
-  porNombre.delete(item.name);
-  return actualizado;
-});
-
-carpeta.item.push(...porNombre.values());
+carpeta.item = [...requests, ...(carpeta.item ?? []).filter((item) => !nombres.has(item.name))];
 
 carpeta.description =
   'TUP-249. Ejecutar Auth > Login como Administración. ' +
-  'Luego: Listar pagos, Ver pago, Registrar pago y Anular pago. ' +
-  'Los pagos no se modifican por PUT/PATCH para conservar trazabilidad; ante un error se anulan con DELETE. ' +
+  'Luego: Listar pagos, Ver pago, Registrar pago, Modificar pago y Anular pago. ' +
+  'De un pago solo se corrigen el medio y la fecha (PATCH); el monto y la cuota no se modifican: ' +
+  'si están mal, el pago se anula con DELETE y se registra de nuevo, para conservar trazabilidad. ' +
   'Los ejemplos guardados son ilustrativos.';
 
 carpeta.auth = {
@@ -341,4 +376,4 @@ for (const variable of [
 
 guardarJson(rutaColeccion, coleccion);
 
-console.log('Carpeta Pagos actualizada con los 4 endpoints, ejemplos y pruebas.');
+console.log('Carpeta Pagos actualizada con los 5 endpoints, ejemplos y pruebas.');
