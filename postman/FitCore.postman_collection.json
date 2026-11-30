@@ -38,6 +38,38 @@
     {
       "key": "pagoCreadoId",
       "value": ""
+    },
+    {
+      "key": "cuotaId",
+      "value": "1"
+    },
+    {
+      "key": "periodoCuota",
+      "value": ""
+    },
+    {
+      "key": "cuotaCreadaId",
+      "value": ""
+    },
+    {
+      "key": "alumnoId",
+      "value": "1"
+    },
+    {
+      "key": "emailAlumno",
+      "value": ""
+    },
+    {
+      "key": "usuarioAlumnoId",
+      "value": ""
+    },
+    {
+      "key": "dniAlumno",
+      "value": ""
+    },
+    {
+      "key": "alumnoCreadoId",
+      "value": ""
     }
   ],
   "item": [
@@ -373,11 +405,32 @@
       "item": [
         {
           "name": "Listar alumnos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Devuelve data y meta', () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.data).to.be.an('array');",
+                  "  pm.expect(json.meta).to.have.property('total');",
+                  "});"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "GET",
-            "header": [],
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
             "url": {
-              "raw": "{{baseUrl}}/alumnos?page=1&limit=10",
+              "raw": "{{baseUrl}}/alumnos?page=1&limit=10&sortBy=apellido&order=asc",
               "host": ["{{baseUrl}}"],
               "path": ["alumnos"],
               "query": [
@@ -391,13 +444,11 @@
                 },
                 {
                   "key": "sortBy",
-                  "value": "apellido",
-                  "disabled": true
+                  "value": "apellido"
                 },
                 {
                   "key": "order",
-                  "value": "asc",
-                  "disabled": true
+                  "value": "asc"
                 },
                 {
                   "key": "search",
@@ -411,76 +462,735 @@
                   "disabled": true
                 }
               ]
+            },
+            "description": "Lista alumnos con paginación, filtros y orden. sortBy: id, apellido (por defecto), nombre, dni o fechaAlta. Filtros: search (nombre, apellido, DNI o email), nombre, dni, email y estado (activo o baja). Sin filtro de estado devuelve todos."
+          },
+          "response": [
+            {
+              "name": "200 - listado paginado",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/alumnos?page=1&limit=2&sortBy=apellido&order=asc",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["alumnos"],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "2"
+                    },
+                    {
+                      "key": "sortBy",
+                      "value": "apellido"
+                    },
+                    {
+                      "key": "order",
+                      "value": "asc"
+                    }
+                  ]
+                },
+                "description": "Lista alumnos con paginación, filtros y orden. sortBy: id, apellido (por defecto), nombre, dni o fechaAlta. Filtros: search (nombre, apellido, DNI o email), nombre, dni, email y estado (activo o baja). Sin filtro de estado devuelve todos."
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": [\n    {\n      \"id\": 17,\n      \"usuarioId\": 27,\n      \"dni\": \"43602997\",\n      \"nombre\": \"Candela\",\n      \"apellido\": \"Aguirre\",\n      \"email\": \"candela.aguirre95@yahoo.com.ar\",\n      \"telefono\": \"2914521091\",\n      \"fechaAlta\": \"2025-07-19\",\n      \"estado\": \"activo\"\n    },\n    {\n      \"id\": 9,\n      \"usuarioId\": 19,\n      \"dni\": \"44809666\",\n      \"nombre\": \"Julieta\",\n      \"apellido\": \"Álvarez\",\n      \"email\": \"alvarez.julieta@gmail.com\",\n      \"telefono\": \"2916730030\",\n      \"fechaAlta\": \"2024-11-11\",\n      \"estado\": \"activo\"\n    }\n  ],\n  \"meta\": {\n    \"page\": 1,\n    \"limit\": 2,\n    \"total\": 32,\n    \"totalPages\": 16\n  }\n}"
+            },
+            {
+              "name": "400 - sortBy no permitido",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/alumnos?sortBy=edad",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["alumnos"],
+                  "query": [
+                    {
+                      "key": "sortBy",
+                      "value": "edad"
+                    }
+                  ]
+                },
+                "description": "Lista alumnos con paginación, filtros y orden. sortBy: id, apellido (por defecto), nombre, dni o fechaAlta. Filtros: search (nombre, apellido, DNI o email), nombre, dni, email y estado (activo o baja). Sin filtro de estado devuelve todos."
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"Campo de orden no permitido\"\n}"
             }
-          }
+          ]
         },
         {
           "name": "Ver alumno",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Devuelve el alumno pedido', () => {",
+                  "  pm.expect(String(pm.response.json().data.id)).to.eql(pm.collectionVariables.get('alumnoId'));",
+                  "});"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "GET",
-            "header": [],
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
             "url": {
-              "raw": "{{baseUrl}}/alumnos/1",
+              "raw": "{{baseUrl}}/alumnos/{{alumnoId}}",
               "host": ["{{baseUrl}}"],
-              "path": ["alumnos", "1"]
+              "path": ["alumnos", "{{alumnoId}}"]
+            },
+            "description": "Detalle de un alumno por ID (variable alumnoId, por defecto 1). 404 si no existe."
+          },
+          "response": [
+            {
+              "name": "200 - alumno",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/alumnos/{{alumnoId}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["alumnos", "{{alumnoId}}"]
+                },
+                "description": "Detalle de un alumno por ID (variable alumnoId, por defecto 1). 404 si no existe."
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"id\": 1,\n    \"usuarioId\": 11,\n    \"dni\": \"43396013\",\n    \"nombre\": \"Lucía\",\n    \"apellido\": \"Gómez\",\n    \"email\": \"lucia.gomez88@gmail.com\",\n    \"telefono\": \"2916501511\",\n    \"fechaAlta\": \"2024-03-04\",\n    \"estado\": \"activo\"\n  }\n}"
+            },
+            {
+              "name": "404 - alumno inexistente",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/alumnos/9999",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["alumnos", "9999"]
+                },
+                "description": "Detalle de un alumno por ID (variable alumnoId, por defecto 1). 404 si no existe."
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"Alumno no encontrado\"\n}"
             }
-          }
+          ]
         },
         {
-          "name": "Crear alumno",
+          "name": "Crear usuario para el alumno",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('emailAlumno', `alumno.${Date.now()}@mail.com`);",
+                  "pm.collectionVariables.unset('usuarioAlumnoId');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 201', () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) {",
+                  "  pm.collectionVariables.set('usuarioAlumnoId', String(pm.response.json().data.id));",
+                  "}"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "POST",
             "header": [
               {
-                "key": "Content-Type",
+                "key": "Accept",
                 "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"usuarioId\": 131,\n  \"dni\": \"40123456\",\n  \"nombre\": \"Juan\",\n  \"apellido\": \"Gómez\",\n  \"email\": \"juan@mail.com\",\n  \"telefono\": \"2915551234\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/alumnos",
-              "host": ["{{baseUrl}}"],
-              "path": ["alumnos"]
-            }
-          }
-        },
-        {
-          "name": "Modificar alumno",
-          "request": {
-            "method": "PUT",
-            "header": [
+              },
               {
                 "key": "Content-Type",
                 "value": "application/json"
               }
             ],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios",
+              "host": ["{{baseUrl}}"],
+              "path": ["usuarios"]
+            },
+            "description": "Paso previo a Crear alumno: crea un usuario con perfil Alumno (el email único se genera en el pre-request, variable emailAlumno) y guarda su ID en usuarioAlumnoId. Requiere Auth > Login como Administración.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"usuarioId\": 11,\n  \"dni\": \"43396013\",\n  \"nombre\": \"Lucía\",\n  \"apellido\": \"Gómez\",\n  \"email\": \"lucia.gomez88@gmail.com\",\n  \"telefono\": \"2916501511\",\n  \"estado\": \"activo\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/alumnos/1",
-              "host": ["{{baseUrl}}"],
-              "path": ["alumnos", "1"]
+              "raw": "{\n  \"nombre\": \"Alumno Postman\",\n  \"email\": \"{{emailAlumno}}\",\n  \"password\": \"secreto123\",\n  \"perfil\": \"Alumno\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
-          }
+          },
+          "response": [
+            {
+              "name": "201 - usuario con perfil Alumno (ID ilustrativo)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/usuarios",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["usuarios"]
+                },
+                "description": "Paso previo a Crear alumno: crea un usuario con perfil Alumno (el email único se genera en el pre-request, variable emailAlumno) y guarda su ID en usuarioAlumnoId. Requiere Auth > Login como Administración.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nombre\": \"Alumno Postman\",\n  \"email\": \"{{emailAlumno}}\",\n  \"password\": \"secreto123\",\n  \"perfil\": \"Alumno\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Location",
+                  "value": "/api/v1/usuarios/131"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"id\": 131,\n    \"nombre\": \"Alumno Postman\",\n    \"email\": \"alumno.1796059525352@mail.com\",\n    \"perfil\": \"Alumno\",\n    \"activo\": true\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Crear alumno",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('dniAlumno', String(Date.now()).slice(-8));",
+                  "pm.collectionVariables.unset('alumnoCreadoId');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 201', () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) {",
+                  "  const alumno = pm.response.json().data;",
+                  "  pm.collectionVariables.set('alumnoCreadoId', String(alumno.id));",
+                  "  pm.test('Queda activo y devuelve Location', () => {",
+                  "    pm.expect(alumno.estado).to.eql('activo');",
+                  "    pm.expect(pm.response.headers.get('Location')).to.eql(`/api/v1/alumnos/${alumno.id}`);",
+                  "  });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/alumnos",
+              "host": ["{{baseUrl}}"],
+              "path": ["alumnos"]
+            },
+            "description": "Da de alta un alumno para el usuario creado en el paso anterior (usuarioAlumnoId). El DNI se genera en el pre-request (dniAlumno) para que se pueda correr muchas veces. Guarda el ID en alumnoCreadoId. 400 si el usuario no existe o no tiene perfil Alumno; 409 si el DNI ya existe o el usuario ya tiene alumno.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuarioId\": {{usuarioAlumnoId}},\n  \"dni\": \"{{dniAlumno}}\",\n  \"nombre\": \"Juan\",\n  \"apellido\": \"Gómez\",\n  \"email\": \"juan.gomez@mail.com\",\n  \"telefono\": \"2915551234\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "201 - alumno creado (ID ilustrativo)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/alumnos",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["alumnos"]
+                },
+                "description": "Da de alta un alumno para el usuario creado en el paso anterior (usuarioAlumnoId). El DNI se genera en el pre-request (dniAlumno) para que se pueda correr muchas veces. Guarda el ID en alumnoCreadoId. 400 si el usuario no existe o no tiene perfil Alumno; 409 si el DNI ya existe o el usuario ya tiene alumno.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"usuarioId\": {{usuarioAlumnoId}},\n  \"dni\": \"{{dniAlumno}}\",\n  \"nombre\": \"Juan\",\n  \"apellido\": \"Gómez\",\n  \"email\": \"juan.gomez@mail.com\",\n  \"telefono\": \"2915551234\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Location",
+                  "value": "/api/v1/alumnos/33"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"id\": 33,\n    \"usuarioId\": 131,\n    \"dni\": \"59525419\",\n    \"nombre\": \"Juan\",\n    \"apellido\": \"Gómez\",\n    \"email\": \"juan.gomez@mail.com\",\n    \"telefono\": \"2915551234\",\n    \"fechaAlta\": \"2026-11-30\",\n    \"estado\": \"activo\"\n  }\n}"
+            },
+            {
+              "name": "400 - usuario sin perfil Alumno",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/alumnos",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["alumnos"]
+                },
+                "description": "Da de alta un alumno para el usuario creado en el paso anterior (usuarioAlumnoId). El DNI se genera en el pre-request (dniAlumno) para que se pueda correr muchas veces. Guarda el ID en alumnoCreadoId. 400 si el usuario no existe o no tiene perfil Alumno; 409 si el DNI ya existe o el usuario ya tiene alumno.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"usuarioId\": 1,\n  \"dni\": \"{{dniAlumno}}\",\n  \"nombre\": \"Juan\",\n  \"apellido\": \"Gómez\",\n  \"email\": \"juan.gomez@mail.com\",\n  \"telefono\": \"2915551234\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"El usuario debe existir y tener perfil Alumno\"\n}"
+            },
+            {
+              "name": "409 - DNI ya registrado",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/alumnos",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["alumnos"]
+                },
+                "description": "Da de alta un alumno para el usuario creado en el paso anterior (usuarioAlumnoId). El DNI se genera en el pre-request (dniAlumno) para que se pueda correr muchas veces. Guarda el ID en alumnoCreadoId. 400 si el usuario no existe o no tiene perfil Alumno; 409 si el DNI ya existe o el usuario ya tiene alumno.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"usuarioId\": {{usuarioAlumnoId}},\n  \"dni\": \"43396013\",\n  \"nombre\": \"Juan\",\n  \"apellido\": \"Gómez\",\n  \"email\": \"juan.gomez@mail.com\",\n  \"telefono\": \"2915551234\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"El DNI ya está registrado\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Modificar alumno",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Guarda el teléfono nuevo', () => {",
+                  "  pm.expect(pm.response.json().data.telefono).to.eql('2914440000');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/alumnos/{{alumnoCreadoId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["alumnos", "{{alumnoCreadoId}}"]
+            },
+            "description": "Modifica el alumno creado en Crear alumno (alumnoCreadoId), así no se tocan los datos de demo. Mismos campos que el POST más estado (permite reactivar). 404 si no existe; 409 si el DNI ya es de otro alumno.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuarioId\": {{usuarioAlumnoId}},\n  \"dni\": \"{{dniAlumno}}\",\n  \"nombre\": \"Juan\",\n  \"apellido\": \"Gómez\",\n  \"email\": \"juan.gomez@mail.com\",\n  \"telefono\": \"2914440000\",\n  \"estado\": \"activo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 - alumno modificado",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/alumnos/{{alumnoCreadoId}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["alumnos", "{{alumnoCreadoId}}"]
+                },
+                "description": "Modifica el alumno creado en Crear alumno (alumnoCreadoId), así no se tocan los datos de demo. Mismos campos que el POST más estado (permite reactivar). 404 si no existe; 409 si el DNI ya es de otro alumno.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"usuarioId\": {{usuarioAlumnoId}},\n  \"dni\": \"{{dniAlumno}}\",\n  \"nombre\": \"Juan\",\n  \"apellido\": \"Gómez\",\n  \"email\": \"juan.gomez@mail.com\",\n  \"telefono\": \"2914440000\",\n  \"estado\": \"activo\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"id\": 33,\n    \"usuarioId\": 131,\n    \"dni\": \"59525419\",\n    \"nombre\": \"Juan\",\n    \"apellido\": \"Gómez\",\n    \"email\": \"juan.gomez@mail.com\",\n    \"telefono\": \"2914440000\",\n    \"fechaAlta\": \"2026-11-30\",\n    \"estado\": \"activo\"\n  }\n}"
+            },
+            {
+              "name": "404 - alumno inexistente",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/alumnos/9999",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["alumnos", "9999"]
+                },
+                "description": "Modifica el alumno creado en Crear alumno (alumnoCreadoId), así no se tocan los datos de demo. Mismos campos que el POST más estado (permite reactivar). 404 si no existe; 409 si el DNI ya es de otro alumno.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"usuarioId\": {{usuarioAlumnoId}},\n  \"dni\": \"{{dniAlumno}}\",\n  \"nombre\": \"Juan\",\n  \"apellido\": \"Gómez\",\n  \"email\": \"juan.gomez@mail.com\",\n  \"telefono\": \"2914440000\",\n  \"estado\": \"activo\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"Alumno no encontrado\"\n}"
+            },
+            {
+              "name": "409 - DNI de otro alumno",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/alumnos/{{alumnoCreadoId}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["alumnos", "{{alumnoCreadoId}}"]
+                },
+                "description": "Modifica el alumno creado en Crear alumno (alumnoCreadoId), así no se tocan los datos de demo. Mismos campos que el POST más estado (permite reactivar). 404 si no existe; 409 si el DNI ya es de otro alumno.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"usuarioId\": {{usuarioAlumnoId}},\n  \"dni\": \"43396013\",\n  \"nombre\": \"Juan\",\n  \"apellido\": \"Gómez\",\n  \"email\": \"juan.gomez@mail.com\",\n  \"telefono\": \"2914440000\",\n  \"estado\": \"activo\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"El DNI ya está registrado\"\n}"
+            }
+          ]
         },
         {
           "name": "Dar de baja alumno",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('Responde 204', () => pm.response.to.have.status(204));"]
+              }
+            }
+          ],
           "request": {
             "method": "DELETE",
-            "header": [],
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
             "url": {
-              "raw": "{{baseUrl}}/alumnos/1",
+              "raw": "{{baseUrl}}/alumnos/{{alumnoCreadoId}}",
               "host": ["{{baseUrl}}"],
-              "path": ["alumnos", "1"]
+              "path": ["alumnos", "{{alumnoCreadoId}}"]
+            },
+            "description": "Baja lógica del alumno creado (alumnoCreadoId): pasa a estado baja y se cancelan sus inscripciones activas. Se conservan cuotas y pagos. 404 si no existe."
+          },
+          "response": [
+            {
+              "name": "204 - alumno dado de baja",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/alumnos/{{alumnoCreadoId}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["alumnos", "{{alumnoCreadoId}}"]
+                },
+                "description": "Baja lógica del alumno creado (alumnoCreadoId): pasa a estado baja y se cancelan sus inscripciones activas. Se conservan cuotas y pagos. 404 si no existe."
+              },
+              "status": "No Content",
+              "code": 204,
+              "header": [],
+              "cookie": [],
+              "body": ""
+            },
+            {
+              "name": "404 - alumno inexistente",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/alumnos/9999",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["alumnos", "9999"]
+                },
+                "description": "Baja lógica del alumno creado (alumnoCreadoId): pasa a estado baja y se cancelan sus inscripciones activas. Se conservan cuotas y pagos. 404 si no existe."
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"Alumno no encontrado\"\n}"
             }
-          }
+          ]
         }
-      ]
+      ],
+      "description": "TUP-36. Ejecutar antes Auth > Login como Administración. Correr la carpeta en orden: Listar, Ver, Crear usuario para el alumno, Crear alumno, Modificar y Dar de baja. Modificar y Dar de baja usan el alumno recién creado, así no se tocan los datos de demo. Funciona igual con el entorno Local y con Producción (Render). Los ejemplos guardados son ilustrativos: IDs y DNI cambian en cada corrida.",
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{token}}",
+            "type": "string"
+          }
+        ]
+      }
     },
     {
       "name": "Profesores",
@@ -1890,11 +2600,32 @@
       "item": [
         {
           "name": "Listar cuotas",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Devuelve data y meta', () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.data).to.be.an('array');",
+                  "  pm.expect(json.meta).to.have.property('total');",
+                  "});"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "GET",
-            "header": [],
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
             "url": {
-              "raw": "{{baseUrl}}/cuotas?page=1&limit=10",
+              "raw": "{{baseUrl}}/cuotas?page=1&limit=10&sortBy=fechaVencimiento&order=asc",
               "host": ["{{baseUrl}}"],
               "path": ["cuotas"],
               "query": [
@@ -1908,13 +2639,11 @@
                 },
                 {
                   "key": "sortBy",
-                  "value": "fechaVencimiento",
-                  "disabled": true
+                  "value": "fechaVencimiento"
                 },
                 {
                   "key": "order",
-                  "value": "asc",
-                  "disabled": true
+                  "value": "asc"
                 },
                 {
                   "key": "alumnoId",
@@ -1933,22 +2662,668 @@
                   "disabled": true
                 }
               ]
+            },
+            "description": "Lista cuotas con paginación, filtros y orden. sortBy: id, fechaVencimiento (por defecto), periodo o monto. Filtros: alumnoId, estado (pagada, pendiente o vencida) y periodo (AAAA-MM). El estado lo calcula el servidor."
+          },
+          "response": [
+            {
+              "name": "200 - listado paginado",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/cuotas?page=1&limit=2&sortBy=fechaVencimiento&order=asc",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["cuotas"],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "2"
+                    },
+                    {
+                      "key": "sortBy",
+                      "value": "fechaVencimiento"
+                    },
+                    {
+                      "key": "order",
+                      "value": "asc"
+                    }
+                  ]
+                },
+                "description": "Lista cuotas con paginación, filtros y orden. sortBy: id, fechaVencimiento (por defecto), periodo o monto. Filtros: alumnoId, estado (pagada, pendiente o vencida) y periodo (AAAA-MM). El estado lo calcula el servidor."
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": [\n    {\n      \"id\": 1,\n      \"alumno\": {\n        \"id\": 1,\n        \"nombre\": \"Lucía\",\n        \"apellido\": \"Gómez\"\n      },\n      \"periodo\": \"2026-08\",\n      \"monto\": 25000,\n      \"fechaVencimiento\": \"2026-08-10\",\n      \"pago\": null,\n      \"estado\": \"vencida\"\n    },\n    {\n      \"id\": 2,\n      \"alumno\": {\n        \"id\": 2,\n        \"nombre\": \"Martín\",\n        \"apellido\": \"Fernández\"\n      },\n      \"periodo\": \"2026-08\",\n      \"monto\": 30000,\n      \"fechaVencimiento\": \"2026-08-10\",\n      \"pago\": {\n        \"id\": 1,\n        \"fechaPago\": \"2026-08-03\",\n        \"medioPago\": \"debito\"\n      },\n      \"estado\": \"pagada\"\n    }\n  ],\n  \"meta\": {\n    \"page\": 1,\n    \"limit\": 2,\n    \"total\": 139,\n    \"totalPages\": 70\n  }\n}"
+            },
+            {
+              "name": "400 - sortBy no permitido",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/cuotas?sortBy=alumno",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["cuotas"],
+                  "query": [
+                    {
+                      "key": "sortBy",
+                      "value": "alumno"
+                    }
+                  ]
+                },
+                "description": "Lista cuotas con paginación, filtros y orden. sortBy: id, fechaVencimiento (por defecto), periodo o monto. Filtros: alumnoId, estado (pagada, pendiente o vencida) y periodo (AAAA-MM). El estado lo calcula el servidor."
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"Campo de orden no permitido\"\n}"
             }
-          }
+          ]
         },
         {
           "name": "Ver cuota",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Devuelve la cuota pedida con su estado', () => {",
+                  "  const cuota = pm.response.json().data;",
+                  "  pm.expect(String(cuota.id)).to.eql(pm.collectionVariables.get('cuotaId'));",
+                  "  pm.expect(cuota).to.have.property('estado');",
+                  "});"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "GET",
-            "header": [],
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
             "url": {
-              "raw": "{{baseUrl}}/cuotas/1",
+              "raw": "{{baseUrl}}/cuotas/{{cuotaId}}",
               "host": ["{{baseUrl}}"],
-              "path": ["cuotas", "1"]
+              "path": ["cuotas", "{{cuotaId}}"]
+            },
+            "description": "Detalle de una cuota por ID (variable cuotaId, por defecto 1), con el alumno, el estado calculado y el pago si está pagada. 404 si no existe."
+          },
+          "response": [
+            {
+              "name": "200 - cuota",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/cuotas/{{cuotaId}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["cuotas", "{{cuotaId}}"]
+                },
+                "description": "Detalle de una cuota por ID (variable cuotaId, por defecto 1), con el alumno, el estado calculado y el pago si está pagada. 404 si no existe."
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"id\": 1,\n    \"alumno\": {\n      \"id\": 1,\n      \"nombre\": \"Lucía\",\n      \"apellido\": \"Gómez\"\n    },\n    \"periodo\": \"2026-08\",\n    \"monto\": 25000,\n    \"fechaVencimiento\": \"2026-08-10\",\n    \"pago\": null,\n    \"estado\": \"vencida\"\n  }\n}"
+            },
+            {
+              "name": "404 - cuota inexistente",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/cuotas/9999",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["cuotas", "9999"]
+                },
+                "description": "Detalle de una cuota por ID (variable cuotaId, por defecto 1), con el alumno, el estado calculado y el pago si está pagada. 404 si no existe."
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"Cuota no encontrada\"\n}"
             }
-          }
+          ]
+        },
+        {
+          "name": "Crear cuota",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const anio = 2100 + Math.floor(Math.random() * 800);",
+                  "const mes = String(1 + Math.floor(Math.random() * 12)).padStart(2, \"0\");",
+                  "pm.collectionVariables.set('periodoCuota', `${anio}-${mes}`);",
+                  "pm.collectionVariables.unset('cuotaCreadaId');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 201', () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) {",
+                  "  const cuota = pm.response.json().data;",
+                  "  pm.collectionVariables.set('cuotaCreadaId', String(cuota.id));",
+                  "  pm.test('Queda pendiente y devuelve Location', () => {",
+                  "    pm.expect(cuota.estado).to.eql('pendiente');",
+                  "    pm.expect(cuota.periodo).to.eql(pm.collectionVariables.get('periodoCuota'));",
+                  "    pm.expect(pm.response.headers.get('Location')).to.eql(`/api/v1/cuotas/${cuota.id}`);",
+                  "  });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/cuotas",
+              "host": ["{{baseUrl}}"],
+              "path": ["cuotas"]
+            },
+            "description": "Da de alta una cuota para el alumno 1. El período se genera en el pre-request (periodoCuota, un mes de un año lejano) para que se pueda correr muchas veces sin chocar. Guarda el ID en cuotaCreadaId. 400 si el alumno no existe o algún campo es inválido; 409 si el alumno ya tiene una cuota para ese período.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"alumnoId\": 1,\n  \"periodo\": \"{{periodoCuota}}\",\n  \"monto\": 25000,\n  \"fechaVencimiento\": \"{{periodoCuota}}-10\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "201 - cuota creada (ID ilustrativo)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/cuotas",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["cuotas"]
+                },
+                "description": "Da de alta una cuota para el alumno 1. El período se genera en el pre-request (periodoCuota, un mes de un año lejano) para que se pueda correr muchas veces sin chocar. Guarda el ID en cuotaCreadaId. 400 si el alumno no existe o algún campo es inválido; 409 si el alumno ya tiene una cuota para ese período.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"alumnoId\": 1,\n  \"periodo\": \"{{periodoCuota}}\",\n  \"monto\": 25000,\n  \"fechaVencimiento\": \"{{periodoCuota}}-10\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Location",
+                  "value": "/api/v1/cuotas/140"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"id\": 140,\n    \"alumno\": {\n      \"id\": 1,\n      \"nombre\": \"Lucía\",\n      \"apellido\": \"Gómez\"\n    },\n    \"periodo\": \"2150-07\",\n    \"monto\": 25000,\n    \"fechaVencimiento\": \"2150-07-10\",\n    \"pago\": null,\n    \"estado\": \"pendiente\"\n  }\n}"
+            },
+            {
+              "name": "400 - alumno inexistente",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/cuotas",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["cuotas"]
+                },
+                "description": "Da de alta una cuota para el alumno 1. El período se genera en el pre-request (periodoCuota, un mes de un año lejano) para que se pueda correr muchas veces sin chocar. Guarda el ID en cuotaCreadaId. 400 si el alumno no existe o algún campo es inválido; 409 si el alumno ya tiene una cuota para ese período.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"alumnoId\": 9999,\n  \"periodo\": \"{{periodoCuota}}\",\n  \"monto\": 25000,\n  \"fechaVencimiento\": \"{{periodoCuota}}-10\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"El alumno indicado no existe\"\n}"
+            },
+            {
+              "name": "409 - el alumno ya tiene cuota en ese período",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/cuotas",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["cuotas"]
+                },
+                "description": "Da de alta una cuota para el alumno 1. El período se genera en el pre-request (periodoCuota, un mes de un año lejano) para que se pueda correr muchas veces sin chocar. Guarda el ID en cuotaCreadaId. 400 si el alumno no existe o algún campo es inválido; 409 si el alumno ya tiene una cuota para ese período.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"alumnoId\": 1,\n  \"periodo\": \"{{periodoCuota}}\",\n  \"monto\": 25000,\n  \"fechaVencimiento\": \"{{periodoCuota}}-10\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"El alumno ya tiene una cuota para ese período\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Modificar cuota",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Guarda el monto y el vencimiento nuevos', () => {",
+                  "  const cuota = pm.response.json().data;",
+                  "  pm.expect(cuota.monto).to.eql(27500);",
+                  "  pm.expect(cuota.fechaVencimiento).to.eql(`${pm.collectionVariables.get('periodoCuota')}-15`);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/cuotas/{{cuotaCreadaId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["cuotas", "{{cuotaCreadaId}}"]
+            },
+            "description": "Modifica monto y fechaVencimiento de la cuota creada en Crear cuota (cuotaCreadaId), así no se tocan los datos de demo. 404 si no existe; 409 si la cuota ya está pagada.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"monto\": 27500,\n  \"fechaVencimiento\": \"{{periodoCuota}}-15\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 - cuota modificada",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/cuotas/{{cuotaCreadaId}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["cuotas", "{{cuotaCreadaId}}"]
+                },
+                "description": "Modifica monto y fechaVencimiento de la cuota creada en Crear cuota (cuotaCreadaId), así no se tocan los datos de demo. 404 si no existe; 409 si la cuota ya está pagada.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"monto\": 27500,\n  \"fechaVencimiento\": \"{{periodoCuota}}-15\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"id\": 140,\n    \"alumno\": {\n      \"id\": 1,\n      \"nombre\": \"Lucía\",\n      \"apellido\": \"Gómez\"\n    },\n    \"periodo\": \"2150-07\",\n    \"monto\": 27500,\n    \"fechaVencimiento\": \"2150-07-15\",\n    \"pago\": null,\n    \"estado\": \"pendiente\"\n  }\n}"
+            },
+            {
+              "name": "404 - cuota inexistente",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/cuotas/9999",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["cuotas", "9999"]
+                },
+                "description": "Modifica monto y fechaVencimiento de la cuota creada en Crear cuota (cuotaCreadaId), así no se tocan los datos de demo. 404 si no existe; 409 si la cuota ya está pagada.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"monto\": 27500,\n  \"fechaVencimiento\": \"{{periodoCuota}}-15\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"Cuota no encontrada\"\n}"
+            },
+            {
+              "name": "409 - cuota ya pagada",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/cuotas/2",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["cuotas", "2"]
+                },
+                "description": "Modifica monto y fechaVencimiento de la cuota creada en Crear cuota (cuotaCreadaId), así no se tocan los datos de demo. 404 si no existe; 409 si la cuota ya está pagada.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"monto\": 27500,\n  \"fechaVencimiento\": \"{{periodoCuota}}-15\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"No se puede modificar una cuota que ya está pagada\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Eliminar cuota",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('Responde 204', () => pm.response.to.have.status(204));"]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/cuotas/{{cuotaCreadaId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["cuotas", "{{cuotaCreadaId}}"]
+            },
+            "description": "Baja física de la cuota creada (cuotaCreadaId), así la colección no deja datos de prueba. 404 si no existe; 409 si la cuota ya está pagada."
+          },
+          "response": [
+            {
+              "name": "204 - cuota eliminada",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/cuotas/{{cuotaCreadaId}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["cuotas", "{{cuotaCreadaId}}"]
+                },
+                "description": "Baja física de la cuota creada (cuotaCreadaId), así la colección no deja datos de prueba. 404 si no existe; 409 si la cuota ya está pagada."
+              },
+              "status": "No Content",
+              "code": 204,
+              "header": [],
+              "cookie": [],
+              "body": ""
+            },
+            {
+              "name": "404 - cuota inexistente",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/cuotas/9999",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["cuotas", "9999"]
+                },
+                "description": "Baja física de la cuota creada (cuotaCreadaId), así la colección no deja datos de prueba. 404 si no existe; 409 si la cuota ya está pagada."
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"Cuota no encontrada\"\n}"
+            },
+            {
+              "name": "409 - cuota ya pagada",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/cuotas/2",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["cuotas", "2"]
+                },
+                "description": "Baja física de la cuota creada (cuotaCreadaId), así la colección no deja datos de prueba. 404 si no existe; 409 si la cuota ya está pagada."
+              },
+              "status": "Conflict",
+              "code": 409,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"No se puede eliminar una cuota que ya está pagada\"\n}"
+            }
+          ]
         }
-      ]
+      ],
+      "description": "TUP-83. Ejecutar antes Auth > Login. Correr la carpeta en orden: Listar, Ver, Crear, Modificar y Eliminar. Modificar y Eliminar usan la cuota recién creada, así no se tocan los datos de demo y no quedan datos de prueba. Funciona igual con el entorno Local y con Producción (Render). Los pagos de las cuotas están en la carpeta Pagos. Los ejemplos guardados son ilustrativos: IDs y período cambian en cada corrida.",
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{token}}",
+            "type": "string"
+          }
+        ]
+      }
     },
     {
       "name": "Pagos",
