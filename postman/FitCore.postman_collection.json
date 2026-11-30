@@ -70,6 +70,18 @@
     {
       "key": "alumnoCreadoId",
       "value": ""
+    },
+    {
+      "key": "usuarioId",
+      "value": "1"
+    },
+    {
+      "key": "emailUsuario",
+      "value": ""
+    },
+    {
+      "key": "usuarioCreadoId",
+      "value": ""
     }
   ],
   "item": [
@@ -257,9 +269,31 @@
       "item": [
         {
           "name": "Listar usuarios",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Devuelve data y meta sin contraseñas', () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.data).to.be.an('array');",
+                  "  pm.expect(json.meta).to.have.property('total');",
+                  "  pm.expect(JSON.stringify(json.data).includes('password')).to.eql(false);",
+                  "});"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "GET",
-            "header": [],
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/usuarios?page=1&limit=10&sortBy=id&order=desc",
               "host": ["{{baseUrl}}"],
@@ -275,18 +309,15 @@
                 },
                 {
                   "key": "sortBy",
-                  "value": "id",
-                  "description": "nombre (por defecto), email o id"
+                  "value": "id"
                 },
                 {
                   "key": "order",
-                  "value": "desc",
-                  "description": "asc o desc"
+                  "value": "desc"
                 },
                 {
                   "key": "search",
-                  "value": "",
-                  "description": "Busca en nombre o email",
+                  "value": "gomez",
                   "disabled": true
                 },
                 {
@@ -303,102 +334,960 @@
                 }
               ]
             },
-            "description": "Lista paginada de usuarios. Solo Administración."
-          }
+            "description": "Lista usuarios con paginación, filtros y orden. Solo Administración (401 sin sesión, 403 con otro perfil). sortBy: nombre (por defecto), email o id. Filtros: search (nombre o email), perfil (Alumno, Profesor o Administración) y activo (true o false). Nunca devuelve la contraseña."
+          },
+          "response": [
+            {
+              "name": "200 - listado paginado",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/usuarios?page=1&limit=2&sortBy=id&order=asc",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["usuarios"],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "2"
+                    },
+                    {
+                      "key": "sortBy",
+                      "value": "id"
+                    },
+                    {
+                      "key": "order",
+                      "value": "asc"
+                    }
+                  ]
+                },
+                "description": "Lista usuarios con paginación, filtros y orden. Solo Administración (401 sin sesión, 403 con otro perfil). sortBy: nombre (por defecto), email o id. Filtros: search (nombre o email), perfil (Alumno, Profesor o Administración) y activo (true o false). Nunca devuelve la contraseña."
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": [\n    {\n      \"id\": 1,\n      \"nombre\": \"Ana Pérez\",\n      \"email\": \"admin@fitcore.com\",\n      \"perfil\": \"Administración\",\n      \"activo\": true\n    },\n    {\n      \"id\": 11,\n      \"nombre\": \"Lucía Gómez\",\n      \"email\": \"lucia.gomez88@gmail.com\",\n      \"perfil\": \"Alumno\",\n      \"activo\": true\n    }\n  ],\n  \"meta\": {\n    \"page\": 1,\n    \"limit\": 2,\n    \"total\": 63,\n    \"totalPages\": 32\n  }\n}"
+            },
+            {
+              "name": "400 - sortBy no permitido",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/usuarios?sortBy=perfil",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["usuarios"],
+                  "query": [
+                    {
+                      "key": "sortBy",
+                      "value": "perfil"
+                    }
+                  ]
+                },
+                "description": "Lista usuarios con paginación, filtros y orden. Solo Administración (401 sin sesión, 403 con otro perfil). sortBy: nombre (por defecto), email o id. Filtros: search (nombre o email), perfil (Alumno, Profesor o Administración) y activo (true o false). Nunca devuelve la contraseña."
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"Campo de orden no permitido\"\n}"
+            },
+            {
+              "name": "401 - sin sesión",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/usuarios?page=1&limit=10&sortBy=id&order=desc",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["usuarios"],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "10"
+                    },
+                    {
+                      "key": "sortBy",
+                      "value": "id"
+                    },
+                    {
+                      "key": "order",
+                      "value": "desc"
+                    },
+                    {
+                      "key": "search",
+                      "value": "gomez",
+                      "disabled": true
+                    },
+                    {
+                      "key": "perfil",
+                      "value": "Alumno",
+                      "description": "Alumno, Profesor o Administración",
+                      "disabled": true
+                    },
+                    {
+                      "key": "activo",
+                      "value": "true",
+                      "description": "true o false",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Lista usuarios con paginación, filtros y orden. Solo Administración (401 sin sesión, 403 con otro perfil). sortBy: nombre (por defecto), email o id. Filtros: search (nombre o email), perfil (Alumno, Profesor o Administración) y activo (true o false). Nunca devuelve la contraseña.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"No hay sesión iniciada\"\n}"
+            },
+            {
+              "name": "403 - perfil distinto de Administración",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/usuarios?page=1&limit=10&sortBy=id&order=desc",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["usuarios"],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "10"
+                    },
+                    {
+                      "key": "sortBy",
+                      "value": "id"
+                    },
+                    {
+                      "key": "order",
+                      "value": "desc"
+                    },
+                    {
+                      "key": "search",
+                      "value": "gomez",
+                      "disabled": true
+                    },
+                    {
+                      "key": "perfil",
+                      "value": "Alumno",
+                      "description": "Alumno, Profesor o Administración",
+                      "disabled": true
+                    },
+                    {
+                      "key": "activo",
+                      "value": "true",
+                      "description": "true o false",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Lista usuarios con paginación, filtros y orden. Solo Administración (401 sin sesión, 403 con otro perfil). sortBy: nombre (por defecto), email o id. Filtros: search (nombre o email), perfil (Alumno, Profesor o Administración) y activo (true o false). Nunca devuelve la contraseña."
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"No tenés permiso para realizar esta acción\"\n}"
+            }
+          ]
         },
         {
           "name": "Ver usuario",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Devuelve el usuario pedido', () => {",
+                  "  pm.expect(String(pm.response.json().data.id)).to.eql(pm.collectionVariables.get('usuarioId'));",
+                  "});"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "GET",
-            "header": [],
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
             "url": {
-              "raw": "{{baseUrl}}/usuarios/1",
+              "raw": "{{baseUrl}}/usuarios/{{usuarioId}}",
               "host": ["{{baseUrl}}"],
-              "path": ["usuarios", "1"]
+              "path": ["usuarios", "{{usuarioId}}"]
             },
-            "description": "Detalle de un usuario por id. Solo Administración."
-          }
+            "description": "Detalle de un usuario por ID (variable usuarioId, por defecto 1). 404 si no existe."
+          },
+          "response": [
+            {
+              "name": "200 - usuario",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/usuarios/{{usuarioId}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["usuarios", "{{usuarioId}}"]
+                },
+                "description": "Detalle de un usuario por ID (variable usuarioId, por defecto 1). 404 si no existe."
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"id\": 1,\n    \"nombre\": \"Ana Pérez\",\n    \"email\": \"admin@fitcore.com\",\n    \"perfil\": \"Administración\",\n    \"activo\": true\n  }\n}"
+            },
+            {
+              "name": "404 - usuario inexistente",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/usuarios/9999",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["usuarios", "9999"]
+                },
+                "description": "Detalle de un usuario por ID (variable usuarioId, por defecto 1). 404 si no existe."
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"Usuario no encontrado\"\n}"
+            }
+          ]
         },
         {
           "name": "Crear usuario",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('emailUsuario', `usuario.${Date.now()}@mail.com`);",
+                  "pm.collectionVariables.unset('usuarioCreadoId');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 201', () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) {",
+                  "  const usuario = pm.response.json().data;",
+                  "  pm.collectionVariables.set('usuarioCreadoId', String(usuario.id));",
+                  "  pm.test('Queda activo, sin contraseña y devuelve Location', () => {",
+                  "    pm.expect(usuario.activo).to.eql(true);",
+                  "    pm.expect('password' in usuario).to.eql(false);",
+                  "    pm.expect(pm.response.headers.get('Location')).to.eql(`/api/v1/usuarios/${usuario.id}`);",
+                  "  });",
+                  "}"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "POST",
             "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
               {
                 "key": "Content-Type",
                 "value": "application/json"
               }
             ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"nombre\": \"Juan Gómez\",\n  \"email\": \"juan.gomez@mail.com\",\n  \"password\": \"secreto123\",\n  \"perfil\": \"Alumno\"\n}"
-            },
             "url": {
               "raw": "{{baseUrl}}/usuarios",
               "host": ["{{baseUrl}}"],
               "path": ["usuarios"]
             },
-            "description": "Alta de usuario: todos los campos obligatorios y password de al menos 8 caracteres. Responde 201; email repetido → 409. Solo Administración."
-          }
+            "description": "Da de alta un usuario. El email único se genera en el pre-request (emailUsuario) para que se pueda correr muchas veces. Guarda el ID en usuarioCreadoId. La contraseña debe tener al menos 8 caracteres (400) y el email no puede repetirse (409).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Usuario Postman\",\n  \"email\": \"{{emailUsuario}}\",\n  \"password\": \"secreto123\",\n  \"perfil\": \"Alumno\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "201 - usuario creado (ID ilustrativo)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/usuarios",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["usuarios"]
+                },
+                "description": "Da de alta un usuario. El email único se genera en el pre-request (emailUsuario) para que se pueda correr muchas veces. Guarda el ID en usuarioCreadoId. La contraseña debe tener al menos 8 caracteres (400) y el email no puede repetirse (409).",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nombre\": \"Usuario Postman\",\n  \"email\": \"{{emailUsuario}}\",\n  \"password\": \"secreto123\",\n  \"perfil\": \"Alumno\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Location",
+                  "value": "/api/v1/usuarios/131"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"id\": 131,\n    \"nombre\": \"Usuario Postman\",\n    \"email\": \"usuario.1796062907095@mail.com\",\n    \"perfil\": \"Alumno\",\n    \"activo\": true\n  }\n}"
+            },
+            {
+              "name": "400 - contraseña corta",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/usuarios",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["usuarios"]
+                },
+                "description": "Da de alta un usuario. El email único se genera en el pre-request (emailUsuario) para que se pueda correr muchas veces. Guarda el ID en usuarioCreadoId. La contraseña debe tener al menos 8 caracteres (400) y el email no puede repetirse (409).",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nombre\": \"Usuario Postman\",\n  \"email\": \"otro@mail.com\",\n  \"password\": \"corta\",\n  \"perfil\": \"Alumno\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"password debe tener al menos 8 caracteres\"\n}"
+            },
+            {
+              "name": "409 - email ya registrado",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/usuarios",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["usuarios"]
+                },
+                "description": "Da de alta un usuario. El email único se genera en el pre-request (emailUsuario) para que se pueda correr muchas veces. Guarda el ID en usuarioCreadoId. La contraseña debe tener al menos 8 caracteres (400) y el email no puede repetirse (409).",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nombre\": \"Usuario Postman\",\n  \"email\": \"admin@fitcore.com\",\n  \"password\": \"secreto123\",\n  \"perfil\": \"Alumno\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"Ya existe un usuario con ese email\"\n}"
+            }
+          ]
         },
         {
           "name": "Modificar usuario",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Guarda el nombre nuevo', () => {",
+                  "  pm.expect(pm.response.json().data.nombre).to.eql('Usuario Postman Editado');",
+                  "});"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "PUT",
             "header": [
               {
-                "key": "Content-Type",
+                "key": "Accept",
                 "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"nombre\": \"Lucía Gómez\",\n  \"email\": \"lucia.gomez88@gmail.com\",\n  \"perfil\": \"Alumno\",\n  \"activo\": true\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/usuarios/11",
-              "host": ["{{baseUrl}}"],
-              "path": ["usuarios", "11"]
-            },
-            "description": "Modifica un usuario: los mismos campos que el alta más activo; password es opcional. Responde 200. Solo Administración."
-          }
-        },
-        {
-          "name": "Cambiar perfil",
-          "request": {
-            "method": "PATCH",
-            "header": [
+              },
               {
                 "key": "Content-Type",
                 "value": "application/json"
               }
             ],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/{{usuarioCreadoId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["usuarios", "{{usuarioCreadoId}}"]
+            },
+            "description": "Modifica el usuario creado en Crear usuario (usuarioCreadoId), así no se tocan los usuarios de demo. Mismos campos que el POST más activo; password es opcional. 404 si no existe; 409 si el email ya es de otro usuario o si un usuario intenta desactivarse o quitarse Administración a sí mismo.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"perfil\": \"Profesor\"\n}"
+              "raw": "{\n  \"nombre\": \"Usuario Postman Editado\",\n  \"email\": \"{{emailUsuario}}\",\n  \"perfil\": \"Alumno\",\n  \"activo\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 - usuario modificado",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/usuarios/{{usuarioCreadoId}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["usuarios", "{{usuarioCreadoId}}"]
+                },
+                "description": "Modifica el usuario creado en Crear usuario (usuarioCreadoId), así no se tocan los usuarios de demo. Mismos campos que el POST más activo; password es opcional. 404 si no existe; 409 si el email ya es de otro usuario o si un usuario intenta desactivarse o quitarse Administración a sí mismo.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nombre\": \"Usuario Postman Editado\",\n  \"email\": \"{{emailUsuario}}\",\n  \"perfil\": \"Alumno\",\n  \"activo\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"id\": 131,\n    \"nombre\": \"Usuario Postman Editado\",\n    \"email\": \"usuario.1796062907095@mail.com\",\n    \"perfil\": \"Alumno\",\n    \"activo\": true\n  }\n}"
             },
+            {
+              "name": "404 - usuario inexistente",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/usuarios/9999",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["usuarios", "9999"]
+                },
+                "description": "Modifica el usuario creado en Crear usuario (usuarioCreadoId), así no se tocan los usuarios de demo. Mismos campos que el POST más activo; password es opcional. 404 si no existe; 409 si el email ya es de otro usuario o si un usuario intenta desactivarse o quitarse Administración a sí mismo.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nombre\": \"Usuario Postman Editado\",\n  \"email\": \"{{emailUsuario}}\",\n  \"perfil\": \"Alumno\",\n  \"activo\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"Usuario no encontrado\"\n}"
+            },
+            {
+              "name": "409 - email de otro usuario",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/usuarios/{{usuarioCreadoId}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["usuarios", "{{usuarioCreadoId}}"]
+                },
+                "description": "Modifica el usuario creado en Crear usuario (usuarioCreadoId), así no se tocan los usuarios de demo. Mismos campos que el POST más activo; password es opcional. 404 si no existe; 409 si el email ya es de otro usuario o si un usuario intenta desactivarse o quitarse Administración a sí mismo.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nombre\": \"Usuario Postman Editado\",\n  \"email\": \"admin@fitcore.com\",\n  \"perfil\": \"Alumno\",\n  \"activo\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"Ya existe un usuario con ese email\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Cambiar perfil",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Queda con perfil Profesor', () => {",
+                  "  pm.expect(pm.response.json().data.perfil).to.eql('Profesor');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": {
-              "raw": "{{baseUrl}}/usuarios/11/perfil",
+              "raw": "{{baseUrl}}/usuarios/{{usuarioCreadoId}}/perfil",
               "host": ["{{baseUrl}}"],
-              "path": ["usuarios", "11", "perfil"]
+              "path": ["usuarios", "{{usuarioCreadoId}}", "perfil"]
             },
-            "description": "Cambia solo el perfil del usuario (Alumno, Profesor o Administración). 400 si el perfil no es válido, 404 si el usuario no existe, 409 si te quitás tu propio perfil de Administración. Solo Administración."
-          }
+            "description": "Cambia solo el perfil (permisos) del usuario creado (usuarioCreadoId). perfil: Alumno, Profesor o Administración (otro valor → 400). 404 si no existe; 409 si un usuario intenta quitarse a sí mismo el perfil Administración.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"perfil\": \"Profesor\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 - perfil cambiado",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/usuarios/{{usuarioCreadoId}}/perfil",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["usuarios", "{{usuarioCreadoId}}", "perfil"]
+                },
+                "description": "Cambia solo el perfil (permisos) del usuario creado (usuarioCreadoId). perfil: Alumno, Profesor o Administración (otro valor → 400). 404 si no existe; 409 si un usuario intenta quitarse a sí mismo el perfil Administración.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"perfil\": \"Profesor\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"id\": 131,\n    \"nombre\": \"Usuario Postman Editado\",\n    \"email\": \"usuario.1796062907095@mail.com\",\n    \"perfil\": \"Profesor\",\n    \"activo\": true\n  }\n}"
+            },
+            {
+              "name": "400 - perfil inválido",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/usuarios/{{usuarioCreadoId}}/perfil",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["usuarios", "{{usuarioCreadoId}}", "perfil"]
+                },
+                "description": "Cambia solo el perfil (permisos) del usuario creado (usuarioCreadoId). perfil: Alumno, Profesor o Administración (otro valor → 400). 404 si no existe; 409 si un usuario intenta quitarse a sí mismo el perfil Administración.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"perfil\": \"Gerente\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"perfil es obligatorio y debe ser Alumno, Profesor o Administración\"\n}"
+            },
+            {
+              "name": "409 - quitarse Administración a sí mismo",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/usuarios/1/perfil",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["usuarios", "1", "perfil"]
+                },
+                "description": "Cambia solo el perfil (permisos) del usuario creado (usuarioCreadoId). perfil: Alumno, Profesor o Administración (otro valor → 400). 404 si no existe; 409 si un usuario intenta quitarse a sí mismo el perfil Administración.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"perfil\": \"Profesor\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"No podés quitarte el perfil de Administración\"\n}"
+            }
+          ]
         },
         {
           "name": "Dar de baja usuario",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('Responde 204', () => pm.response.to.have.status(204));"]
+              }
+            }
+          ],
           "request": {
             "method": "DELETE",
-            "header": [],
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
             "url": {
-              "raw": "{{baseUrl}}/usuarios/12",
+              "raw": "{{baseUrl}}/usuarios/{{usuarioCreadoId}}",
               "host": ["{{baseUrl}}"],
-              "path": ["usuarios", "12"]
+              "path": ["usuarios", "{{usuarioCreadoId}}"]
             },
-            "description": "Baja lógica (activo: false): el usuario ya no puede iniciar sesión. Responde 204; darse de baja a sí mismo → 409. Solo Administración."
-          }
+            "description": "Baja lógica del usuario creado (usuarioCreadoId): pasa a activo false y ya no puede iniciar sesión. 404 si no existe; 409 si un usuario intenta darse de baja a sí mismo."
+          },
+          "response": [
+            {
+              "name": "204 - usuario dado de baja",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/usuarios/{{usuarioCreadoId}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["usuarios", "{{usuarioCreadoId}}"]
+                },
+                "description": "Baja lógica del usuario creado (usuarioCreadoId): pasa a activo false y ya no puede iniciar sesión. 404 si no existe; 409 si un usuario intenta darse de baja a sí mismo."
+              },
+              "status": "No Content",
+              "code": 204,
+              "header": [],
+              "cookie": [],
+              "body": ""
+            },
+            {
+              "name": "404 - usuario inexistente",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/usuarios/9999",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["usuarios", "9999"]
+                },
+                "description": "Baja lógica del usuario creado (usuarioCreadoId): pasa a activo false y ya no puede iniciar sesión. 404 si no existe; 409 si un usuario intenta darse de baja a sí mismo."
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"Usuario no encontrado\"\n}"
+            },
+            {
+              "name": "409 - darse de baja a sí mismo",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/usuarios/1",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["usuarios", "1"]
+                },
+                "description": "Baja lógica del usuario creado (usuarioCreadoId): pasa a activo false y ya no puede iniciar sesión. 404 si no existe; 409 si un usuario intenta darse de baja a sí mismo."
+              },
+              "status": "Conflict",
+              "code": 409,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"No podés darte de baja a vos mismo\"\n}"
+            }
+          ]
         }
-      ]
+      ],
+      "description": "TUP-225. Solo Administración: ejecutar antes Auth > Login con admin@fitcore.com. Correr la carpeta en orden: Listar, Ver, Crear, Modificar, Cambiar perfil y Dar de baja. Modificar, Cambiar perfil y Dar de baja usan el usuario recién creado, así no se tocan los usuarios de demo. Funciona igual con el entorno Local y con Producción (Render). Los ejemplos guardados son ilustrativos: IDs y emails cambian en cada corrida.",
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{token}}",
+            "type": "string"
+          }
+        ]
+      }
     },
     {
       "name": "Alumnos",
