@@ -679,9 +679,10 @@ Si la cuota ya está pagada → `409`.
 | GET    | `/api/v1/pagos`     | Lista paginada                 | 200, 400      |
 | GET    | `/api/v1/pagos/:id` | Detalle                        | 200, 400, 404 |
 | POST   | `/api/v1/pagos`     | Registrar el pago de una cuota | 201, 400, 409 |
+| PATCH  | `/api/v1/pagos/:id` | Corregir medio y fecha         | 200, 400, 404 |
 | DELETE | `/api/v1/pagos/:id` | Anular                         | 204, 400, 404 |
 
-No hay `PUT`: un pago mal cargado se anula y se registra de nuevo, para que quede trazabilidad.
+De un pago solo se corrigen `medioPago` y `fechaPago`, con `PATCH`. No hay `PUT`: si el monto o la cuota están mal, el pago se anula y se registra de nuevo, para que quede trazabilidad.
 
 ### Campos
 
@@ -711,6 +712,17 @@ Ejemplo, pagos del mes: `GET /api/v1/pagos?desde=2026-11-01&hasta=2026-11-30&sor
 - `registradoPor` lo toma el servidor de la sesión; no se envía.
 - Cuota inexistente, medio de pago inválido, o monto distinto del de la cuota → `400`.
 - La cuota ya tiene un pago → `409`.
+
+### PATCH
+
+```json
+{ "medioPago": "transferencia", "fechaPago": "2026-11-28" }
+```
+
+- Se envía `medioPago`, `fechaPago` o los dos. Con las mismas validaciones que el POST.
+- Body vacío, o cualquier otro campo (`monto`, `cuotaId`, etc.) → `400`.
+- Respuesta `200` con el pago completo, con la misma forma que en el detalle. La cuota también muestra los datos corregidos en su `pago`.
+- Solo Administración.
 
 ### DELETE
 
