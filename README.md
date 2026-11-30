@@ -78,11 +78,11 @@ node -e "process.stdout.write(require('node:crypto').randomBytes(32).toString('h
 
 Copiar el resultado y reemplazar `cambiar-esta-clave` en el archivo `.env`.
 
-| Variable | Descripción | Configuración local |
-| --- | --- | --- |
-| `PORT` | Puerto HTTP del servidor. Debe ser un entero entre 1 y 65535. | `3000` |
-| `CORS_ORIGIN` | Origen del frontend permitido por CORS. Sin ruta ni barra final. | `http://localhost:5173` |
-| `JWT_SECRET` | Clave usada para firmar y verificar los tokens. Es obligatoria para iniciar el servidor. | Una clave generada localmente |
+| Variable      | Descripción                                                                              | Configuración local           |
+| ------------- | ---------------------------------------------------------------------------------------- | ----------------------------- |
+| `PORT`        | Puerto HTTP del servidor. Debe ser un entero entre 1 y 65535.                            | `3000`                        |
+| `CORS_ORIGIN` | Origen del frontend permitido por CORS. Sin ruta ni barra final.                         | `http://localhost:5173`       |
+| `JWT_SECRET`  | Clave usada para firmar y verificar los tokens. Es obligatoria para iniciar el servidor. | Una clave generada localmente |
 
 `.env` es un archivo local y no debe subirse al repositorio. `sample.env` documenta la configuración sin incluir secretos reales.
 
@@ -124,11 +124,12 @@ Respuesta esperada, HTTP `200`:
 
 Los usuarios precargados del mock utilizan la contraseña `secreto123`.
 
-| Perfil | Email | Contraseña |
-| --- | --- | --- |
-| Administración | `admin@fitcore.com` | `secreto123` |
-| Profesor | `federico.martinez@gmail.com` | `secreto123` |
-| Profesor | `carolina.rodriguez@gmail.com` | `secreto123` |
+| Perfil         | Email                          | Contraseña   |
+| -------------- | ------------------------------ | ------------ |
+| Administración | `admin@fitcore.com`            | `secreto123` |
+| Profesor       | `federico.martinez@gmail.com`  | `secreto123` |
+| Profesor       | `carolina.rodriguez@gmail.com` | `secreto123` |
+| Alumno         | `lucia.gomez88@gmail.com`      | `secreto123` |
 
 Son credenciales de demostración del prototipo.
 
@@ -170,29 +171,29 @@ Los permisos dependen del endpoint y del perfil. Por ejemplo, las consultas de c
 
 Todas las rutas de esta tabla usan el prefijo `/api/v1`.
 
-| Ruta | Función |
-| --- | --- |
-| `/health` | Comprobar que el servicio está disponible. |
-| `/auth` | Inicio de sesión, registro y perfil del usuario. |
-| `/usuarios` | Gestión de usuarios. |
-| `/alumnos` | Consulta y gestión de alumnos. |
-| `/profesores` | Consulta y gestión de profesores. |
-| `/clases` | Consulta y gestión de clases y cupos. |
-| `/horarios` | Consulta y gestión de horarios. |
+| Ruta             | Función                                                          |
+| ---------------- | ---------------------------------------------------------------- |
+| `/health`        | Comprobar que el servicio está disponible.                       |
+| `/auth`          | Inicio de sesión, registro y perfil del usuario.                 |
+| `/usuarios`      | Gestión de usuarios.                                             |
+| `/alumnos`       | Consulta y gestión de alumnos.                                   |
+| `/profesores`    | Consulta y gestión de profesores.                                |
+| `/clases`        | Consulta y gestión de clases y cupos.                            |
+| `/horarios`      | Consulta y gestión de horarios.                                  |
 | `/inscripciones` | Consulta, creación, reactivación y cancelación de inscripciones. |
-| `/cuotas` | Consulta y gestión de cuotas. |
-| `/pagos` | Consulta y gestión de pagos. |
+| `/cuotas`        | Consulta y gestión de cuotas.                                    |
+| `/pagos`         | Consulta y gestión de pagos.                                     |
 
 El detalle de métodos, cuerpos, parámetros y reglas está en el [contrato de la API](docs/contrato-api.md).
 
 ### Clases
 
-| Método | Ruta | Función |
-| --- | --- | --- |
-| `GET` | `/clases` | Listar, filtrar, ordenar y paginar. |
-| `GET` | `/clases/:id` | Consultar una clase con sus horarios. |
-| `POST` | `/clases` | Crear una clase con sus horarios. |
-| `PUT` | `/clases/:id` | Modificar los datos de una clase. |
+| Método   | Ruta          | Función                                       |
+| -------- | ------------- | --------------------------------------------- |
+| `GET`    | `/clases`     | Listar, filtrar, ordenar y paginar.           |
+| `GET`    | `/clases/:id` | Consultar una clase con sus horarios.         |
+| `POST`   | `/clases`     | Crear una clase con sus horarios.             |
+| `PUT`    | `/clases/:id` | Modificar los datos de una clase.             |
 | `DELETE` | `/clases/:id` | Eliminar una clase sin inscripciones activas. |
 
 Ejemplo de cuerpo para crear una clase:
@@ -217,12 +218,12 @@ Ejemplo de cuerpo para crear una clase:
 
 ### Inscripciones
 
-| Método | Ruta | Función |
-| --- | --- | --- |
-| `GET` | `/inscripciones` | Listar inscripciones dentro del alcance del usuario. |
-| `GET` | `/inscripciones/:id` | Consultar una inscripción permitida para el usuario. |
-| `POST` | `/inscripciones` | Crear una inscripción o reactivar una cancelada. |
-| `DELETE` | `/inscripciones/:id` | Cancelar una inscripción y liberar el cupo. |
+| Método   | Ruta                 | Función                                              |
+| -------- | -------------------- | ---------------------------------------------------- |
+| `GET`    | `/inscripciones`     | Listar inscripciones dentro del alcance del usuario. |
+| `GET`    | `/inscripciones/:id` | Consultar una inscripción permitida para el usuario. |
+| `POST`   | `/inscripciones`     | Crear una inscripción o reactivar una cancelada.     |
+| `DELETE` | `/inscripciones/:id` | Cancelar una inscripción y liberar el cupo.          |
 
 No hay `PUT` ni `PATCH` para inscripciones.
 
@@ -281,17 +282,17 @@ Ejemplo ilustrativo:
 
 Las operaciones que devuelven HTTP `204` no incluyen cuerpo.
 
-| Código | Significado habitual |
-| --- | --- |
-| `200` | Consulta o modificación correcta. |
-| `201` | Recurso creado. |
-| `204` | Operación correcta sin cuerpo de respuesta. |
-| `400` | Datos, filtros o identificadores inválidos. |
-| `401` | Sesión ausente, inválida o vencida. |
-| `403` | El usuario no tiene permiso. |
-| `404` | Ruta o recurso inexistente. |
-| `409` | Conflicto con el estado actual del recurso. |
-| `500` | Error interno del servidor. |
+| Código | Significado habitual                        |
+| ------ | ------------------------------------------- |
+| `200`  | Consulta o modificación correcta.           |
+| `201`  | Recurso creado.                             |
+| `204`  | Operación correcta sin cuerpo de respuesta. |
+| `400`  | Datos, filtros o identificadores inválidos. |
+| `401`  | Sesión ausente, inválida o vencida.         |
+| `403`  | El usuario no tiene permiso.                |
+| `404`  | Ruta o recurso inexistente.                 |
+| `409`  | Conflicto con el estado actual del recurso. |
+| `500`  | Error interno del servidor.                 |
 
 ## Compilación y ejecución de la versión compilada
 
@@ -323,14 +324,14 @@ El proyecto no tiene definido un script `npm test`; las pruebas se ejecutan con 
 
 ## Comandos disponibles
 
-| Comando | Función |
-| --- | --- |
-| `npm run dev` | Iniciar el servidor con recarga durante el desarrollo. |
-| `npm run build` | Compilar TypeScript. |
-| `npm start` | Ejecutar la versión compilada. |
-| `npm run lint` | Revisar el código con ESLint. |
-| `npm run format:check` | Comprobar el formato con Prettier. |
-| `npm run format` | Aplicar formato a los archivos. |
+| Comando                | Función                                                |
+| ---------------------- | ------------------------------------------------------ |
+| `npm run dev`          | Iniciar el servidor con recarga durante el desarrollo. |
+| `npm run build`        | Compilar TypeScript.                                   |
+| `npm start`            | Ejecutar la versión compilada.                         |
+| `npm run lint`         | Revisar el código con ESLint.                          |
+| `npm run format:check` | Comprobar el formato con Prettier.                     |
+| `npm run format`       | Aplicar formato a los archivos.                        |
 
 ## Postman
 
@@ -373,14 +374,14 @@ https://fitcore-backend-sif7.onrender.com/api/v1
 
 Configuración utilizada en Render:
 
-| Campo | Valor |
-| --- | --- |
-| Build Command | `npm ci && npm run build` |
-| Start Command | `npm start` |
-| Health Check Path | `/api/v1/health` |
-| `CORS_ORIGIN` | `https://fabulous-salmiakki-1dfc91.netlify.app` |
-| `JWT_SECRET` | Clave generada y configurada en Render. |
-| `NODE_ENV` | `production` |
+| Campo             | Valor                                           |
+| ----------------- | ----------------------------------------------- |
+| Build Command     | `npm ci && npm run build`                       |
+| Start Command     | `npm start`                                     |
+| Health Check Path | `/api/v1/health`                                |
+| `CORS_ORIGIN`     | `https://fabulous-salmiakki-1dfc91.netlify.app` |
+| `JWT_SECRET`      | Clave generada y configurada en Render.         |
+| `NODE_ENV`        | `production`                                    |
 
 El servidor utiliza el puerto proporcionado por Render mediante `PORT`.
 
@@ -398,19 +399,19 @@ El DER documenta el modelo de datos del proyecto. Esta versión del prototipo ut
 
 ## Organización del código
 
-| Carpeta o archivo | Contenido |
-| --- | --- |
-| `src/app.ts` | Configuración de Express, middlewares y montaje de rutas. |
-| `src/server.ts` | Validación de configuración e inicio del servidor. |
-| `src/routes` | Endpoints HTTP. |
-| `src/services` | Reglas y operaciones del dominio. |
-| `src/models` | Interfaces de las entidades. |
-| `src/data` | Estado compartido en memoria. |
-| `src/mocks` | Datos iniciales del prototipo. |
-| `src/http` | Autenticación, respuestas, errores y helpers HTTP. |
-| `test` | Pruebas automatizadas. |
-| `postman` | Colección y entornos de prueba. |
-| `docs` | Contrato y DER. |
+| Carpeta o archivo | Contenido                                                 |
+| ----------------- | --------------------------------------------------------- |
+| `src/app.ts`      | Configuración de Express, middlewares y montaje de rutas. |
+| `src/server.ts`   | Validación de configuración e inicio del servidor.        |
+| `src/routes`      | Endpoints HTTP.                                           |
+| `src/services`    | Reglas y operaciones del dominio.                         |
+| `src/models`      | Interfaces de las entidades.                              |
+| `src/data`        | Estado compartido en memoria.                             |
+| `src/mocks`       | Datos iniciales del prototipo.                            |
+| `src/http`        | Autenticación, respuestas, errores y helpers HTTP.        |
+| `test`            | Pruebas automatizadas.                                    |
+| `postman`         | Colección y entornos de prueba.                           |
+| `docs`            | Contrato y DER.                                           |
 
 ## Problemas frecuentes
 
