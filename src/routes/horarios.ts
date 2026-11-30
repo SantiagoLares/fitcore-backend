@@ -67,7 +67,7 @@ horariosRouter.post('/', requerirSesion, (req, res) => {
 horariosRouter.put('/:id', requerirSesion, (req, res) => {
   verificarPerfil(usuarios, res.locals.usuarioId, ['Administración']);
 
-  const horario = modificarHorario(horarios, req.params.id, req.body);
+  const horario = modificarHorario(horarios, clases, req.params.id, req.body);
 
   return res.status(200).json(horario);
 });
