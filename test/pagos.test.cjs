@@ -50,18 +50,12 @@ test('por defecto ordena por fechaPago ascendente (y por id si empatan)', () => 
 });
 
 test('ordena por id, fechaPago y monto en ambos sentidos', () => {
-  assert.deepEqual(
-    ids(listarPagos(pagos, { sortBy: 'id', order: 'desc' })),
-    [5, 4, 3, 2, 1],
-  );
+  assert.deepEqual(ids(listarPagos(pagos, { sortBy: 'id', order: 'desc' })), [5, 4, 3, 2, 1]);
   assert.deepEqual(
     ids(listarPagos(pagos, { sortBy: 'fechaPago', order: 'desc' })),
     [1, 3, 5, 4, 2],
   );
-  assert.deepEqual(
-    ids(listarPagos(pagos, { sortBy: 'monto', order: 'desc' })),
-    [4, 2, 5, 3, 1],
-  );
+  assert.deepEqual(ids(listarPagos(pagos, { sortBy: 'monto', order: 'desc' })), [4, 2, 5, 3, 1]);
 });
 
 test('pagina después de filtrar y ordenar', () => {
@@ -181,10 +175,7 @@ test('GET /api/v1/pagos responde según el contrato, filtros y perfil de sesión
     res = await pedir('?limit=100', 11);
     body = await res.json();
     assert.equal(res.status, 200);
-    assert.equal(
-      body.meta.total,
-      pagosMock.filter((p) => p.cuota.alumno.id === alumno.id).length,
-    );
+    assert.equal(body.meta.total, pagosMock.filter((p) => p.cuota.alumno.id === alumno.id).length);
     assert.ok(body.data.every((p) => p.cuota.alumno.id === alumno.id));
 
     // Alumno pidiendo pagos de otro -> 403
