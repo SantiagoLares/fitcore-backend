@@ -158,9 +158,7 @@ export function obtenerDashboard(
 
   if (usuario.perfil === 'Profesor') {
     const profesor = datos.profesores.find((p) => p.usuarioId === usuario.id);
-    const clasesPropias = profesor
-      ? datos.clases.filter((c) => c.profesor.id === profesor.id)
-      : [];
+    const clasesPropias = profesor ? datos.clases.filter((c) => c.profesor.id === profesor.id) : [];
     const clasesPropiasIds = new Set(clasesPropias.map((c) => c.id));
     const alumnosActivosIds = new Set(
       datos.alumnos.filter((a) => a.estado === 'activo').map((a) => a.id),
