@@ -30,6 +30,14 @@
     {
       "key": "claseCreadaId",
       "value": ""
+    },
+    {
+      "key": "pagoId",
+      "value": "1"
+    },
+    {
+      "key": "pagoCreadoId",
+      "value": ""
     }
   ],
   "item": [
@@ -327,7 +335,12 @@
           "name": "Cambiar perfil",
           "request": {
             "method": "PATCH",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"perfil\": \"Profesor\"\n}"
@@ -749,7 +762,6 @@
         }
       ]
     },
-
     {
       "name": "Clases",
       "item": [
@@ -1937,6 +1949,729 @@
           }
         }
       ]
+    },
+    {
+      "name": "Pagos",
+      "item": [
+        {
+          "name": "Listar pagos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/pagos?page=1&limit=10&sortBy=fechaPago&order=desc",
+              "host": ["{{baseUrl}}"],
+              "path": ["pagos"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "sortBy",
+                  "value": "fechaPago"
+                },
+                {
+                  "key": "order",
+                  "value": "desc"
+                },
+                {
+                  "key": "alumnoId",
+                  "value": "2",
+                  "disabled": true
+                },
+                {
+                  "key": "fecha",
+                  "value": "2026-08-03",
+                  "disabled": true
+                },
+                {
+                  "key": "desde",
+                  "value": "2026-08-01",
+                  "disabled": true
+                },
+                {
+                  "key": "hasta",
+                  "value": "2026-11-30",
+                  "disabled": true
+                },
+                {
+                  "key": "medioPago",
+                  "value": "efectivo",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Lista pagos paginados, ordenados y filtrables por alumno, fecha (o rango desde/hasta) y medio de pago. Ejecutar Auth > Login antes. Administración ve todos; Alumno solo ve los suyos."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "  const body = pm.response.json();",
+                  "  pm.test('Devuelve data y meta', () => {",
+                  "    pm.expect(body.data).to.be.an(\"array\");",
+                  "    pm.expect(body.meta).to.have.property(\"page\");",
+                  "    pm.expect(body.meta).to.have.property(\"total\");",
+                  "    pm.expect(body.meta).to.have.property(\"totalPages\");",
+                  "  });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "200 - listado de pagos",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/pagos?page=1&limit=10&sortBy=fechaPago&order=desc",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["pagos"],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "10"
+                    },
+                    {
+                      "key": "sortBy",
+                      "value": "fechaPago"
+                    },
+                    {
+                      "key": "order",
+                      "value": "desc"
+                    },
+                    {
+                      "key": "alumnoId",
+                      "value": "2",
+                      "disabled": true
+                    },
+                    {
+                      "key": "fecha",
+                      "value": "2026-08-03",
+                      "disabled": true
+                    },
+                    {
+                      "key": "desde",
+                      "value": "2026-08-01",
+                      "disabled": true
+                    },
+                    {
+                      "key": "hasta",
+                      "value": "2026-11-30",
+                      "disabled": true
+                    },
+                    {
+                      "key": "medioPago",
+                      "value": "efectivo",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Lista pagos paginados, ordenados y filtrables por alumno, fecha (o rango desde/hasta) y medio de pago. Ejecutar Auth > Login antes. Administración ve todos; Alumno solo ve los suyos."
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": [\n    {\n      \"id\": 1,\n      \"cuota\": {\n        \"id\": 2,\n        \"periodo\": \"2026-08\",\n        \"alumno\": {\n          \"id\": 2,\n          \"nombre\": \"Martín\",\n          \"apellido\": \"Fernández\"\n        }\n      },\n      \"fechaPago\": \"2026-08-03\",\n      \"monto\": 30000,\n      \"medioPago\": \"debito\",\n      \"registradoPor\": {\n        \"id\": 1,\n        \"nombre\": \"Ana Pérez\"\n      }\n    }\n  ],\n  \"meta\": {\n    \"page\": 1,\n    \"limit\": 10,\n    \"total\": 92,\n    \"totalPages\": 10\n  }\n}"
+            },
+            {
+              "name": "401 - sin sesión",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/pagos?page=1&limit=10&sortBy=fechaPago&order=desc",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["pagos"],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "10"
+                    },
+                    {
+                      "key": "sortBy",
+                      "value": "fechaPago"
+                    },
+                    {
+                      "key": "order",
+                      "value": "desc"
+                    },
+                    {
+                      "key": "alumnoId",
+                      "value": "2",
+                      "disabled": true
+                    },
+                    {
+                      "key": "fecha",
+                      "value": "2026-08-03",
+                      "disabled": true
+                    },
+                    {
+                      "key": "desde",
+                      "value": "2026-08-01",
+                      "disabled": true
+                    },
+                    {
+                      "key": "hasta",
+                      "value": "2026-11-30",
+                      "disabled": true
+                    },
+                    {
+                      "key": "medioPago",
+                      "value": "efectivo",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Lista pagos paginados, ordenados y filtrables por alumno, fecha (o rango desde/hasta) y medio de pago. Ejecutar Auth > Login antes. Administración ve todos; Alumno solo ve los suyos."
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"No hay sesión iniciada\"\n}"
+            },
+            {
+              "name": "403 - sin permisos (Profesor)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/pagos?page=1&limit=10&sortBy=fechaPago&order=desc",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["pagos"],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "10"
+                    },
+                    {
+                      "key": "sortBy",
+                      "value": "fechaPago"
+                    },
+                    {
+                      "key": "order",
+                      "value": "desc"
+                    },
+                    {
+                      "key": "alumnoId",
+                      "value": "2",
+                      "disabled": true
+                    },
+                    {
+                      "key": "fecha",
+                      "value": "2026-08-03",
+                      "disabled": true
+                    },
+                    {
+                      "key": "desde",
+                      "value": "2026-08-01",
+                      "disabled": true
+                    },
+                    {
+                      "key": "hasta",
+                      "value": "2026-11-30",
+                      "disabled": true
+                    },
+                    {
+                      "key": "medioPago",
+                      "value": "efectivo",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Lista pagos paginados, ordenados y filtrables por alumno, fecha (o rango desde/hasta) y medio de pago. Ejecutar Auth > Login antes. Administración ve todos; Alumno solo ve los suyos."
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"No tenés permiso para realizar esta acción\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Ver pago",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/pagos/{{pagoId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["pagos", "{{pagoId}}"]
+            },
+            "description": "Devuelve todos los atributos de un pago existente. Administración puede ver cualquiera; Alumno solo los propios. Requiere Login."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "  const pago = pm.response.json().data;",
+                  "  pm.test('Devuelve todos los atributos del pago', () => {",
+                  "    pm.expect(pago).to.include.all.keys(",
+                  "      \"id\", \"cuota\", \"fechaPago\", \"monto\", \"medioPago\", \"registradoPor\"",
+                  "    );",
+                  "  });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "200 - detalle de pago",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/pagos/{{pagoId}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["pagos", "{{pagoId}}"]
+                },
+                "description": "Devuelve todos los atributos de un pago existente. Administración puede ver cualquiera; Alumno solo los propios. Requiere Login."
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"id\": 1,\n    \"cuota\": {\n      \"id\": 2,\n      \"periodo\": \"2026-08\",\n      \"alumno\": {\n        \"id\": 2,\n        \"nombre\": \"Martín\",\n        \"apellido\": \"Fernández\"\n      }\n    },\n    \"fechaPago\": \"2026-08-03\",\n    \"monto\": 30000,\n    \"medioPago\": \"debito\",\n    \"registradoPor\": {\n      \"id\": 1,\n      \"nombre\": \"Ana Pérez\"\n    }\n  }\n}"
+            },
+            {
+              "name": "400 - ID inválido",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/pagos/{{pagoId}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["pagos", "{{pagoId}}"]
+                },
+                "description": "Devuelve todos los atributos de un pago existente. Administración puede ver cualquiera; Alumno solo los propios. Requiere Login."
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"El ID debe ser un entero positivo\"\n}"
+            },
+            {
+              "name": "404 - pago inexistente",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/pagos/{{pagoId}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["pagos", "{{pagoId}}"]
+                },
+                "description": "Devuelve todos los atributos de un pago existente. Administración puede ver cualquiera; Alumno solo los propios. Requiere Login."
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"Pago no encontrado\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Registrar pago",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/pagos",
+              "host": ["{{baseUrl}}"],
+              "path": ["pagos"]
+            },
+            "description": "Registra un pago para una cuota impaga (solo Administración). Pasa la cuota a pagada y guarda su ID en pagoCreadoId para poder anularlo después sin ensuciar los datos.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cuotaId\": 1,\n  \"monto\": 25000,\n  \"medioPago\": \"efectivo\",\n  \"fechaPago\": \"2026-11-30\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.collectionVariables.unset('pagoCreadoId');"]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 201', () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) {",
+                  "  const pago = pm.response.json().data;",
+                  "  pm.collectionVariables.set('pagoCreadoId', String(pago.id));",
+                  "  pm.test('Registra el pago y devuelve Location', () => {",
+                  "    pm.expect(pago.cuota.id).to.eql(1);",
+                  "    pm.expect(pago.registradoPor).to.have.property(\"id\");",
+                  "    pm.expect(pm.response.headers.get(\"Location\"))",
+                  "      .to.eql(`/api/v1/pagos/${pago.id}`);",
+                  "  });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "201 - pago registrado (ID ilustrativo)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/pagos",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["pagos"]
+                },
+                "description": "Registra un pago para una cuota impaga (solo Administración). Pasa la cuota a pagada y guarda su ID en pagoCreadoId para poder anularlo después sin ensuciar los datos.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cuotaId\": 1,\n  \"monto\": 25000,\n  \"medioPago\": \"efectivo\",\n  \"fechaPago\": \"2026-11-30\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Location",
+                  "value": "/api/v1/pagos/93"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"id\": 93,\n    \"cuota\": {\n      \"id\": 1,\n      \"periodo\": \"2026-08\",\n      \"alumno\": {\n        \"id\": 1,\n        \"nombre\": \"Lucía\",\n        \"apellido\": \"Gómez\"\n      }\n    },\n    \"fechaPago\": \"2026-11-30\",\n    \"monto\": 25000,\n    \"medioPago\": \"efectivo\",\n    \"registradoPor\": {\n      \"id\": 1,\n      \"nombre\": \"Ana Pérez\"\n    }\n  }\n}"
+            },
+            {
+              "name": "400 - datos inválidos",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/pagos",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["pagos"]
+                },
+                "description": "Registra un pago para una cuota impaga (solo Administración). Pasa la cuota a pagada y guarda su ID en pagoCreadoId para poder anularlo después sin ensuciar los datos.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cuotaId\": 1,\n  \"monto\": 25000,\n  \"medioPago\": \"efectivo\",\n  \"fechaPago\": \"2026-11-30\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"medioPago debe ser efectivo, transferencia, debito o credito\"\n}"
+            },
+            {
+              "name": "409 - cuota ya pagada",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/pagos",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["pagos"]
+                },
+                "description": "Registra un pago para una cuota impaga (solo Administración). Pasa la cuota a pagada y guarda su ID en pagoCreadoId para poder anularlo después sin ensuciar los datos.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cuotaId\": 1,\n  \"monto\": 25000,\n  \"medioPago\": \"efectivo\",\n  \"fechaPago\": \"2026-11-30\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"La cuota ya tiene un pago registrado\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Anular pago",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/pagos/{{pagoCreadoId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["pagos", "{{pagoCreadoId}}"]
+            },
+            "description": "Anula el pago de prueba creado por POST (solo Administración) y deja la cuota impaga nuevamente. Ejecutar Registrar pago antes."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const id = pm.collectionVariables.get('pagoCreadoId');",
+                  "if (!id || !/^[1-9]\\d*$/.test(String(id))) {",
+                  "  throw new Error('Ejecutá Registrar pago antes de anularlo.');",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 204', () => pm.response.to.have.status(204));",
+                  "if (pm.response.code === 204) {",
+                  "  pm.test('Respuesta sin cuerpo', () => {",
+                  "    pm.expect(pm.response.text()).to.eql(\"\");",
+                  "  });",
+                  "  pm.collectionVariables.unset('pagoCreadoId');",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "204 - pago anulado",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/pagos/{{pagoCreadoId}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["pagos", "{{pagoCreadoId}}"]
+                },
+                "description": "Anula el pago de prueba creado por POST (solo Administración) y deja la cuota impaga nuevamente. Ejecutar Registrar pago antes."
+              },
+              "status": "No Content",
+              "code": 204,
+              "header": [],
+              "cookie": [],
+              "body": ""
+            },
+            {
+              "name": "404 - pago inexistente",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/pagos/{{pagoCreadoId}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["pagos", "{{pagoCreadoId}}"]
+                },
+                "description": "Anula el pago de prueba creado por POST (solo Administración) y deja la cuota impaga nuevamente. Ejecutar Registrar pago antes."
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"Pago no encontrado\"\n}"
+            }
+          ]
+        }
+      ],
+      "description": "TUP-249. Ejecutar Auth > Login como Administración. Luego: Listar pagos, Ver pago, Registrar pago y Anular pago. Los pagos no se modifican por PUT/PATCH para conservar trazabilidad; ante un error se anulan con DELETE. Los ejemplos guardados son ilustrativos.",
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{token}}",
+            "type": "string"
+          }
+        ]
+      }
     }
   ]
 }
