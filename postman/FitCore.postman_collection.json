@@ -2546,7 +2546,137 @@
               ]
             },
             "description": "Lista paginada de inscripciones. Administración ve todas; Profesor, las de sus clases; Alumno, solo las suyas."
-          }
+          },
+          "response": [
+            {
+              "name": "200 - Listado de inscripciones",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/inscripciones?page=1&limit=10&sortBy=id&order=desc",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["inscripciones"],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "10"
+                    },
+                    {
+                      "key": "sortBy",
+                      "value": "id",
+                      "description": "fechaInscripcion (por defecto) o id"
+                    },
+                    {
+                      "key": "order",
+                      "value": "desc",
+                      "description": "asc o desc"
+                    },
+                    {
+                      "key": "alumnoId",
+                      "value": "1",
+                      "disabled": true
+                    },
+                    {
+                      "key": "claseId",
+                      "value": "2",
+                      "disabled": true
+                    },
+                    {
+                      "key": "estado",
+                      "value": "activa",
+                      "description": "activa o cancelada",
+                      "disabled": true
+                    },
+                    {
+                      "key": "fecha",
+                      "value": "2026-10-01",
+                      "description": "AAAA-MM-DD",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": [\n    {\n      \"id\": 304,\n      \"alumno\": {\n        \"id\": 10,\n        \"nombre\": \"Tomás\",\n        \"apellido\": \"Torres\"\n      },\n      \"clase\": {\n        \"id\": 1,\n        \"nombre\": \"Funcional inicial mañana\"\n      },\n      \"fechaInscripcion\": \"2026-10-19\",\n      \"estado\": \"cancelada\"\n    },\n    {\n      \"id\": 303,\n      \"alumno\": {\n        \"id\": 9,\n        \"nombre\": \"Julieta\",\n        \"apellido\": \"Álvarez\"\n      },\n      \"clase\": {\n        \"id\": 1,\n        \"nombre\": \"Funcional inicial mañana\"\n      },\n      \"fechaInscripcion\": \"2026-10-18\",\n      \"estado\": \"cancelada\"\n    },\n    {\n      \"id\": 302,\n      \"alumno\": {\n        \"id\": 8,\n        \"nombre\": \"Joaquín\",\n        \"apellido\": \"Díaz\"\n      },\n      \"clase\": {\n        \"id\": 1,\n        \"nombre\": \"Funcional inicial mañana\"\n      },\n      \"fechaInscripcion\": \"2026-10-17\",\n      \"estado\": \"cancelada\"\n    }\n  ],\n  \"meta\": {\n    \"page\": 1,\n    \"limit\": 3,\n    \"total\": 304,\n    \"totalPages\": 102\n  }\n}"
+            },
+            {
+              "name": "401 - Sin sesión",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/inscripciones?page=1&limit=10&sortBy=id&order=desc",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["inscripciones"],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "10"
+                    },
+                    {
+                      "key": "sortBy",
+                      "value": "id",
+                      "description": "fechaInscripcion (por defecto) o id"
+                    },
+                    {
+                      "key": "order",
+                      "value": "desc",
+                      "description": "asc o desc"
+                    },
+                    {
+                      "key": "alumnoId",
+                      "value": "1",
+                      "disabled": true
+                    },
+                    {
+                      "key": "claseId",
+                      "value": "2",
+                      "disabled": true
+                    },
+                    {
+                      "key": "estado",
+                      "value": "activa",
+                      "description": "activa o cancelada",
+                      "disabled": true
+                    },
+                    {
+                      "key": "fecha",
+                      "value": "2026-10-01",
+                      "description": "AAAA-MM-DD",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"No hay sesión iniciada\"\n}"
+            }
+          ]
         },
         {
           "name": "Ver inscripción",
@@ -2557,8 +2687,55 @@
               "raw": "{{baseUrl}}/inscripciones/1",
               "host": ["{{baseUrl}}"],
               "path": ["inscripciones", "1"]
+            },
+            "description": "Detalle de una inscripción por id. Administración ve cualquiera; Profesor, solo las de sus clases; Alumno, solo las suyas (403 si no). 404 si no existe. Ejecutar antes Auth > Login."
+          },
+          "response": [
+            {
+              "name": "200 - Ver inscripción",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/inscripciones/1",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["inscripciones", "1"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"id\": 1,\n    \"alumno\": {\n      \"id\": 2,\n      \"nombre\": \"Martín\",\n      \"apellido\": \"Fernández\"\n    },\n    \"clase\": {\n      \"id\": 2,\n      \"nombre\": \"Funcional intermedio mañana\"\n    },\n    \"fechaInscripcion\": \"2026-10-01\",\n    \"estado\": \"activa\"\n  }\n}"
+            },
+            {
+              "name": "404 - Inscripción inexistente",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/inscripciones/1",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["inscripciones", "1"]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"Inscripción no encontrada\"\n}"
             }
-          }
+          ]
         },
         {
           "name": "Crear inscripción",
@@ -2578,8 +2755,104 @@
               "raw": "{{baseUrl}}/inscripciones",
               "host": ["{{baseUrl}}"],
               "path": ["inscripciones"]
+            },
+            "description": "Inscribe a un alumno en una clase. 201 si es nueva; 200 si reactiva una inscripción cancelada del mismo alumno en la misma clase. 409 si ya está inscripto, si la clase no tiene cupo o si el alumno está de baja. Administración inscribe a cualquiera; Alumno, solo a sí mismo; Profesor no puede (403)."
+          },
+          "response": [
+            {
+              "name": "201 - Inscripción creada",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"alumnoId\": 1,\n  \"claseId\": 6\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/inscripciones",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["inscripciones"]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"id\": 305,\n    \"alumno\": {\n      \"id\": 1,\n      \"nombre\": \"Lucía\",\n      \"apellido\": \"Gómez\"\n    },\n    \"clase\": {\n      \"id\": 6,\n      \"nombre\": \"Yoga inicial mañana\"\n    },\n    \"fechaInscripcion\": \"2026-11-30\",\n    \"estado\": \"activa\"\n  }\n}"
+            },
+            {
+              "name": "200 - Inscripción cancelada reactivada",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"alumnoId\": 1,\n  \"claseId\": 6\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/inscripciones",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["inscripciones"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"id\": 1,\n    \"alumno\": {\n      \"id\": 2,\n      \"nombre\": \"Martín\",\n      \"apellido\": \"Fernández\"\n    },\n    \"clase\": {\n      \"id\": 2,\n      \"nombre\": \"Funcional intermedio mañana\"\n    },\n    \"fechaInscripcion\": \"2026-11-30\",\n    \"estado\": \"activa\"\n  }\n}"
+            },
+            {
+              "name": "409 - Ya inscripto en la clase",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"alumnoId\": 1,\n  \"claseId\": 6\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/inscripciones",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["inscripciones"]
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"El alumno ya tiene una inscripción activa en esta clase\"\n}"
             }
-          }
+          ]
         },
         {
           "name": "Cancelar inscripción",
@@ -2590,8 +2863,50 @@
               "raw": "{{baseUrl}}/inscripciones/1",
               "host": ["{{baseUrl}}"],
               "path": ["inscripciones", "1"]
+            },
+            "description": "Cancela la inscripción (pasa a cancelada) y libera el cupo. 409 si ya estaba cancelada. Administración cancela cualquiera; Alumno, solo las suyas; Profesor no puede (403)."
+          },
+          "response": [
+            {
+              "name": "204 - Inscripción cancelada",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/inscripciones/1",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["inscripciones", "1"]
+                }
+              },
+              "status": "No Content",
+              "code": 204,
+              "header": [],
+              "cookie": [],
+              "body": ""
+            },
+            {
+              "name": "409 - Ya estaba cancelada",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/inscripciones/1",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["inscripciones", "1"]
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"La inscripción ya está cancelada\"\n}"
             }
-          }
+          ]
         }
       ]
     },
