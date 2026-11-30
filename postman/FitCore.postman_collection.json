@@ -1520,7 +1520,66 @@
                 }
               ]
             }
-          }
+          },
+          "response": [
+            {
+              "name": "200 - Listado de horarios",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/horarios?page=1&limit=10",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["horarios"],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "10"
+                    },
+                    {
+                      "key": "sortBy",
+                      "value": "diaSemana",
+                      "disabled": true
+                    },
+                    {
+                      "key": "order",
+                      "value": "asc",
+                      "disabled": true
+                    },
+                    {
+                      "key": "claseId",
+                      "value": "1",
+                      "disabled": true
+                    },
+                    {
+                      "key": "diaSemana",
+                      "value": "lunes",
+                      "disabled": true
+                    },
+                    {
+                      "key": "profesorId",
+                      "value": "1",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": [\n    {\n      \"id\": 1,\n      \"claseId\": 1,\n      \"diaSemana\": \"lunes\",\n      \"horaInicio\": \"08:00\",\n      \"horaFin\": \"09:00\"\n    },\n    {\n      \"id\": 2,\n      \"claseId\": 2,\n      \"diaSemana\": \"lunes\",\n      \"horaInicio\": \"10:00\",\n      \"horaFin\": \"11:00\"\n    },\n    {\n      \"id\": 3,\n      \"claseId\": 3,\n      \"diaSemana\": \"lunes\",\n      \"horaInicio\": \"15:00\",\n      \"horaFin\": \"16:00\"\n    },\n    {\n      \"id\": 4,\n      \"claseId\": 4,\n      \"diaSemana\": \"lunes\",\n      \"horaInicio\": \"17:00\",\n      \"horaFin\": \"18:00\"\n    },\n    {\n      \"id\": 5,\n      \"claseId\": 5,\n      \"diaSemana\": \"lunes\",\n      \"horaInicio\": \"20:00\",\n      \"horaFin\": \"21:00\"\n    },\n    {\n      \"id\": 26,\n      \"claseId\": 26,\n      \"diaSemana\": \"lunes\",\n      \"horaInicio\": \"08:00\",\n      \"horaFin\": \"09:00\"\n    },\n    {\n      \"id\": 27,\n      \"claseId\": 27,\n      \"diaSemana\": \"lunes\",\n      \"horaInicio\": \"10:00\",\n      \"horaFin\": \"11:00\"\n    },\n    {\n      \"id\": 28,\n      \"claseId\": 28,\n      \"diaSemana\": \"lunes\",\n      \"horaInicio\": \"15:00\",\n      \"horaFin\": \"16:00\"\n    },\n    {\n      \"id\": 29,\n      \"claseId\": 29,\n      \"diaSemana\": \"lunes\",\n      \"horaInicio\": \"17:00\",\n      \"horaFin\": \"18:00\"\n    },\n    {\n      \"id\": 30,\n      \"claseId\": 30,\n      \"diaSemana\": \"lunes\",\n      \"horaInicio\": \"20:00\",\n      \"horaFin\": \"21:00\"\n    }\n  ],\n  \"meta\": {\n    \"page\": 1,\n    \"limit\": 10,\n    \"total\": 30,\n    \"totalPages\": 3\n  }\n}"
+            }
+          ]
         },
         {
           "name": "Ver horario",
@@ -1532,7 +1591,31 @@
               "host": ["{{baseUrl}}"],
               "path": ["horarios", "1"]
             }
-          }
+          },
+          "response": [
+            {
+              "name": "200 - Ver horario",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/horarios/1",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["horarios", "1"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 1,\n  \"claseId\": 1,\n  \"diaSemana\": \"lunes\",\n  \"horaInicio\": \"08:00\",\n  \"horaFin\": \"09:00\"\n}"
+            }
+          ]
         },
         {
           "name": "Crear horario",
@@ -1553,7 +1636,45 @@
               "host": ["{{baseUrl}}"],
               "path": ["horarios"]
             }
-          }
+          },
+          "response": [
+            {
+              "name": "201 - Horario creado",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"claseId\": 1,\n  \"diaSemana\": \"domingo\",\n  \"horaInicio\": \"21:00\",\n  \"horaFin\": \"22:00\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "text"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/horarios",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["horarios"]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 31,\n  \"claseId\": 1,\n  \"diaSemana\": \"domingo\",\n  \"horaInicio\": \"21:00\",\n  \"horaFin\": \"22:00\"\n}"
+            }
+          ]
         },
         {
           "name": "Modificar horario",
@@ -1574,7 +1695,45 @@
               "host": ["{{baseUrl}}"],
               "path": ["horarios", "1"]
             }
-          }
+          },
+          "response": [
+            {
+              "name": "200 - Horario modificado",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"claseId\": 1,\n  \"diaSemana\": \"domingo\",\n  \"horaInicio\": \"22:00\",\n  \"horaFin\": \"23:00\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "text"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/horarios/31",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["horarios", "31"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 31,\n  \"claseId\": 1,\n  \"diaSemana\": \"domingo\",\n  \"horaInicio\": \"22:00\",\n  \"horaFin\": \"23:00\"\n}"
+            }
+          ]
         },
         {
           "name": "Eliminar horario",
@@ -1586,7 +1745,26 @@
               "host": ["{{baseUrl}}"],
               "path": ["horarios", "1"]
             }
-          }
+          },
+          "response": [
+            {
+              "name": "204 - Horario eliminado",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/horarios/31",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["horarios", "31"]
+                }
+              },
+              "status": "No Content",
+              "code": 204,
+              "header": [],
+              "cookie": [],
+              "body": ""
+            }
+          ]
         }
       ]
     },
