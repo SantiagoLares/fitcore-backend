@@ -1,11 +1,21 @@
 import { Router } from 'express';
 import { cuotas, pagos } from '../data/cuotas.js';
+import { alumnos } from '../data/inscripciones.js';
 import { usuarios } from '../data/usuarios.js';
 import { requerirSesion, verificarPerfil } from '../http/auth.js';
-import { sendSuccess } from '../http/response.js';
+import { sendPaginated, sendSuccess } from '../http/response.js';
+import { alcancePagosDeSesion, listarPagos } from '../services/pagos.js';
 import { crearPago, eliminarPago } from '../services/pagos-write.js';
 
 const pagosRouter = Router();
+
+pagosRouter.get('/', requerirSesion, (req, res) => {
+  const usuario = verificarPerfil(usuarios, res.locals.usuarioId, ['Administración', 'Alumno']);
+  const alcance = alcancePagosDeSesion(usuario, alumnos);
+  const resultado = listarPagos(pagos, req.query, alcance);
+
+  return sendPaginated(res, resultado);
+});
 
 pagosRouter.post('/', requerirSesion, (req, res) => {
   const usuario = verificarPerfil(usuarios, res.locals.usuarioId, ['Administración']);
