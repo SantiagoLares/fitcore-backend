@@ -16,6 +16,21 @@ export default tseslint.config(
     languageOptions: {
       globals: globals.node,
     },
+    rules: {
+      // Permite descartar una propiedad con el rest: const { id, ...datos } = objeto.
+      '@typescript-eslint/no-unused-vars': ['error', { ignoreRestSiblings: true }],
+    },
+  },
+
+  // Los .cjs (tests y scripts) son CommonJS: ahí require() es la forma de importar.
+  {
+    files: ['**/*.cjs'],
+    languageOptions: {
+      sourceType: 'commonjs',
+    },
+    rules: {
+      '@typescript-eslint/no-require-imports': 'off',
+    },
   },
 
   eslintConfigPrettier,

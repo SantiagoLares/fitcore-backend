@@ -308,20 +308,17 @@ Detener previamente el servidor de desarrollo si ambos van a utilizar el mismo p
 
 ## Pruebas
 
-Compilar antes de ejecutar los tests que importan archivos de `dist`:
-
 ```powershell
-npm run build
-node --test test/*.test.cjs
+npm test
 ```
+
+Compila el proyecto (muchos tests importan archivos de `dist`) y ejecuta todos los tests con Node Test Runner.
 
 Ejecutar únicamente las validaciones de la colección de Postman:
 
 ```powershell
 node --test test/postman.test.cjs
 ```
-
-El proyecto no tiene definido un script `npm test`; las pruebas se ejecutan con Node Test Runner.
 
 ## Comandos disponibles
 
@@ -330,6 +327,7 @@ El proyecto no tiene definido un script `npm test`; las pruebas se ejecutan con 
 | `npm run dev`          | Iniciar el servidor con recarga durante el desarrollo. |
 | `npm run build`        | Compilar TypeScript.                                   |
 | `npm start`            | Ejecutar la versión compilada.                         |
+| `npm test`             | Compilar y ejecutar todos los tests.                   |
 | `npm run lint`         | Revisar el código con ESLint.                          |
 | `npm run format:check` | Comprobar el formato con Prettier.                     |
 | `npm run format`       | Aplicar formato a los archivos.                        |
