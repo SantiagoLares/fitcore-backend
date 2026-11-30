@@ -512,7 +512,61 @@
                 }
               ]
             }
-          }
+          },
+          "response": [
+            {
+              "name": "200 - Listado de profesores",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/profesores?page=1&limit=10",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["profesores"],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "10"
+                    },
+                    {
+                      "key": "sortBy",
+                      "value": "apellido",
+                      "disabled": true
+                    },
+                    {
+                      "key": "order",
+                      "value": "asc",
+                      "disabled": true
+                    },
+                    {
+                      "key": "search",
+                      "value": "martinez",
+                      "disabled": true
+                    },
+                    {
+                      "key": "especialidad",
+                      "value": "Yoga",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": [\n    {\n      \"id\": 18,\n      \"usuarioId\": 118,\n      \"dni\": \"36234567\",\n      \"nombre\": \"Micaela\",\n      \"apellido\": \"Acosta\",\n      \"email\": \"micaela.acosta@gmail.com\",\n      \"telefono\": \"2915001018\",\n      \"especialidad\": \"Entrenamiento funcional\"\n    },\n    {\n      \"id\": 10,\n      \"usuarioId\": 110,\n      \"dni\": \"34890123\",\n      \"nombre\": \"Julieta\",\n      \"apellido\": \"Álvarez\",\n      \"email\": \"julieta.alvarez@gmail.com\",\n      \"telefono\": \"2915001010\",\n      \"especialidad\": \"Danza\"\n    },\n    {\n      \"id\": 11,\n      \"usuarioId\": 111,\n      \"dni\": \"31876543\",\n      \"nombre\": \"Tomás\",\n      \"apellido\": \"Benítez\",\n      \"email\": \"tomas.benitez@gmail.com\",\n      \"telefono\": \"2915001011\",\n      \"especialidad\": \"Preparación física\"\n    },\n    {\n      \"id\": 25,\n      \"usuarioId\": 125,\n      \"dni\": \"29456789\",\n      \"nombre\": \"Joaquín\",\n      \"apellido\": \"Cabrera\",\n      \"email\": \"joaquin.cabrera@gmail.com\",\n      \"telefono\": \"2915001025\",\n      \"especialidad\": \"Spinning\"\n    },\n    {\n      \"id\": 27,\n      \"usuarioId\": 127,\n      \"dni\": \"31678901\",\n      \"nombre\": \"Facundo\",\n      \"apellido\": \"Campos\",\n      \"email\": \"facundo.campos@gmail.com\",\n      \"telefono\": \"2915001027\",\n      \"especialidad\": \"Boxeo\"\n    },\n    {\n      \"id\": 13,\n      \"usuarioId\": 113,\n      \"dni\": \"29654321\",\n      \"nombre\": \"Franco\",\n      \"apellido\": \"Castro\",\n      \"email\": \"franco.castro@gmail.com\",\n      \"telefono\": \"2915001013\",\n      \"especialidad\": \"Boxeo\"\n    },\n    {\n      \"id\": 9,\n      \"usuarioId\": 109,\n      \"dni\": \"30567891\",\n      \"nombre\": \"Santiago\",\n      \"apellido\": \"Díaz\",\n      \"email\": \"santiago.diaz@gmail.com\",\n      \"telefono\": \"2915001009\",\n      \"especialidad\": \"Musculación\"\n    },\n    {\n      \"id\": 29,\n      \"usuarioId\": 129,\n      \"dni\": \"30345678\",\n      \"nombre\": \"Thiago\",\n      \"apellido\": \"Ferreyra\",\n      \"email\": \"thiago.ferreyra@gmail.com\",\n      \"telefono\": \"2915001029\",\n      \"especialidad\": \"Musculación\"\n    },\n    {\n      \"id\": 5,\n      \"usuarioId\": 105,\n      \"dni\": \"31234567\",\n      \"nombre\": \"Nicolás\",\n      \"apellido\": \"García\",\n      \"email\": \"nicolas.garcia@gmail.com\",\n      \"telefono\": \"2915001005\",\n      \"especialidad\": \"Spinning\"\n    },\n    {\n      \"id\": 21,\n      \"usuarioId\": 121,\n      \"dni\": \"30987654\",\n      \"nombre\": \"Ezequiel\",\n      \"apellido\": \"Gutiérrez\",\n      \"email\": \"ezequiel.gutierrez@gmail.com\",\n      \"telefono\": \"2915001021\",\n      \"especialidad\": \"Musculación\"\n    }\n  ],\n  \"meta\": {\n    \"page\": 1,\n    \"limit\": 10,\n    \"total\": 30,\n    \"totalPages\": 3\n  }\n}"
+            }
+          ]
         },
         {
           "name": "Ver profesor",
@@ -524,7 +578,31 @@
               "host": ["{{baseUrl}}"],
               "path": ["profesores", "1"]
             }
-          }
+          },
+          "response": [
+            {
+              "name": "200 - Ver profesor",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/profesores/1",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["profesores", "1"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"id\": 1,\n    \"usuarioId\": 101,\n    \"dni\": \"30124567\",\n    \"nombre\": \"Federico\",\n    \"apellido\": \"Martínez\",\n    \"email\": \"federico.martinez@gmail.com\",\n    \"telefono\": \"2915001001\",\n    \"especialidad\": \"Musculación\",\n    \"clases\": [\n      {\n        \"id\": 1,\n        \"nombre\": \"Funcional inicial mañana\"\n      },\n      {\n        \"id\": 2,\n        \"nombre\": \"Funcional intermedio mañana\"\n      },\n      {\n        \"id\": 3,\n        \"nombre\": \"Funcional inicial tarde\"\n      },\n      {\n        \"id\": 4,\n        \"nombre\": \"Funcional intermedio tarde\"\n      },\n      {\n        \"id\": 5,\n        \"nombre\": \"Funcional avanzado noche\"\n      }\n    ]\n  }\n}"
+            }
+          ]
         },
         {
           "name": "Crear profesor",
@@ -545,7 +623,44 @@
               "host": ["{{baseUrl}}"],
               "path": ["profesores"]
             }
-          }
+          },
+          "response": [
+            {
+              "name": "201 - Profesor creado",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"usuarioId\": 131,\n  \"dni\": \"39999999\",\n  \"nombre\": \"Profesor\",\n  \"apellido\": \"Prueba\",\n  \"email\": \"profesor.prueba@example.com\",\n  \"telefono\": \"2915550000\",\n  \"especialidad\": \"Funcional\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/profesores",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["profesores"]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Location",
+                  "value": "/api/v1/profesores/31"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"id\": 31,\n    \"usuarioId\": 131,\n    \"dni\": \"39999999\",\n    \"nombre\": \"Profesor\",\n    \"apellido\": \"Prueba\",\n    \"email\": \"profesor.prueba@example.com\",\n    \"telefono\": \"2915550000\",\n    \"especialidad\": \"Funcional\"\n  }\n}"
+            }
+          ]
         },
         {
           "name": "Modificar profesor",
@@ -566,7 +681,40 @@
               "host": ["{{baseUrl}}"],
               "path": ["profesores", "1"]
             }
-          }
+          },
+          "response": [
+            {
+              "name": "200 - Profesor modificado",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"usuarioId\": 131,\n  \"dni\": \"39999999\",\n  \"nombre\": \"Profesor\",\n  \"apellido\": \"Prueba\",\n  \"email\": \"profesor.prueba@example.com\",\n  \"telefono\": \"2915551111\",\n  \"especialidad\": \"Musculación\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/profesores/31",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["profesores", "31"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"id\": 31,\n    \"usuarioId\": 131,\n    \"dni\": \"39999999\",\n    \"nombre\": \"Profesor\",\n    \"apellido\": \"Prueba\",\n    \"email\": \"profesor.prueba@example.com\",\n    \"telefono\": \"2915551111\",\n    \"especialidad\": \"Musculación\"\n  }\n}"
+            }
+          ]
         },
         {
           "name": "Eliminar profesor",
@@ -578,10 +726,30 @@
               "host": ["{{baseUrl}}"],
               "path": ["profesores", "7"]
             }
-          }
+          },
+          "response": [
+            {
+              "name": "204 - Profesor eliminado",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/profesores/31",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["profesores", "31"]
+                }
+              },
+              "status": "No Content",
+              "code": 204,
+              "header": [],
+              "cookie": [],
+              "body": ""
+            }
+          ]
         }
       ]
     },
+
     {
       "name": "Clases",
       "item": [
