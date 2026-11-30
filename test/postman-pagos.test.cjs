@@ -26,10 +26,7 @@ test('la colección incluye la carpeta Pagos con auth Bearer y los 4 endpoints',
     const req = carpeta.item.find((item) => item.name === nombre);
     assert.ok(req, `Falta el request "${nombre}"`);
     assert.equal(req.request.method, metodo);
-    assert.ok(
-      req.request.url.raw.startsWith(prefijoUrl),
-      `${nombre} debe usar ${prefijoUrl}`,
-    );
+    assert.ok(req.request.url.raw.startsWith(prefijoUrl), `${nombre} debe usar ${prefijoUrl}`);
     assert.deepEqual(req.request.url.host, ['{{baseUrl}}']);
   }
 

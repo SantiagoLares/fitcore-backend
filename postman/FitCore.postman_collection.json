@@ -54,12 +54,8 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/health",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "health"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["health"]
             },
             "description": "Comprueba que la API esté respondiendo."
           }
@@ -76,12 +72,8 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/dashboard",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "dashboard"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["dashboard"]
             },
             "description": "Devuelve estadísticas calculadas desde los mocks según el perfil del usuario autenticado (Administración, Profesor o Alumno). Ejecutar antes Auth > Login."
           }
@@ -123,13 +115,8 @@
             },
             "url": {
               "raw": "{{baseUrl}}/auth/login",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "auth",
-                "login"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "login"]
             },
             "description": "Inicia sesión y guarda el token. Los usuarios del mock usan la contraseña secreto123."
           }
@@ -166,13 +153,8 @@
             },
             "url": {
               "raw": "{{baseUrl}}/auth/register",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "auth",
-                "register"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "register"]
             },
             "description": "Registra un usuario nuevo con perfil Alumno y guarda el token."
           }
@@ -196,13 +178,8 @@
             },
             "url": {
               "raw": "{{baseUrl}}/auth/forgot-password",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "auth",
-                "forgot-password"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "forgot-password"]
             }
           }
         },
@@ -213,13 +190,8 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/auth/me",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "auth",
-                "me"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "me"]
             },
             "description": "Datos del usuario de la sesión. Requiere haber ejecutado Login."
           }
@@ -240,13 +212,8 @@
             },
             "url": {
               "raw": "{{baseUrl}}/auth/me",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "auth",
-                "me"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "me"]
             },
             "description": "Modifica nombre, email y, opcionalmente, la contraseña del usuario de la sesión."
           }
@@ -263,12 +230,8 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/usuarios?page=1&limit=10&sortBy=id&order=desc",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "usuarios"
-              ],
+              "host": ["{{baseUrl}}"],
+              "path": ["usuarios"],
               "query": [
                 {
                   "key": "page",
@@ -318,13 +281,8 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/usuarios/1",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "usuarios",
-                "1"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["usuarios", "1"]
             },
             "description": "Detalle de un usuario por id. Solo Administración."
           }
@@ -345,12 +303,8 @@
             },
             "url": {
               "raw": "{{baseUrl}}/usuarios",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "usuarios"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["usuarios"]
             },
             "description": "Alta de usuario: todos los campos obligatorios y password de al menos 8 caracteres. Responde 201; email repetido → 409. Solo Administración."
           }
@@ -371,13 +325,8 @@
             },
             "url": {
               "raw": "{{baseUrl}}/usuarios/11",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "usuarios",
-                "11"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["usuarios", "11"]
             },
             "description": "Modifica un usuario: los mismos campos que el alta más activo; password es opcional. Responde 200. Solo Administración."
           }
@@ -398,14 +347,8 @@
             },
             "url": {
               "raw": "{{baseUrl}}/usuarios/11/perfil",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "usuarios",
-                "11",
-                "perfil"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["usuarios", "11", "perfil"]
             },
             "description": "Cambia solo el perfil del usuario (Alumno, Profesor o Administración). 400 si el perfil no es válido, 404 si el usuario no existe, 409 si te quitás tu propio perfil de Administración. Solo Administración."
           }
@@ -417,13 +360,8 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/usuarios/12",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "usuarios",
-                "12"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["usuarios", "12"]
             },
             "description": "Baja lógica (activo: false): el usuario ya no puede iniciar sesión. Responde 204; darse de baja a sí mismo → 409. Solo Administración."
           }
@@ -440,12 +378,8 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/alumnos?page=1&limit=10",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "alumnos"
-              ],
+              "host": ["{{baseUrl}}"],
+              "path": ["alumnos"],
               "query": [
                 {
                   "key": "page",
@@ -487,13 +421,8 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/alumnos/1",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "alumnos",
-                "1"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["alumnos", "1"]
             }
           }
         },
@@ -513,12 +442,8 @@
             },
             "url": {
               "raw": "{{baseUrl}}/alumnos",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "alumnos"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["alumnos"]
             }
           }
         },
@@ -538,13 +463,8 @@
             },
             "url": {
               "raw": "{{baseUrl}}/alumnos/1",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "alumnos",
-                "1"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["alumnos", "1"]
             }
           }
         },
@@ -555,13 +475,8 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/alumnos/1",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "alumnos",
-                "1"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["alumnos", "1"]
             }
           }
         }
@@ -577,12 +492,8 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/profesores?page=1&limit=10",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "profesores"
-              ],
+              "host": ["{{baseUrl}}"],
+              "path": ["profesores"],
               "query": [
                 {
                   "key": "page",
@@ -623,12 +534,8 @@
                 "header": [],
                 "url": {
                   "raw": "{{baseUrl}}/profesores?page=1&limit=10",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "profesores"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["profesores"],
                   "query": [
                     {
                       "key": "page",
@@ -681,13 +588,8 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/profesores/1",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "profesores",
-                "1"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["profesores", "1"]
             }
           },
           "response": [
@@ -698,13 +600,8 @@
                 "header": [],
                 "url": {
                   "raw": "{{baseUrl}}/profesores/1",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "profesores",
-                    "1"
-                  ]
+                  "host": ["{{baseUrl}}"],
+                  "path": ["profesores", "1"]
                 }
               },
               "status": "OK",
@@ -736,12 +633,8 @@
             },
             "url": {
               "raw": "{{baseUrl}}/profesores",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "profesores"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["profesores"]
             }
           },
           "response": [
@@ -761,12 +654,8 @@
                 },
                 "url": {
                   "raw": "{{baseUrl}}/profesores",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "profesores"
-                  ]
+                  "host": ["{{baseUrl}}"],
+                  "path": ["profesores"]
                 }
               },
               "status": "Created",
@@ -802,13 +691,8 @@
             },
             "url": {
               "raw": "{{baseUrl}}/profesores/1",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "profesores",
-                "1"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["profesores", "1"]
             }
           },
           "response": [
@@ -828,13 +712,8 @@
                 },
                 "url": {
                   "raw": "{{baseUrl}}/profesores/31",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "profesores",
-                    "31"
-                  ]
+                  "host": ["{{baseUrl}}"],
+                  "path": ["profesores", "31"]
                 }
               },
               "status": "OK",
@@ -857,13 +736,8 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/profesores/7",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "profesores",
-                "7"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["profesores", "7"]
             }
           },
           "response": [
@@ -874,13 +748,8 @@
                 "header": [],
                 "url": {
                   "raw": "{{baseUrl}}/profesores/31",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "profesores",
-                    "31"
-                  ]
+                  "host": ["{{baseUrl}}"],
+                  "path": ["profesores", "31"]
                 }
               },
               "status": "No Content",
@@ -908,12 +777,8 @@
             ],
             "url": {
               "raw": "{{baseUrl}}/clases?page=1&limit=10&sortBy=nombre&order=asc",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "clases"
-              ],
+              "host": ["{{baseUrl}}"],
+              "path": ["clases"],
               "query": [
                 {
                   "key": "page",
@@ -992,12 +857,8 @@
                 ],
                 "url": {
                   "raw": "{{baseUrl}}/clases?page=1&limit=10&sortBy=nombre&order=asc",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "clases"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["clases"],
                   "query": [
                     {
                       "key": "page",
@@ -1067,12 +928,8 @@
                 ],
                 "url": {
                   "raw": "{{baseUrl}}/clases?page=1&limit=10&sortBy=nombre&order=asc",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "clases"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["clases"],
                   "query": [
                     {
                       "key": "page",
@@ -1144,13 +1001,8 @@
             ],
             "url": {
               "raw": "{{baseUrl}}/clases/{{claseId}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "clases",
-                "{{claseId}}"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["clases", "{{claseId}}"]
             },
             "description": "Devuelve una clase con sus horarios. claseId identifica una clase existente del mock. Requiere Login."
           },
@@ -1183,13 +1035,8 @@
                 ],
                 "url": {
                   "raw": "{{baseUrl}}/clases/{{claseId}}",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "clases",
-                    "{{claseId}}"
-                  ]
+                  "host": ["{{baseUrl}}"],
+                  "path": ["clases", "{{claseId}}"]
                 },
                 "description": "Devuelve una clase con sus horarios. claseId identifica una clase existente del mock. Requiere Login."
               },
@@ -1216,13 +1063,8 @@
                 ],
                 "url": {
                   "raw": "{{baseUrl}}/clases/{{claseId}}",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "clases",
-                    "{{claseId}}"
-                  ]
+                  "host": ["{{baseUrl}}"],
+                  "path": ["clases", "{{claseId}}"]
                 },
                 "description": "Devuelve una clase con sus horarios. claseId identifica una clase existente del mock. Requiere Login."
               },
@@ -1255,12 +1097,8 @@
             ],
             "url": {
               "raw": "{{baseUrl}}/clases",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "clases"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["clases"]
             },
             "description": "Crea una clase de prueba sin inscripciones. Guarda su ID en claseCreadaId para modificarla y eliminarla después.",
             "body": {
@@ -1278,9 +1116,7 @@
               "listen": "prerequest",
               "script": {
                 "type": "text/javascript",
-                "exec": [
-                  "pm.collectionVariables.unset('claseCreadaId');"
-                ]
+                "exec": ["pm.collectionVariables.unset('claseCreadaId');"]
               }
             },
             {
@@ -1320,12 +1156,8 @@
                 ],
                 "url": {
                   "raw": "{{baseUrl}}/clases",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "clases"
-                  ]
+                  "host": ["{{baseUrl}}"],
+                  "path": ["clases"]
                 },
                 "description": "Crea una clase de prueba sin inscripciones. Guarda su ID en claseCreadaId para modificarla y eliminarla después.",
                 "body": {
@@ -1369,12 +1201,8 @@
                 ],
                 "url": {
                   "raw": "{{baseUrl}}/clases",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "clases"
-                  ]
+                  "host": ["{{baseUrl}}"],
+                  "path": ["clases"]
                 },
                 "description": "Crea una clase de prueba sin inscripciones. Guarda su ID en claseCreadaId para modificarla y eliminarla después.",
                 "body": {
@@ -1416,13 +1244,8 @@
             ],
             "url": {
               "raw": "{{baseUrl}}/clases/{{claseCreadaId}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "clases",
-                "{{claseCreadaId}}"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["clases", "{{claseCreadaId}}"]
             },
             "description": "Modifica únicamente la clase de prueba creada por POST. Ejecutar Crear clase antes. Los horarios no forman parte de este PUT.",
             "body": {
@@ -1480,13 +1303,8 @@
                 ],
                 "url": {
                   "raw": "{{baseUrl}}/clases/{{claseCreadaId}}",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "clases",
-                    "{{claseCreadaId}}"
-                  ]
+                  "host": ["{{baseUrl}}"],
+                  "path": ["clases", "{{claseCreadaId}}"]
                 },
                 "description": "Modifica únicamente la clase de prueba creada por POST. Ejecutar Crear clase antes. Los horarios no forman parte de este PUT.",
                 "body": {
@@ -1526,13 +1344,8 @@
                 ],
                 "url": {
                   "raw": "{{baseUrl}}/clases/{{claseCreadaId}}",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "clases",
-                    "{{claseCreadaId}}"
-                  ]
+                  "host": ["{{baseUrl}}"],
+                  "path": ["clases", "{{claseCreadaId}}"]
                 },
                 "description": "Modifica únicamente la clase de prueba creada por POST. Ejecutar Crear clase antes. Los horarios no forman parte de este PUT.",
                 "body": {
@@ -1570,13 +1383,8 @@
             ],
             "url": {
               "raw": "{{baseUrl}}/clases/{{claseCreadaId}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "clases",
-                "{{claseCreadaId}}"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["clases", "{{claseCreadaId}}"]
             },
             "description": "Elimina únicamente la clase de prueba creada por POST. No se puede eliminar una clase con inscripciones activas."
           },
@@ -1622,13 +1430,8 @@
                 ],
                 "url": {
                   "raw": "{{baseUrl}}/clases/{{claseCreadaId}}",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "clases",
-                    "{{claseCreadaId}}"
-                  ]
+                  "host": ["{{baseUrl}}"],
+                  "path": ["clases", "{{claseCreadaId}}"]
                 },
                 "description": "Elimina únicamente la clase de prueba creada por POST. No se puede eliminar una clase con inscripciones activas."
               },
@@ -1650,13 +1453,8 @@
                 ],
                 "url": {
                   "raw": "{{baseUrl}}/clases/{{claseCreadaId}}",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "clases",
-                    "{{claseCreadaId}}"
-                  ]
+                  "host": ["{{baseUrl}}"],
+                  "path": ["clases", "{{claseCreadaId}}"]
                 },
                 "description": "Elimina únicamente la clase de prueba creada por POST. No se puede eliminar una clase con inscripciones activas."
               },
@@ -1696,12 +1494,8 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/horarios?page=1&limit=10",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "horarios"
-              ],
+              "host": ["{{baseUrl}}"],
+              "path": ["horarios"],
               "query": [
                 {
                   "key": "page",
@@ -1747,12 +1541,8 @@
                 "header": [],
                 "url": {
                   "raw": "{{baseUrl}}/horarios?page=1&limit=10",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "horarios"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["horarios"],
                   "query": [
                     {
                       "key": "page",
@@ -1810,13 +1600,8 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/horarios/1",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "horarios",
-                "1"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["horarios", "1"]
             }
           },
           "response": [
@@ -1827,13 +1612,8 @@
                 "header": [],
                 "url": {
                   "raw": "{{baseUrl}}/horarios/1",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "horarios",
-                    "1"
-                  ]
+                  "host": ["{{baseUrl}}"],
+                  "path": ["horarios", "1"]
                 }
               },
               "status": "OK",
@@ -1865,12 +1645,8 @@
             },
             "url": {
               "raw": "{{baseUrl}}/horarios",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "horarios"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["horarios"]
             }
           },
           "response": [
@@ -1895,12 +1671,8 @@
                 },
                 "url": {
                   "raw": "{{baseUrl}}/horarios",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "horarios"
-                  ]
+                  "host": ["{{baseUrl}}"],
+                  "path": ["horarios"]
                 }
               },
               "status": "Created",
@@ -1932,13 +1704,8 @@
             },
             "url": {
               "raw": "{{baseUrl}}/horarios/1",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "horarios",
-                "1"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["horarios", "1"]
             }
           },
           "response": [
@@ -1963,13 +1730,8 @@
                 },
                 "url": {
                   "raw": "{{baseUrl}}/horarios/31",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "horarios",
-                    "31"
-                  ]
+                  "host": ["{{baseUrl}}"],
+                  "path": ["horarios", "31"]
                 }
               },
               "status": "OK",
@@ -1992,13 +1754,8 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/horarios/1",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "horarios",
-                "1"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["horarios", "1"]
             }
           },
           "response": [
@@ -2009,13 +1766,8 @@
                 "header": [],
                 "url": {
                   "raw": "{{baseUrl}}/horarios/31",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "horarios",
-                    "31"
-                  ]
+                  "host": ["{{baseUrl}}"],
+                  "path": ["horarios", "31"]
                 }
               },
               "status": "No Content",
@@ -2038,12 +1790,8 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/inscripciones?page=1&limit=10&sortBy=id&order=desc",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "inscripciones"
-              ],
+              "host": ["{{baseUrl}}"],
+              "path": ["inscripciones"],
               "query": [
                 {
                   "key": "page",
@@ -2097,13 +1845,8 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/inscripciones/1",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "inscripciones",
-                "1"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["inscripciones", "1"]
             }
           }
         },
@@ -2123,12 +1866,8 @@
             },
             "url": {
               "raw": "{{baseUrl}}/inscripciones",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "inscripciones"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["inscripciones"]
             }
           }
         },
@@ -2139,13 +1878,8 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/inscripciones/1",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "inscripciones",
-                "1"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["inscripciones", "1"]
             }
           }
         }
@@ -2161,12 +1895,8 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/cuotas?page=1&limit=10",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "cuotas"
-              ],
+              "host": ["{{baseUrl}}"],
+              "path": ["cuotas"],
               "query": [
                 {
                   "key": "page",
@@ -2213,13 +1943,8 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/cuotas/1",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "cuotas",
-                "1"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["cuotas", "1"]
             }
           }
         }
@@ -2240,12 +1965,8 @@
             ],
             "url": {
               "raw": "{{baseUrl}}/pagos?page=1&limit=10&sortBy=fechaPago&order=desc",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "pagos"
-              ],
+              "host": ["{{baseUrl}}"],
+              "path": ["pagos"],
               "query": [
                 {
                   "key": "page",
@@ -2325,12 +2046,8 @@
                 ],
                 "url": {
                   "raw": "{{baseUrl}}/pagos?page=1&limit=10&sortBy=fechaPago&order=desc",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "pagos"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["pagos"],
                   "query": [
                     {
                       "key": "page",
@@ -2400,12 +2117,8 @@
                 ],
                 "url": {
                   "raw": "{{baseUrl}}/pagos?page=1&limit=10&sortBy=fechaPago&order=desc",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "pagos"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["pagos"],
                   "query": [
                     {
                       "key": "page",
@@ -2475,12 +2188,8 @@
                 ],
                 "url": {
                   "raw": "{{baseUrl}}/pagos?page=1&limit=10&sortBy=fechaPago&order=desc",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "pagos"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["pagos"],
                   "query": [
                     {
                       "key": "page",
@@ -2552,13 +2261,8 @@
             ],
             "url": {
               "raw": "{{baseUrl}}/pagos/{{pagoId}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "pagos",
-                "{{pagoId}}"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["pagos", "{{pagoId}}"]
             },
             "description": "Devuelve todos los atributos de un pago existente. Administración puede ver cualquiera; Alumno solo los propios. Requiere Login."
           },
@@ -2594,13 +2298,8 @@
                 ],
                 "url": {
                   "raw": "{{baseUrl}}/pagos/{{pagoId}}",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "pagos",
-                    "{{pagoId}}"
-                  ]
+                  "host": ["{{baseUrl}}"],
+                  "path": ["pagos", "{{pagoId}}"]
                 },
                 "description": "Devuelve todos los atributos de un pago existente. Administración puede ver cualquiera; Alumno solo los propios. Requiere Login."
               },
@@ -2627,13 +2326,8 @@
                 ],
                 "url": {
                   "raw": "{{baseUrl}}/pagos/{{pagoId}}",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "pagos",
-                    "{{pagoId}}"
-                  ]
+                  "host": ["{{baseUrl}}"],
+                  "path": ["pagos", "{{pagoId}}"]
                 },
                 "description": "Devuelve todos los atributos de un pago existente. Administración puede ver cualquiera; Alumno solo los propios. Requiere Login."
               },
@@ -2660,13 +2354,8 @@
                 ],
                 "url": {
                   "raw": "{{baseUrl}}/pagos/{{pagoId}}",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "pagos",
-                    "{{pagoId}}"
-                  ]
+                  "host": ["{{baseUrl}}"],
+                  "path": ["pagos", "{{pagoId}}"]
                 },
                 "description": "Devuelve todos los atributos de un pago existente. Administración puede ver cualquiera; Alumno solo los propios. Requiere Login."
               },
@@ -2699,12 +2388,8 @@
             ],
             "url": {
               "raw": "{{baseUrl}}/pagos",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "pagos"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["pagos"]
             },
             "description": "Registra un pago para una cuota impaga (solo Administración). Pasa la cuota a pagada y guarda su ID en pagoCreadoId para poder anularlo después sin ensuciar los datos.",
             "body": {
@@ -2722,9 +2407,7 @@
               "listen": "prerequest",
               "script": {
                 "type": "text/javascript",
-                "exec": [
-                  "pm.collectionVariables.unset('pagoCreadoId');"
-                ]
+                "exec": ["pm.collectionVariables.unset('pagoCreadoId');"]
               }
             },
             {
@@ -2764,12 +2447,8 @@
                 ],
                 "url": {
                   "raw": "{{baseUrl}}/pagos",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "pagos"
-                  ]
+                  "host": ["{{baseUrl}}"],
+                  "path": ["pagos"]
                 },
                 "description": "Registra un pago para una cuota impaga (solo Administración). Pasa la cuota a pagada y guarda su ID en pagoCreadoId para poder anularlo después sin ensuciar los datos.",
                 "body": {
@@ -2813,12 +2492,8 @@
                 ],
                 "url": {
                   "raw": "{{baseUrl}}/pagos",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "pagos"
-                  ]
+                  "host": ["{{baseUrl}}"],
+                  "path": ["pagos"]
                 },
                 "description": "Registra un pago para una cuota impaga (solo Administración). Pasa la cuota a pagada y guarda su ID en pagoCreadoId para poder anularlo después sin ensuciar los datos.",
                 "body": {
@@ -2858,12 +2533,8 @@
                 ],
                 "url": {
                   "raw": "{{baseUrl}}/pagos",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "pagos"
-                  ]
+                  "host": ["{{baseUrl}}"],
+                  "path": ["pagos"]
                 },
                 "description": "Registra un pago para una cuota impaga (solo Administración). Pasa la cuota a pagada y guarda su ID en pagoCreadoId para poder anularlo después sin ensuciar los datos.",
                 "body": {
@@ -2901,13 +2572,8 @@
             ],
             "url": {
               "raw": "{{baseUrl}}/pagos/{{pagoCreadoId}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "pagos",
-                "{{pagoCreadoId}}"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["pagos", "{{pagoCreadoId}}"]
             },
             "description": "Anula el pago de prueba creado por POST (solo Administración) y deja la cuota impaga nuevamente. Ejecutar Registrar pago antes."
           },
@@ -2953,13 +2619,8 @@
                 ],
                 "url": {
                   "raw": "{{baseUrl}}/pagos/{{pagoCreadoId}}",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "pagos",
-                    "{{pagoCreadoId}}"
-                  ]
+                  "host": ["{{baseUrl}}"],
+                  "path": ["pagos", "{{pagoCreadoId}}"]
                 },
                 "description": "Anula el pago de prueba creado por POST (solo Administración) y deja la cuota impaga nuevamente. Ejecutar Registrar pago antes."
               },
@@ -2981,13 +2642,8 @@
                 ],
                 "url": {
                   "raw": "{{baseUrl}}/pagos/{{pagoCreadoId}}",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "pagos",
-                    "{{pagoCreadoId}}"
-                  ]
+                  "host": ["{{baseUrl}}"],
+                  "path": ["pagos", "{{pagoCreadoId}}"]
                 },
                 "description": "Anula el pago de prueba creado por POST (solo Administración) y deja la cuota impaga nuevamente. Ejecutar Registrar pago antes."
               },
