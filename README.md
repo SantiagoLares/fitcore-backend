@@ -224,9 +224,10 @@ Ejemplo de cuerpo para crear una clase:
 | `GET`    | `/inscripciones`     | Listar inscripciones dentro del alcance del usuario. |
 | `GET`    | `/inscripciones/:id` | Consultar una inscripción permitida para el usuario. |
 | `POST`   | `/inscripciones`     | Crear una inscripción o reactivar una cancelada.     |
+| `PATCH`  | `/inscripciones/:id` | Cambiar el estado (`activa` o `cancelada`).          |
 | `DELETE` | `/inscripciones/:id` | Cancelar una inscripción y liberar el cupo.          |
 
-No hay `PUT` ni `PATCH` para inscripciones.
+De una inscripción solo se modifica el estado, con `PATCH` y el cuerpo `{ "estado": "activa" }` o `{ "estado": "cancelada" }`. Cancelar libera el cupo y reactivar lo vuelve a ocupar. No hay `PUT`: el alumno, la clase y la fecha no se editan.
 
 El cuerpo de creación recibe solamente:
 

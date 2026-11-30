@@ -14,6 +14,7 @@ import {
 import {
   cancelarInscripcion,
   crearInscripcion,
+  modificarEstadoInscripcion,
   obtenerInscripcionPorId,
 } from "../services/inscripciones-write.js";
 
@@ -77,6 +78,30 @@ inscripcionesRouter.post("/", requerirSesion, (req, res) => {
   }
 
   return sendSuccess(res, inscripcion, creada ? 201 : 200);
+});
+
+// Solo cambia el estado (activa o cancelada). Mismos permisos que el DELETE:
+// Admin modifica cualquiera; Alumno, solo las suyas; Profesor no puede (contrato).
+inscripcionesRouter.patch("/:id", requerirSesion, (req, res) => {
+  const usuario = verificarPerfil(usuarios, res.locals.usuarioId, [
+    "Administración",
+    "Alumno",
+  ]);
+
+  verificarAlcance(
+    obtenerInscripcionPorId(inscripciones, req.params.id),
+    alcanceDeSesion(usuario, alumnos, profesoresMock, clases),
+  );
+
+  const inscripcion = modificarEstadoInscripcion(
+    inscripciones,
+    alumnos,
+    clases,
+    req.params.id,
+    req.body,
+  );
+
+  return sendSuccess(res, structuredClone(inscripcion));
 });
 
 // Admin cancela cualquiera; Alumno, solo las suyas; Profesor no puede (contrato).
