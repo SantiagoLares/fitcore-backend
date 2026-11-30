@@ -8,6 +8,8 @@ import { requerirSesion, verificarPerfil } from "../http/auth.js";
 import {
   alcanceDeSesion,
   listarInscripciones,
+  verificarAlcance,
+  verificarInscripcionPropia,
 } from "../services/inscripciones.js";
 import {
   cancelarInscripcion,
@@ -31,16 +33,38 @@ inscripcionesRouter.get("/", requerirSesion, (req, res) => {
   return sendPaginated(res, resultado);
 });
 
-inscripcionesRouter.get("/:id", (req, res) => {
+// Primero valida el id (400) y que exista (404); después, el permiso del perfil (403).
+inscripcionesRouter.get("/:id", requerirSesion, (req, res) => {
+  const usuario = verificarPerfil(usuarios, res.locals.usuarioId, [
+    "Administración",
+    "Profesor",
+    "Alumno",
+  ]);
   const inscripcion = obtenerInscripcionPorId(
     inscripciones,
     req.params.id,
   );
 
-  return sendSuccess(res, inscripcion);
+  verificarAlcance(
+    inscripcion,
+    alcanceDeSesion(usuario, alumnos, profesoresMock, clases),
+  );
+
+  // Copia, para que nadie modifique el estado en memoria desde la respuesta.
+  return sendSuccess(res, structuredClone(inscripcion));
 });
 
-inscripcionesRouter.post("/", (req, res) => {
+// Admin inscribe a cualquiera; Alumno, solo a sí mismo; Profesor no puede (contrato).
+inscripcionesRouter.post("/", requerirSesion, (req, res) => {
+  const usuario = verificarPerfil(usuarios, res.locals.usuarioId, [
+    "Administración",
+    "Alumno",
+  ]);
+  verificarInscripcionPropia(
+    alcanceDeSesion(usuario, alumnos, profesoresMock, clases),
+    req.body,
+  );
+
   const { inscripcion, creada } = crearInscripcion(
     inscripciones,
     alumnos,
@@ -55,7 +79,18 @@ inscripcionesRouter.post("/", (req, res) => {
   return sendSuccess(res, inscripcion, creada ? 201 : 200);
 });
 
-inscripcionesRouter.delete("/:id", (req, res) => {
+// Admin cancela cualquiera; Alumno, solo las suyas; Profesor no puede (contrato).
+inscripcionesRouter.delete("/:id", requerirSesion, (req, res) => {
+  const usuario = verificarPerfil(usuarios, res.locals.usuarioId, [
+    "Administración",
+    "Alumno",
+  ]);
+
+  verificarAlcance(
+    obtenerInscripcionPorId(inscripciones, req.params.id),
+    alcanceDeSesion(usuario, alumnos, profesoresMock, clases),
+  );
+
   cancelarInscripcion(inscripciones, clases, req.params.id);
 
   return res.status(204).send();

@@ -147,3 +147,32 @@ export function listarInscripciones(
   // Copias, para que nadie modifique el estado en memoria desde la respuesta.
   return { ...resultado, data: resultado.data.map((item) => structuredClone(item)) };
 }
+
+// GET y DELETE /inscripciones/:id: la sesión solo puede usar una inscripción dentro de su alcance.
+// Alumno: solo las suyas; Profesor: solo las de sus clases; Administración: todas.
+export function verificarAlcance(
+  inscripcion: Inscripcion,
+  alcance: AlcanceInscripciones | undefined,
+): void {
+  if (
+    (alcance?.alumnoId !== undefined && inscripcion.alumno.id !== alcance.alumnoId) ||
+    (alcance?.claseIds !== undefined && !alcance.claseIds.has(inscripcion.clase.id))
+  ) {
+    throw new HttpError(403, 'FORBIDDEN', 'No tenés permiso sobre esta inscripción');
+  }
+}
+
+// POST /inscripciones: un alumno solo puede inscribirse a sí mismo.
+// Si alumnoId no es un número, lo rechaza después la validación del alta (400).
+export function verificarInscripcionPropia(
+  alcance: AlcanceInscripciones | undefined,
+  body: unknown,
+): void {
+  if (alcance?.alumnoId === undefined || body === null || typeof body !== 'object') return;
+
+  const { alumnoId } = body as Record<string, unknown>;
+
+  if (typeof alumnoId === 'number' && alumnoId !== alcance.alumnoId) {
+    throw new HttpError(403, 'FORBIDDEN', 'Solo podés inscribirte a vos mismo');
+  }
+}

@@ -1,0 +1,1750 @@
+[
+  {
+    "id": 1,
+    "cuota": {
+      "id": 2,
+      "periodo": "2026-08",
+      "alumno": {
+        "id": 2,
+        "nombre": "Martín",
+        "apellido": "Fernández"
+      }
+    },
+    "fechaPago": "2026-08-03",
+    "monto": 30000,
+    "medioPago": "debito",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 2,
+    "cuota": {
+      "id": 3,
+      "periodo": "2026-08",
+      "alumno": {
+        "id": 3,
+        "nombre": "Sofía",
+        "apellido": "Rodríguez"
+      }
+    },
+    "fechaPago": "2026-08-05",
+    "monto": 25000,
+    "medioPago": "transferencia",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 3,
+    "cuota": {
+      "id": 4,
+      "periodo": "2026-08",
+      "alumno": {
+        "id": 4,
+        "nombre": "Mateo",
+        "apellido": "González"
+      }
+    },
+    "fechaPago": "2026-08-06",
+    "monto": 30000,
+    "medioPago": "credito",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 4,
+    "cuota": {
+      "id": 5,
+      "periodo": "2026-08",
+      "alumno": {
+        "id": 5,
+        "nombre": "Valentina",
+        "apellido": "Pérez"
+      }
+    },
+    "fechaPago": "2026-08-10",
+    "monto": 25000,
+    "medioPago": "credito",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 5,
+    "cuota": {
+      "id": 6,
+      "periodo": "2026-08",
+      "alumno": {
+        "id": 6,
+        "nombre": "Santiago",
+        "apellido": "Sánchez"
+      }
+    },
+    "fechaPago": "2026-08-08",
+    "monto": 30000,
+    "medioPago": "efectivo",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 6,
+    "cuota": {
+      "id": 7,
+      "periodo": "2026-08",
+      "alumno": {
+        "id": 7,
+        "nombre": "Camila",
+        "apellido": "Romero"
+      }
+    },
+    "fechaPago": "2026-08-06",
+    "monto": 25000,
+    "medioPago": "efectivo",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 7,
+    "cuota": {
+      "id": 8,
+      "periodo": "2026-08",
+      "alumno": {
+        "id": 8,
+        "nombre": "Joaquín",
+        "apellido": "Díaz"
+      }
+    },
+    "fechaPago": "2026-08-02",
+    "monto": 30000,
+    "medioPago": "credito",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 8,
+    "cuota": {
+      "id": 9,
+      "periodo": "2026-08",
+      "alumno": {
+        "id": 9,
+        "nombre": "Julieta",
+        "apellido": "Álvarez"
+      }
+    },
+    "fechaPago": "2026-08-06",
+    "monto": 25000,
+    "medioPago": "debito",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 9,
+    "cuota": {
+      "id": 10,
+      "periodo": "2026-08",
+      "alumno": {
+        "id": 10,
+        "nombre": "Tomás",
+        "apellido": "Torres"
+      }
+    },
+    "fechaPago": "2026-08-05",
+    "monto": 30000,
+    "medioPago": "transferencia",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 10,
+    "cuota": {
+      "id": 11,
+      "periodo": "2026-08",
+      "alumno": {
+        "id": 11,
+        "nombre": "Agustina",
+        "apellido": "Ruiz"
+      }
+    },
+    "fechaPago": "2026-08-07",
+    "monto": 25000,
+    "medioPago": "debito",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 11,
+    "cuota": {
+      "id": 12,
+      "periodo": "2026-08",
+      "alumno": {
+        "id": 12,
+        "nombre": "Facundo",
+        "apellido": "Gómez"
+      }
+    },
+    "fechaPago": "2026-08-02",
+    "monto": 30000,
+    "medioPago": "efectivo",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 12,
+    "cuota": {
+      "id": 13,
+      "periodo": "2026-08",
+      "alumno": {
+        "id": 13,
+        "nombre": "Florencia",
+        "apellido": "Benítez"
+      }
+    },
+    "fechaPago": "2026-08-08",
+    "monto": 25000,
+    "medioPago": "debito",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 13,
+    "cuota": {
+      "id": 14,
+      "periodo": "2026-08",
+      "alumno": {
+        "id": 14,
+        "nombre": "Nicolás",
+        "apellido": "Fernández"
+      }
+    },
+    "fechaPago": "2026-08-02",
+    "monto": 30000,
+    "medioPago": "credito",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 14,
+    "cuota": {
+      "id": 15,
+      "periodo": "2026-08",
+      "alumno": {
+        "id": 15,
+        "nombre": "Micaela",
+        "apellido": "Herrera"
+      }
+    },
+    "fechaPago": "2026-08-09",
+    "monto": 25000,
+    "medioPago": "efectivo",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 15,
+    "cuota": {
+      "id": 16,
+      "periodo": "2026-08",
+      "alumno": {
+        "id": 16,
+        "nombre": "Lautaro",
+        "apellido": "Suárez"
+      }
+    },
+    "fechaPago": "2026-08-10",
+    "monto": 30000,
+    "medioPago": "credito",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 16,
+    "cuota": {
+      "id": 17,
+      "periodo": "2026-08",
+      "alumno": {
+        "id": 17,
+        "nombre": "Candela",
+        "apellido": "Aguirre"
+      }
+    },
+    "fechaPago": "2026-08-10",
+    "monto": 25000,
+    "medioPago": "debito",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 17,
+    "cuota": {
+      "id": 18,
+      "periodo": "2026-08",
+      "alumno": {
+        "id": 18,
+        "nombre": "Bruno",
+        "apellido": "Giménez"
+      }
+    },
+    "fechaPago": "2026-08-04",
+    "monto": 30000,
+    "medioPago": "debito",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 18,
+    "cuota": {
+      "id": 19,
+      "periodo": "2026-08",
+      "alumno": {
+        "id": 19,
+        "nombre": "Milagros",
+        "apellido": "Castro"
+      }
+    },
+    "fechaPago": "2026-08-02",
+    "monto": 25000,
+    "medioPago": "efectivo",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 19,
+    "cuota": {
+      "id": 20,
+      "periodo": "2026-08",
+      "alumno": {
+        "id": 20,
+        "nombre": "Franco",
+        "apellido": "González"
+      }
+    },
+    "fechaPago": "2026-08-06",
+    "monto": 30000,
+    "medioPago": "transferencia",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 20,
+    "cuota": {
+      "id": 21,
+      "periodo": "2026-08",
+      "alumno": {
+        "id": 21,
+        "nombre": "Rocío",
+        "apellido": "Flores"
+      }
+    },
+    "fechaPago": "2026-08-04",
+    "monto": 25000,
+    "medioPago": "credito",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 21,
+    "cuota": {
+      "id": 22,
+      "periodo": "2026-08",
+      "alumno": {
+        "id": 22,
+        "nombre": "Ignacio",
+        "apellido": "Morales"
+      }
+    },
+    "fechaPago": "2026-08-10",
+    "monto": 30000,
+    "medioPago": "transferencia",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 22,
+    "cuota": {
+      "id": 23,
+      "periodo": "2026-08",
+      "alumno": {
+        "id": 23,
+        "nombre": "Brenda",
+        "apellido": "Ortiz"
+      }
+    },
+    "fechaPago": "2026-08-10",
+    "monto": 25000,
+    "medioPago": "transferencia",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 23,
+    "cuota": {
+      "id": 24,
+      "periodo": "2026-08",
+      "alumno": {
+        "id": 24,
+        "nombre": "Gonzalo",
+        "apellido": "Silva"
+      }
+    },
+    "fechaPago": "2026-08-02",
+    "monto": 30000,
+    "medioPago": "debito",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 24,
+    "cuota": {
+      "id": 25,
+      "periodo": "2026-08",
+      "alumno": {
+        "id": 25,
+        "nombre": "Antonella",
+        "apellido": "Núñez"
+      }
+    },
+    "fechaPago": "2026-08-07",
+    "monto": 25000,
+    "medioPago": "transferencia",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 25,
+    "cuota": {
+      "id": 26,
+      "periodo": "2026-08",
+      "alumno": {
+        "id": 26,
+        "nombre": "Ezequiel",
+        "apellido": "Muñoz"
+      }
+    },
+    "fechaPago": "2026-08-09",
+    "monto": 30000,
+    "medioPago": "debito",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 26,
+    "cuota": {
+      "id": 28,
+      "periodo": "2026-08",
+      "alumno": {
+        "id": 28,
+        "nombre": "Maximiliano",
+        "apellido": "Ibáñez"
+      }
+    },
+    "fechaPago": "2026-08-10",
+    "monto": 30000,
+    "medioPago": "efectivo",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 27,
+    "cuota": {
+      "id": 29,
+      "periodo": "2026-08",
+      "alumno": {
+        "id": 29,
+        "nombre": "Paula",
+        "apellido": "Domínguez"
+      }
+    },
+    "fechaPago": "2026-08-10",
+    "monto": 25000,
+    "medioPago": "debito",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 28,
+    "cuota": {
+      "id": 31,
+      "periodo": "2026-09",
+      "alumno": {
+        "id": 2,
+        "nombre": "Martín",
+        "apellido": "Fernández"
+      }
+    },
+    "fechaPago": "2026-09-07",
+    "monto": 30000,
+    "medioPago": "efectivo",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 29,
+    "cuota": {
+      "id": 33,
+      "periodo": "2026-09",
+      "alumno": {
+        "id": 4,
+        "nombre": "Mateo",
+        "apellido": "González"
+      }
+    },
+    "fechaPago": "2026-09-02",
+    "monto": 30000,
+    "medioPago": "credito",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 30,
+    "cuota": {
+      "id": 34,
+      "periodo": "2026-09",
+      "alumno": {
+        "id": 5,
+        "nombre": "Valentina",
+        "apellido": "Pérez"
+      }
+    },
+    "fechaPago": "2026-09-07",
+    "monto": 25000,
+    "medioPago": "credito",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 31,
+    "cuota": {
+      "id": 35,
+      "periodo": "2026-09",
+      "alumno": {
+        "id": 6,
+        "nombre": "Santiago",
+        "apellido": "Sánchez"
+      }
+    },
+    "fechaPago": "2026-09-05",
+    "monto": 30000,
+    "medioPago": "transferencia",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 32,
+    "cuota": {
+      "id": 36,
+      "periodo": "2026-09",
+      "alumno": {
+        "id": 7,
+        "nombre": "Camila",
+        "apellido": "Romero"
+      }
+    },
+    "fechaPago": "2026-09-06",
+    "monto": 25000,
+    "medioPago": "efectivo",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 33,
+    "cuota": {
+      "id": 37,
+      "periodo": "2026-09",
+      "alumno": {
+        "id": 8,
+        "nombre": "Joaquín",
+        "apellido": "Díaz"
+      }
+    },
+    "fechaPago": "2026-09-10",
+    "monto": 30000,
+    "medioPago": "transferencia",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 34,
+    "cuota": {
+      "id": 38,
+      "periodo": "2026-09",
+      "alumno": {
+        "id": 9,
+        "nombre": "Julieta",
+        "apellido": "Álvarez"
+      }
+    },
+    "fechaPago": "2026-09-08",
+    "monto": 25000,
+    "medioPago": "debito",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 35,
+    "cuota": {
+      "id": 39,
+      "periodo": "2026-09",
+      "alumno": {
+        "id": 10,
+        "nombre": "Tomás",
+        "apellido": "Torres"
+      }
+    },
+    "fechaPago": "2026-09-10",
+    "monto": 30000,
+    "medioPago": "efectivo",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 36,
+    "cuota": {
+      "id": 40,
+      "periodo": "2026-09",
+      "alumno": {
+        "id": 11,
+        "nombre": "Agustina",
+        "apellido": "Ruiz"
+      }
+    },
+    "fechaPago": "2026-09-09",
+    "monto": 25000,
+    "medioPago": "credito",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 37,
+    "cuota": {
+      "id": 41,
+      "periodo": "2026-09",
+      "alumno": {
+        "id": 12,
+        "nombre": "Facundo",
+        "apellido": "Gómez"
+      }
+    },
+    "fechaPago": "2026-09-06",
+    "monto": 30000,
+    "medioPago": "credito",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 38,
+    "cuota": {
+      "id": 42,
+      "periodo": "2026-09",
+      "alumno": {
+        "id": 13,
+        "nombre": "Florencia",
+        "apellido": "Benítez"
+      }
+    },
+    "fechaPago": "2026-09-10",
+    "monto": 25000,
+    "medioPago": "efectivo",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 39,
+    "cuota": {
+      "id": 43,
+      "periodo": "2026-09",
+      "alumno": {
+        "id": 14,
+        "nombre": "Nicolás",
+        "apellido": "Fernández"
+      }
+    },
+    "fechaPago": "2026-09-10",
+    "monto": 30000,
+    "medioPago": "debito",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 40,
+    "cuota": {
+      "id": 44,
+      "periodo": "2026-09",
+      "alumno": {
+        "id": 15,
+        "nombre": "Micaela",
+        "apellido": "Herrera"
+      }
+    },
+    "fechaPago": "2026-09-07",
+    "monto": 25000,
+    "medioPago": "efectivo",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 41,
+    "cuota": {
+      "id": 45,
+      "periodo": "2026-09",
+      "alumno": {
+        "id": 16,
+        "nombre": "Lautaro",
+        "apellido": "Suárez"
+      }
+    },
+    "fechaPago": "2026-09-05",
+    "monto": 30000,
+    "medioPago": "efectivo",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 42,
+    "cuota": {
+      "id": 46,
+      "periodo": "2026-09",
+      "alumno": {
+        "id": 17,
+        "nombre": "Candela",
+        "apellido": "Aguirre"
+      }
+    },
+    "fechaPago": "2026-09-03",
+    "monto": 25000,
+    "medioPago": "credito",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 43,
+    "cuota": {
+      "id": 47,
+      "periodo": "2026-09",
+      "alumno": {
+        "id": 18,
+        "nombre": "Bruno",
+        "apellido": "Giménez"
+      }
+    },
+    "fechaPago": "2026-09-03",
+    "monto": 30000,
+    "medioPago": "credito",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 44,
+    "cuota": {
+      "id": 48,
+      "periodo": "2026-09",
+      "alumno": {
+        "id": 19,
+        "nombre": "Milagros",
+        "apellido": "Castro"
+      }
+    },
+    "fechaPago": "2026-09-03",
+    "monto": 25000,
+    "medioPago": "debito",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 45,
+    "cuota": {
+      "id": 49,
+      "periodo": "2026-09",
+      "alumno": {
+        "id": 20,
+        "nombre": "Franco",
+        "apellido": "González"
+      }
+    },
+    "fechaPago": "2026-09-08",
+    "monto": 30000,
+    "medioPago": "credito",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 46,
+    "cuota": {
+      "id": 50,
+      "periodo": "2026-09",
+      "alumno": {
+        "id": 21,
+        "nombre": "Rocío",
+        "apellido": "Flores"
+      }
+    },
+    "fechaPago": "2026-09-09",
+    "monto": 25000,
+    "medioPago": "transferencia",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 47,
+    "cuota": {
+      "id": 51,
+      "periodo": "2026-09",
+      "alumno": {
+        "id": 22,
+        "nombre": "Ignacio",
+        "apellido": "Morales"
+      }
+    },
+    "fechaPago": "2026-09-03",
+    "monto": 30000,
+    "medioPago": "efectivo",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 48,
+    "cuota": {
+      "id": 52,
+      "periodo": "2026-09",
+      "alumno": {
+        "id": 23,
+        "nombre": "Brenda",
+        "apellido": "Ortiz"
+      }
+    },
+    "fechaPago": "2026-09-02",
+    "monto": 25000,
+    "medioPago": "transferencia",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 49,
+    "cuota": {
+      "id": 53,
+      "periodo": "2026-09",
+      "alumno": {
+        "id": 24,
+        "nombre": "Gonzalo",
+        "apellido": "Silva"
+      }
+    },
+    "fechaPago": "2026-09-10",
+    "monto": 30000,
+    "medioPago": "credito",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 50,
+    "cuota": {
+      "id": 54,
+      "periodo": "2026-09",
+      "alumno": {
+        "id": 25,
+        "nombre": "Antonella",
+        "apellido": "Núñez"
+      }
+    },
+    "fechaPago": "2026-09-09",
+    "monto": 25000,
+    "medioPago": "efectivo",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 51,
+    "cuota": {
+      "id": 55,
+      "periodo": "2026-09",
+      "alumno": {
+        "id": 26,
+        "nombre": "Ezequiel",
+        "apellido": "Muñoz"
+      }
+    },
+    "fechaPago": "2026-09-03",
+    "monto": 30000,
+    "medioPago": "transferencia",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 52,
+    "cuota": {
+      "id": 56,
+      "periodo": "2026-09",
+      "alumno": {
+        "id": 27,
+        "nombre": "Luciana",
+        "apellido": "Peña"
+      }
+    },
+    "fechaPago": "2026-09-08",
+    "monto": 25000,
+    "medioPago": "efectivo",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 53,
+    "cuota": {
+      "id": 57,
+      "periodo": "2026-09",
+      "alumno": {
+        "id": 28,
+        "nombre": "Maximiliano",
+        "apellido": "Ibáñez"
+      }
+    },
+    "fechaPago": "2026-09-09",
+    "monto": 30000,
+    "medioPago": "debito",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 54,
+    "cuota": {
+      "id": 58,
+      "periodo": "2026-09",
+      "alumno": {
+        "id": 29,
+        "nombre": "Paula",
+        "apellido": "Domínguez"
+      }
+    },
+    "fechaPago": "2026-09-02",
+    "monto": 25000,
+    "medioPago": "efectivo",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 55,
+    "cuota": {
+      "id": 60,
+      "periodo": "2026-10",
+      "alumno": {
+        "id": 1,
+        "nombre": "Lucía",
+        "apellido": "Gómez"
+      }
+    },
+    "fechaPago": "2026-10-06",
+    "monto": 25000,
+    "medioPago": "efectivo",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 56,
+    "cuota": {
+      "id": 61,
+      "periodo": "2026-10",
+      "alumno": {
+        "id": 2,
+        "nombre": "Martín",
+        "apellido": "Fernández"
+      }
+    },
+    "fechaPago": "2026-10-04",
+    "monto": 30000,
+    "medioPago": "debito",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 57,
+    "cuota": {
+      "id": 62,
+      "periodo": "2026-10",
+      "alumno": {
+        "id": 4,
+        "nombre": "Mateo",
+        "apellido": "González"
+      }
+    },
+    "fechaPago": "2026-10-04",
+    "monto": 30000,
+    "medioPago": "transferencia",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 58,
+    "cuota": {
+      "id": 65,
+      "periodo": "2026-10",
+      "alumno": {
+        "id": 7,
+        "nombre": "Camila",
+        "apellido": "Romero"
+      }
+    },
+    "fechaPago": "2026-10-02",
+    "monto": 25000,
+    "medioPago": "credito",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 59,
+    "cuota": {
+      "id": 67,
+      "periodo": "2026-10",
+      "alumno": {
+        "id": 10,
+        "nombre": "Tomás",
+        "apellido": "Torres"
+      }
+    },
+    "fechaPago": "2026-10-03",
+    "monto": 30000,
+    "medioPago": "credito",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 60,
+    "cuota": {
+      "id": 68,
+      "periodo": "2026-10",
+      "alumno": {
+        "id": 11,
+        "nombre": "Agustina",
+        "apellido": "Ruiz"
+      }
+    },
+    "fechaPago": "2026-10-09",
+    "monto": 25000,
+    "medioPago": "efectivo",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 61,
+    "cuota": {
+      "id": 69,
+      "periodo": "2026-10",
+      "alumno": {
+        "id": 12,
+        "nombre": "Facundo",
+        "apellido": "Gómez"
+      }
+    },
+    "fechaPago": "2026-10-02",
+    "monto": 30000,
+    "medioPago": "credito",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 62,
+    "cuota": {
+      "id": 70,
+      "periodo": "2026-10",
+      "alumno": {
+        "id": 13,
+        "nombre": "Florencia",
+        "apellido": "Benítez"
+      }
+    },
+    "fechaPago": "2026-10-09",
+    "monto": 25000,
+    "medioPago": "credito",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 63,
+    "cuota": {
+      "id": 71,
+      "periodo": "2026-10",
+      "alumno": {
+        "id": 15,
+        "nombre": "Micaela",
+        "apellido": "Herrera"
+      }
+    },
+    "fechaPago": "2026-10-04",
+    "monto": 25000,
+    "medioPago": "credito",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 64,
+    "cuota": {
+      "id": 72,
+      "periodo": "2026-10",
+      "alumno": {
+        "id": 16,
+        "nombre": "Lautaro",
+        "apellido": "Suárez"
+      }
+    },
+    "fechaPago": "2026-10-08",
+    "monto": 30000,
+    "medioPago": "debito",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 65,
+    "cuota": {
+      "id": 73,
+      "periodo": "2026-10",
+      "alumno": {
+        "id": 17,
+        "nombre": "Candela",
+        "apellido": "Aguirre"
+      }
+    },
+    "fechaPago": "2026-10-10",
+    "monto": 25000,
+    "medioPago": "credito",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 66,
+    "cuota": {
+      "id": 75,
+      "periodo": "2026-10",
+      "alumno": {
+        "id": 20,
+        "nombre": "Franco",
+        "apellido": "González"
+      }
+    },
+    "fechaPago": "2026-10-06",
+    "monto": 30000,
+    "medioPago": "transferencia",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 67,
+    "cuota": {
+      "id": 76,
+      "periodo": "2026-10",
+      "alumno": {
+        "id": 21,
+        "nombre": "Rocío",
+        "apellido": "Flores"
+      }
+    },
+    "fechaPago": "2026-10-02",
+    "monto": 25000,
+    "medioPago": "efectivo",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 68,
+    "cuota": {
+      "id": 77,
+      "periodo": "2026-10",
+      "alumno": {
+        "id": 22,
+        "nombre": "Ignacio",
+        "apellido": "Morales"
+      }
+    },
+    "fechaPago": "2026-10-03",
+    "monto": 30000,
+    "medioPago": "efectivo",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 69,
+    "cuota": {
+      "id": 78,
+      "periodo": "2026-10",
+      "alumno": {
+        "id": 23,
+        "nombre": "Brenda",
+        "apellido": "Ortiz"
+      }
+    },
+    "fechaPago": "2026-10-07",
+    "monto": 25000,
+    "medioPago": "transferencia",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 70,
+    "cuota": {
+      "id": 79,
+      "periodo": "2026-10",
+      "alumno": {
+        "id": 24,
+        "nombre": "Gonzalo",
+        "apellido": "Silva"
+      }
+    },
+    "fechaPago": "2026-10-10",
+    "monto": 30000,
+    "medioPago": "credito",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 71,
+    "cuota": {
+      "id": 80,
+      "periodo": "2026-10",
+      "alumno": {
+        "id": 25,
+        "nombre": "Antonella",
+        "apellido": "Núñez"
+      }
+    },
+    "fechaPago": "2026-10-02",
+    "monto": 25000,
+    "medioPago": "transferencia",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 72,
+    "cuota": {
+      "id": 81,
+      "periodo": "2026-10",
+      "alumno": {
+        "id": 27,
+        "nombre": "Luciana",
+        "apellido": "Peña"
+      }
+    },
+    "fechaPago": "2026-10-05",
+    "monto": 25000,
+    "medioPago": "debito",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 73,
+    "cuota": {
+      "id": 82,
+      "periodo": "2026-10",
+      "alumno": {
+        "id": 28,
+        "nombre": "Maximiliano",
+        "apellido": "Ibáñez"
+      }
+    },
+    "fechaPago": "2026-10-03",
+    "monto": 30000,
+    "medioPago": "debito",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 74,
+    "cuota": {
+      "id": 83,
+      "periodo": "2026-10",
+      "alumno": {
+        "id": 29,
+        "nombre": "Paula",
+        "apellido": "Domínguez"
+      }
+    },
+    "fechaPago": "2026-10-09",
+    "monto": 25000,
+    "medioPago": "transferencia",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 75,
+    "cuota": {
+      "id": 85,
+      "periodo": "2026-10",
+      "alumno": {
+        "id": 31,
+        "nombre": "Lucía",
+        "apellido": "Vega"
+      }
+    },
+    "fechaPago": "2026-10-04",
+    "monto": 25000,
+    "medioPago": "debito",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 76,
+    "cuota": {
+      "id": 86,
+      "periodo": "2026-11",
+      "alumno": {
+        "id": 1,
+        "nombre": "Lucía",
+        "apellido": "Gómez"
+      }
+    },
+    "fechaPago": "2026-11-05",
+    "monto": 25000,
+    "medioPago": "credito",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 77,
+    "cuota": {
+      "id": 87,
+      "periodo": "2026-11",
+      "alumno": {
+        "id": 2,
+        "nombre": "Martín",
+        "apellido": "Fernández"
+      }
+    },
+    "fechaPago": "2026-11-05",
+    "monto": 30000,
+    "medioPago": "efectivo",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 78,
+    "cuota": {
+      "id": 90,
+      "periodo": "2026-11",
+      "alumno": {
+        "id": 6,
+        "nombre": "Santiago",
+        "apellido": "Sánchez"
+      }
+    },
+    "fechaPago": "2026-11-10",
+    "monto": 30000,
+    "medioPago": "efectivo",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 79,
+    "cuota": {
+      "id": 91,
+      "periodo": "2026-11",
+      "alumno": {
+        "id": 7,
+        "nombre": "Camila",
+        "apellido": "Romero"
+      }
+    },
+    "fechaPago": "2026-11-06",
+    "monto": 25000,
+    "medioPago": "credito",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 80,
+    "cuota": {
+      "id": 92,
+      "periodo": "2026-11",
+      "alumno": {
+        "id": 9,
+        "nombre": "Julieta",
+        "apellido": "Álvarez"
+      }
+    },
+    "fechaPago": "2026-11-06",
+    "monto": 25000,
+    "medioPago": "transferencia",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 81,
+    "cuota": {
+      "id": 96,
+      "periodo": "2026-11",
+      "alumno": {
+        "id": 13,
+        "nombre": "Florencia",
+        "apellido": "Benítez"
+      }
+    },
+    "fechaPago": "2026-11-06",
+    "monto": 25000,
+    "medioPago": "transferencia",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 82,
+    "cuota": {
+      "id": 97,
+      "periodo": "2026-11",
+      "alumno": {
+        "id": 15,
+        "nombre": "Micaela",
+        "apellido": "Herrera"
+      }
+    },
+    "fechaPago": "2026-11-06",
+    "monto": 25000,
+    "medioPago": "debito",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 83,
+    "cuota": {
+      "id": 100,
+      "periodo": "2026-11",
+      "alumno": {
+        "id": 18,
+        "nombre": "Bruno",
+        "apellido": "Giménez"
+      }
+    },
+    "fechaPago": "2026-11-05",
+    "monto": 30000,
+    "medioPago": "transferencia",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 84,
+    "cuota": {
+      "id": 104,
+      "periodo": "2026-11",
+      "alumno": {
+        "id": 23,
+        "nombre": "Brenda",
+        "apellido": "Ortiz"
+      }
+    },
+    "fechaPago": "2026-11-02",
+    "monto": 25000,
+    "medioPago": "transferencia",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 85,
+    "cuota": {
+      "id": 105,
+      "periodo": "2026-11",
+      "alumno": {
+        "id": 24,
+        "nombre": "Gonzalo",
+        "apellido": "Silva"
+      }
+    },
+    "fechaPago": "2026-11-04",
+    "monto": 30000,
+    "medioPago": "credito",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 86,
+    "cuota": {
+      "id": 106,
+      "periodo": "2026-11",
+      "alumno": {
+        "id": 25,
+        "nombre": "Antonella",
+        "apellido": "Núñez"
+      }
+    },
+    "fechaPago": "2026-11-09",
+    "monto": 25000,
+    "medioPago": "efectivo",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 87,
+    "cuota": {
+      "id": 108,
+      "periodo": "2026-11",
+      "alumno": {
+        "id": 28,
+        "nombre": "Maximiliano",
+        "apellido": "Ibáñez"
+      }
+    },
+    "fechaPago": "2026-11-08",
+    "monto": 30000,
+    "medioPago": "transferencia",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 88,
+    "cuota": {
+      "id": 110,
+      "periodo": "2026-11",
+      "alumno": {
+        "id": 30,
+        "nombre": "Matías",
+        "apellido": "Cabrera"
+      }
+    },
+    "fechaPago": "2026-11-03",
+    "monto": 30000,
+    "medioPago": "debito",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 89,
+    "cuota": {
+      "id": 114,
+      "periodo": "2026-12",
+      "alumno": {
+        "id": 2,
+        "nombre": "Martín",
+        "apellido": "Fernández"
+      }
+    },
+    "fechaPago": "2026-11-18",
+    "monto": 30000,
+    "medioPago": "debito",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 90,
+    "cuota": {
+      "id": 118,
+      "periodo": "2026-12",
+      "alumno": {
+        "id": 7,
+        "nombre": "Camila",
+        "apellido": "Romero"
+      }
+    },
+    "fechaPago": "2026-11-19",
+    "monto": 25000,
+    "medioPago": "debito",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 91,
+    "cuota": {
+      "id": 123,
+      "periodo": "2026-12",
+      "alumno": {
+        "id": 13,
+        "nombre": "Florencia",
+        "apellido": "Benítez"
+      }
+    },
+    "fechaPago": "2026-11-24",
+    "monto": 25000,
+    "medioPago": "efectivo",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  },
+  {
+    "id": 92,
+    "cuota": {
+      "id": 134,
+      "periodo": "2026-12",
+      "alumno": {
+        "id": 27,
+        "nombre": "Luciana",
+        "apellido": "Peña"
+      }
+    },
+    "fechaPago": "2026-11-19",
+    "monto": 25000,
+    "medioPago": "efectivo",
+    "registradoPor": {
+      "id": 1,
+      "nombre": "Ana Pérez"
+    }
+  }
+]

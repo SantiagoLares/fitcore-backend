@@ -2,6 +2,7 @@ import { HttpError } from '../http/error-handler.js';
 import type { Clase } from '../models/clase.js';
 import type { Horario, DiaSemana } from '../models/horario.js';
 import { obtenerHorarioPorId } from './horarios.js';
+import { validarSuperposicion } from './horarios-validaciones.js';
 
 const dias: DiaSemana[] = [
   'lunes',
@@ -98,12 +99,19 @@ export function crearHorario(
     ...datos,
   };
 
+  validarSuperposicion(horarios, clases, nuevoHorario);
+
   horarios.push(nuevoHorario);
 
   return { ...nuevoHorario };
 }
 
-export function modificarHorario(horarios: Horario[], id: unknown, body: unknown): Horario {
+export function modificarHorario(
+  horarios: Horario[],
+  clases: readonly Clase[],
+  id: unknown,
+  body: unknown,
+): Horario {
   const actual = obtenerHorarioPorId(horarios, id);
   const entrada = objeto(body);
 
@@ -117,6 +125,8 @@ export function modificarHorario(horarios: Horario[], id: unknown, body: unknown
     ...actual,
     ...datos,
   };
+
+  validarSuperposicion(horarios, clases, actualizado, actual.id);
 
   const indice = horarios.findIndex((horario) => horario.id === actual.id);
 
