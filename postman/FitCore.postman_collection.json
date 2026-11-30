@@ -5257,6 +5257,193 @@
           ]
         },
         {
+          "name": "Modificar pago",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/pagos/{{pagoCreadoId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["pagos", "{{pagoCreadoId}}"]
+            },
+            "description": "Corrige el medio y/o la fecha del pago de prueba creado por POST (solo Administración). El monto y la cuota no se modifican: si están mal, el pago se anula y se registra de nuevo. Ejecutar Registrar pago antes.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"medioPago\": \"transferencia\",\n  \"fechaPago\": \"2026-11-29\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const id = pm.collectionVariables.get('pagoCreadoId');",
+                  "if (!id || !/^[1-9]\\d*$/.test(String(id))) {",
+                  "  throw new Error('Ejecutá Registrar pago antes de modificarlo o anularlo.');",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "  const pago = pm.response.json().data;",
+                  "  pm.test('Corrige medio y fecha sin cambiar el monto', () => {",
+                  "    pm.expect(pago.medioPago).to.eql(\"transferencia\");",
+                  "    pm.expect(pago.fechaPago).to.eql(\"2026-11-29\");",
+                  "    pm.expect(pago.monto).to.eql(25000);",
+                  "  });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "200 - pago corregido",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/pagos/{{pagoCreadoId}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["pagos", "{{pagoCreadoId}}"]
+                },
+                "description": "Corrige el medio y/o la fecha del pago de prueba creado por POST (solo Administración). El monto y la cuota no se modifican: si están mal, el pago se anula y se registra de nuevo. Ejecutar Registrar pago antes.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"medioPago\": \"transferencia\",\n  \"fechaPago\": \"2026-11-29\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"id\": 93,\n    \"cuota\": {\n      \"id\": 1,\n      \"periodo\": \"2026-08\",\n      \"alumno\": {\n        \"id\": 1,\n        \"nombre\": \"Lucía\",\n        \"apellido\": \"Gómez\"\n      }\n    },\n    \"fechaPago\": \"2026-11-29\",\n    \"monto\": 25000,\n    \"medioPago\": \"transferencia\",\n    \"registradoPor\": {\n      \"id\": 1,\n      \"nombre\": \"Ana Pérez\"\n    }\n  }\n}"
+            },
+            {
+              "name": "400 - campo no modificable",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/pagos/{{pagoCreadoId}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["pagos", "{{pagoCreadoId}}"]
+                },
+                "description": "Corrige el medio y/o la fecha del pago de prueba creado por POST (solo Administración). El monto y la cuota no se modifican: si están mal, el pago se anula y se registra de nuevo. Ejecutar Registrar pago antes.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"medioPago\": \"transferencia\",\n  \"fechaPago\": \"2026-11-29\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"Solo se pueden modificar medioPago y fechaPago\"\n}"
+            },
+            {
+              "name": "404 - pago inexistente",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/pagos/{{pagoCreadoId}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["pagos", "{{pagoCreadoId}}"]
+                },
+                "description": "Corrige el medio y/o la fecha del pago de prueba creado por POST (solo Administración). El monto y la cuota no se modifican: si están mal, el pago se anula y se registra de nuevo. Ejecutar Registrar pago antes.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"medioPago\": \"transferencia\",\n  \"fechaPago\": \"2026-11-29\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"Pago no encontrado\"\n}"
+            }
+          ]
+        },
+        {
           "name": "Anular pago",
           "request": {
             "method": "DELETE",
@@ -5281,7 +5468,7 @@
                 "exec": [
                   "const id = pm.collectionVariables.get('pagoCreadoId');",
                   "if (!id || !/^[1-9]\\d*$/.test(String(id))) {",
-                  "  throw new Error('Ejecutá Registrar pago antes de anularlo.');",
+                  "  throw new Error('Ejecutá Registrar pago antes de modificarlo o anularlo.');",
                   "}"
                 ]
               }
@@ -5357,7 +5544,7 @@
           ]
         }
       ],
-      "description": "TUP-249. Ejecutar Auth > Login como Administración. Luego: Listar pagos, Ver pago, Registrar pago y Anular pago. Los pagos no se modifican por PUT/PATCH para conservar trazabilidad; ante un error se anulan con DELETE. Los ejemplos guardados son ilustrativos.",
+      "description": "TUP-249. Ejecutar Auth > Login como Administración. Luego: Listar pagos, Ver pago, Registrar pago, Modificar pago y Anular pago. De un pago solo se corrigen el medio y la fecha (PATCH); el monto y la cuota no se modifican: si están mal, el pago se anula con DELETE y se registra de nuevo, para conservar trazabilidad. Los ejemplos guardados son ilustrativos.",
       "auth": {
         "type": "bearer",
         "bearer": [

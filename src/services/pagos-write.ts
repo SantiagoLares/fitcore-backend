@@ -158,3 +158,45 @@ export function eliminarPago(pagos: Pago[], cuotas: CuotaRegistro[], id: unknown
     cuota.pago = null;
   }
 }
+
+// PATCH: solo se corrigen medioPago y fechaPago. El monto y la cuota no cambian:
+// si están mal, el pago se anula y se registra de nuevo (trazabilidad, contrato).
+export function modificarPago(
+  pagos: Pago[],
+  cuotas: CuotaRegistro[],
+  id: unknown,
+  body: unknown,
+): Pago {
+  const pagoId = leerId(id);
+  const pago = pagos.find((item) => item.id === pagoId);
+
+  if (!pago) {
+    throw new HttpError(404, 'PAGO_NOT_FOUND', 'Pago no encontrado');
+  }
+
+  const entrada = leerObjeto(body);
+  const campos = Object.keys(entrada);
+
+  if (
+    campos.length === 0 ||
+    campos.some((campo) => campo !== 'medioPago' && campo !== 'fechaPago')
+  ) {
+    throw new HttpError(400, 'INVALID_BODY', 'Solo se pueden modificar medioPago y fechaPago');
+  }
+
+  const medioPago =
+    entrada.medioPago === undefined ? pago.medioPago : leerMedioPago(entrada.medioPago);
+  const fechaPago = leerFechaOpcional(entrada.fechaPago, pago.fechaPago);
+
+  pago.medioPago = medioPago;
+  pago.fechaPago = fechaPago;
+
+  // La cuota guarda una copia del pago: se mantiene igual que el pago.
+  const cuota = cuotas.find((item) => item.id === pago.cuota.id);
+
+  if (cuota?.pago?.id === pago.id) {
+    cuota.pago = { id: pago.id, fechaPago, medioPago };
+  }
+
+  return structuredClone(pago);
+}
