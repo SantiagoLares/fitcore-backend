@@ -12,6 +12,7 @@ import inscripcionesRouter from './routes/inscripciones.js';
 import profesoresRouter from './routes/profesores.js';
 import usuariosRouter from './routes/usuarios.js';
 import pagosRouter from './routes/pagos.js';
+import dashboardRouter from './routes/dashboard.js';
 
 const app = express();
 
@@ -41,6 +42,7 @@ apiRouter.use('/inscripciones', inscripcionesRouter);
 apiRouter.use('/profesores', profesoresRouter);
 apiRouter.use('/usuarios', usuariosRouter);
 apiRouter.use('/pagos', pagosRouter);
+apiRouter.use('/dashboard', dashboardRouter);
 
 app.use('/api/v1', apiRouter);
 
