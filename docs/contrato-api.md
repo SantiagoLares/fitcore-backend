@@ -562,9 +562,10 @@ Si es el único horario de la clase → `409`, porque toda clase debe tener al m
 | GET    | `/api/v1/inscripciones`     | Lista paginada                     | 200, 400           |
 | GET    | `/api/v1/inscripciones/:id` | Detalle                            | 200, 400, 404      |
 | POST   | `/api/v1/inscripciones`     | Inscribir a un alumno en una clase | 201, 200, 400, 409 |
+| PATCH  | `/api/v1/inscripciones/:id` | Cambiar el estado                  | 200, 400, 404, 409 |
 | DELETE | `/api/v1/inscripciones/:id` | Cancelar                           | 204, 400, 404, 409 |
 
-No hay `PUT`: una inscripción solo se crea o se cancela.
+De una inscripción solo se modifica el `estado`, con `PATCH`. No hay `PUT`: el alumno, la clase y la fecha no se editan.
 
 ### Campos
 
@@ -593,6 +594,20 @@ No hay `PUT`: una inscripción solo se crea o se cancela.
 - La clase no tiene cupos disponibles → `409`.
 - Si existe una inscripción cancelada del mismo alumno en la misma clase, se reactiva (vuelve a `activa`, con fecha del día) y la respuesta es `200`, porque el DER no permite dos inscripciones del mismo alumno a la misma clase.
 - Un alumno solo puede inscribirse a sí mismo (su propio `alumnoId`); con otro `alumnoId`, o con perfil Profesor → `403`.
+
+### PATCH
+
+```json
+{ "estado": "cancelada" }
+```
+
+- `estado` obligatorio: `activa` o `cancelada`. Otro valor, o cualquier otro campo → `400`.
+- Respuesta `200` con la inscripción completa, con la misma forma que en el detalle.
+- `cancelada`: libera el cupo, igual que el `DELETE`.
+- `activa`: reactiva la inscripción, ocupa el cupo y pone la fecha del día, igual que la reactivación del `POST`.
+- Ya estaba en ese estado → `409`.
+- Al reactivar: la clase no tiene cupos disponibles, o el alumno tiene estado `baja` → `409`.
+- Un alumno solo puede modificar sus propias inscripciones; una ajena, o con perfil Profesor → `403`.
 
 ### DELETE
 
