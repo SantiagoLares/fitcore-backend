@@ -153,3 +153,25 @@ export function listarPagos(pagos: readonly Pago[], query: Query, alcance?: Alca
   // Copias para evitar mutar el estado en memoria desde la respuesta.
   return { ...resultado, data: resultado.data.map((item) => structuredClone(item)) };
 }
+
+export function obtenerPagoPorId(
+  pagos: readonly Pago[],
+  id: unknown,
+  alcance?: AlcancePagos,
+): Pago {
+  if (typeof id !== 'string' || !/^[1-9]\d*$/.test(id) || !Number.isSafeInteger(Number(id))) {
+    throw new HttpError(400, 'INVALID_ID', 'El ID debe ser un entero positivo');
+  }
+
+  const pago = pagos.find((item) => item.id === Number(id));
+
+  if (!pago) {
+    throw new HttpError(404, 'PAGO_NOT_FOUND', 'Pago no encontrado');
+  }
+
+  if (alcance?.alumnoId !== undefined && pago.cuota.alumno.id !== alcance.alumnoId) {
+    throw new HttpError(403, 'FORBIDDEN', 'No tenés permiso para ver este pago');
+  }
+
+  return structuredClone(pago);
+}
