@@ -3796,6 +3796,123 @@
               "body": "{\n  \"error\": \"La inscripción ya está cancelada\"\n}"
             }
           ]
+        },
+        {
+          "name": "Modificar estado de inscripción",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"activa\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/inscripciones/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["inscripciones", "1"]
+            },
+            "description": "Modifica solo el estado de la inscripción: activa o cancelada. Cancelar libera el cupo; reactivar lo vuelve a ocupar y pone la fecha del día. 409 si ya está en ese estado, si la clase no tiene cupo o si el alumno está de baja; 400 si se envía otro campo o un estado inválido. Administración modifica cualquiera; Alumno, solo las suyas; Profesor no puede (403). Ejecutarlo después de Cancelar inscripción vuelve a dejar activa la inscripción 1."
+          },
+          "response": [
+            {
+              "name": "200 - Inscripción reactivada",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"estado\": \"activa\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/inscripciones/1",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["inscripciones", "1"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"id\": 1,\n    \"alumno\": {\n      \"id\": 2,\n      \"nombre\": \"Martín\",\n      \"apellido\": \"Fernández\"\n    },\n    \"clase\": {\n      \"id\": 2,\n      \"nombre\": \"Funcional intermedio mañana\"\n    },\n    \"fechaInscripcion\": \"2026-11-30\",\n    \"estado\": \"activa\"\n  }\n}"
+            },
+            {
+              "name": "400 - Estado inválido",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"estado\": \"pausada\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/inscripciones/1",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["inscripciones", "1"]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"estado debe ser activa o cancelada\"\n}"
+            },
+            {
+              "name": "409 - Ya está en ese estado",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"estado\": \"activa\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/inscripciones/1",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["inscripciones", "1"]
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"La inscripción ya está activa\"\n}"
+            }
+          ]
         }
       ]
     },
