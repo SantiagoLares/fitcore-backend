@@ -526,3 +526,195 @@ test('el ABM rechaza operaciones de profesores y alumnos', async () => {
     }
   });
 });
+
+// SUPERPOSICIÓN DE HORARIOS - TUP-253
+
+test('POST /horarios devuelve 409 ante superposición de la misma clase', async () => {
+  await probarEndpoint(async (pedir) => {
+    const estadoAnterior = structuredClone(horarios);
+
+    const res = await pedir('', 1, {
+      method: 'POST',
+      body: {
+        claseId: 1,
+        diaSemana: 'lunes',
+        horaInicio: '08:30',
+        horaFin: '09:30',
+      },
+    });
+
+    assert.equal(res.status, 409);
+
+    assert.deepEqual(await res.json(), {
+      error: 'El horario se superpone con otro horario de la misma clase',
+    });
+
+    assert.deepEqual(horarios, estadoAnterior);
+  });
+});
+
+test('POST /horarios devuelve 409 ante superposición del mismo profesor', async () => {
+  await probarEndpoint(async (pedir) => {
+    const estadoAnterior = structuredClone(horarios);
+
+    const res = await pedir('', 1, {
+      method: 'POST',
+      body: {
+        claseId: 2,
+        diaSemana: 'lunes',
+        horaInicio: '08:30',
+        horaFin: '09:30',
+      },
+    });
+
+    assert.equal(res.status, 409);
+
+    assert.deepEqual(await res.json(), {
+      error: 'El horario se superpone con otro horario del mismo profesor',
+    });
+
+    assert.deepEqual(horarios, estadoAnterior);
+  });
+});
+
+test('POST /horarios permite horarios consecutivos', async () => {
+  await probarEndpoint(async (pedir) => {
+    const res = await pedir('', 1, {
+      method: 'POST',
+      body: {
+        claseId: 1,
+        diaSemana: 'lunes',
+        horaInicio: '09:00',
+        horaFin: '10:00',
+      },
+    });
+
+    assert.equal(res.status, 201);
+
+    const creado = await res.json();
+
+    try {
+      assert.equal(creado.horaInicio, '09:00');
+      assert.equal(creado.horaFin, '10:00');
+    } finally {
+      await pedir(`/${creado.id}`, 1, {
+        method: 'DELETE',
+      });
+    }
+  });
+});
+
+test('POST /horarios permite superposición entre profesores diferentes', async () => {
+  await probarEndpoint(async (pedir) => {
+    const res = await pedir('', 1, {
+      method: 'POST',
+      body: {
+        claseId: 6,
+        diaSemana: 'lunes',
+        horaInicio: '08:00',
+        horaFin: '09:00',
+      },
+    });
+
+    assert.equal(res.status, 201);
+
+    const creado = await res.json();
+
+    try {
+      assert.equal(creado.claseId, 6);
+      assert.equal(creado.horaInicio, '08:00');
+      assert.equal(creado.horaFin, '09:00');
+    } finally {
+      await pedir(`/${creado.id}`, 1, {
+        method: 'DELETE',
+      });
+    }
+  });
+});
+
+test('PUT /horarios/:id devuelve 409 ante superposición de la misma clase', async () => {
+  await probarEndpoint(async (pedir) => {
+    const creacion = await pedir('', 1, {
+      method: 'POST',
+      body: nuevoHorario,
+    });
+
+    assert.equal(creacion.status, 201);
+
+    const creado = await creacion.json();
+
+    try {
+      const res = await pedir(`/${creado.id}`, 1, {
+        method: 'PUT',
+        body: {
+          diaSemana: 'lunes',
+          horaInicio: '08:30',
+          horaFin: '09:30',
+        },
+      });
+
+      assert.equal(res.status, 409);
+
+      assert.deepEqual(await res.json(), {
+        error: 'El horario se superpone con otro horario de la misma clase',
+      });
+
+      const consulta = await pedir(`/${creado.id}`, 1);
+
+      assert.equal(consulta.status, 200);
+      assert.deepEqual(await consulta.json(), creado);
+    } finally {
+      await pedir(`/${creado.id}`, 1, {
+        method: 'DELETE',
+      });
+    }
+  });
+});
+
+test('PUT /horarios/:id devuelve 409 ante superposición del mismo profesor', async () => {
+  await probarEndpoint(async (pedir) => {
+    const original = structuredClone(horarios.find((horario) => horario.id === 2));
+
+    assert.ok(original);
+
+    const res = await pedir(`/${original.id}`, 1, {
+      method: 'PUT',
+      body: {
+        diaSemana: 'lunes',
+        horaInicio: '08:30',
+        horaFin: '09:30',
+      },
+    });
+
+    assert.equal(res.status, 409);
+
+    assert.deepEqual(await res.json(), {
+      error: 'El horario se superpone con otro horario del mismo profesor',
+    });
+
+    const consulta = await pedir(`/${original.id}`, 1);
+
+    assert.equal(consulta.status, 200);
+    assert.deepEqual(await consulta.json(), original);
+  });
+});
+
+test('PUT /horarios/:id permite guardar un horario sin cambios', async () => {
+  await probarEndpoint(async (pedir) => {
+    const original = structuredClone(horarios.find((horario) => horario.id === 1));
+
+    assert.ok(original);
+
+    const res = await pedir(`/${original.id}`, 1, {
+      method: 'PUT',
+      body: {
+        diaSemana: original.diaSemana,
+        horaInicio: original.horaInicio,
+        horaFin: original.horaFin,
+      },
+    });
+
+    assert.equal(res.status, 200);
+    assert.deepEqual(await res.json(), original);
+  });
+});
