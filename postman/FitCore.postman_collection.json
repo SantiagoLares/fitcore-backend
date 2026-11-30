@@ -59,6 +59,24 @@
       ]
     },
     {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "Obtener estadísticas del dashboard",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/dashboard",
+              "host": ["{{baseUrl}}"],
+              "path": ["dashboard"]
+            },
+            "description": "Devuelve estadísticas calculadas desde los mocks según el perfil del usuario autenticado (Administración, Profesor o Alumno). Ejecutar antes Auth > Login."
+          }
+        }
+      ]
+    },
+    {
       "name": "Auth",
       "item": [
         {
